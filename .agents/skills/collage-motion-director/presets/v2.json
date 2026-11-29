@@ -1,0 +1,49 @@
+{
+  "halftone_landing": {
+    "effects": [
+      {"effect":"cutout_slide","start":0.1,"duration":1.65,"ease":"smoother","channel":"position","priority":10,"params":{"offset":[-85,40],"elasticity":0.19}},
+      {"effect":"halftone_reveal","start":0.26,"duration":1.45,"ease":"smooth","channel":"mask","priority":30,"params":{"spacing":17,"direction":"right"}}
+    ],
+    "tracks":{"shadow":[{"time":0,"value":0.29},{"time":1.75,"value":0.18}]}
+  },
+  "paper_corner_tease": {
+    "effects":[
+      {"effect":"paper_curl","start":0.24,"duration":2.56,"ease":"linear","channel":"geometry","priority":10,"params":{"corner":"bottom-right","intensity":199,"elasticity":0.36,"shadow":0.42}}
+    ]
+  },
+  "brush_and_settle": {
+    "effects":[
+      {"effect":"cutout_slide","start":0.1,"duration":1.8,"ease":"smoother","channel":"position","priority":5,"params":{"offset":[-35,19],"elasticity":0.11,"angle":4}},
+      {"effect":"brush_reveal","start":0.2,"duration":1.64,"ease":"smoother","channel":"mask","priority":20,"params":{"strokes":6}}
+    ],
+    "tracks":{"shadow":[{"time":0,"value":0.26},{"time":1.9,"value":0.18}]}
+  },
+  "raster_draw_flip": {
+    "effects":[
+      {"effect":"paper_unfold","start":0.15,"duration":1.4,"ease":"smoother","channel":"geometry","priority":10,"params":{"panels":3,"intensity":75,"shadow":0.26}},
+      {"effect":"halftone_reveal","start":0.75,"duration":1.09,"ease":"smooth","channel":"mask","priority":20,"params":{"direction":"right","spacing":16}}
+    ]
+  },
+  "quiet_newsprint": {
+    "effects":[
+      {"effect":"kinetic_typography","start":0.3,"duration":1.52,"ease":"linear","channel":"style","priority":10,"params":{"mode":"newsprint","text":"АРХИВ / ARCHIVE","size":38,"color":"#29343a","paper":"#e9d5a9"}}
+    ]
+  },
+  "cutout_on_twos": {
+    "effects":[
+      {"effect":"stop_motion","start":0.01,"duration":2.2,"channel":"clock","priority":0,"fill":"none","params":{"fps":12,"jitter":1.1,"rotation":0.35}},
+      {"effect":"cutout_slide","start":0.2,"duration":1.95,"ease":"smoother","channel":"position","priority":10,"params":{"offset":[-113,35],"elasticity":0.24,"angle":6}}
+    ]
+  },
+  "ink_on_stock": {
+    "effects":[
+      {"effect":"ink_spread","start":0.3,"duration":2.1,"ease":"smoother","channel":"mask","priority":20,"params":{"sources":[[0.17,0.46,0],[0.55,0.37,0.18],[0.76,0.69,0.33]],"roughness":0.6,"softness":0.075}}
+    ]
+  },
+  "paper_path": {
+    "effects":[
+      {"effect":"motion_path","start":0.3,"duration":2.5,"ease":"smooth","channel":"position","priority":20,"params":{"beziers":[[[0,0],[14,-77],[125,-89],[165,0]]],"rotation_cycles":-0.65,"elasticity":0.24,"stops":[{"at":0.4,"hold":0.08}]}}
+    ],
+    "tracks":{"shadow":[{"time":0,"value":0.3},{"time":1.4,"value":0.13},{"time":3,"value":0.31}]}
+  }
+}

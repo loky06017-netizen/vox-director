@@ -1,0 +1,53 @@
+{
+  "codec": "h264",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_seconds": 36.0,
+  "frames": 1080,
+  "audio_streams": [],
+  "size_bytes": 9143962,
+  "sha256": "0edead6b093459a06818f3a4d2518a7aeb7fea0f017b831d4cefdee3f27f3263",
+  "shots": [
+    {
+      "shot": 1,
+      "first_frame": 0,
+      "frames": 270,
+      "motion_frame": 114,
+      "distinct_frames": 260,
+      "effects": [
+        "paper_curl"
+      ]
+    },
+    {
+      "shot": 2,
+      "first_frame": 270,
+      "frames": 270,
+      "motion_frame": 386,
+      "distinct_frames": 242,
+      "effects": [
+        "stroke_reveal"
+      ]
+    },
+    {
+      "shot": 3,
+      "first_frame": 540,
+      "frames": 270,
+      "motion_frame": 651,
+      "distinct_frames": 252,
+      "effects": [
+        "paper_fragment_assembly"
+      ]
+    },
+    {
+      "shot": 4,
+      "first_frame": 810,
+      "frames": 270,
+      "motion_frame": 927,
+      "distinct_frames": 265,
+      "effects": [
+        "multi_layer_parallax"
+      ]
+    }
+  ]
+}

@@ -15,9 +15,12 @@ def run_capture(command):
     return subprocess.check_output(command)
 
 
-def shot_cues(shot):
+def shot_cues(shot, presets):
     cues = list(shot.get("camera", []))
-    cues.extend(cue for layer in shot["layers"] for cue in layer.get("effects", []))
+    for layer in [*shot["layers"], *shot.get("overlays", [])]:
+        for name in layer.get("presets", []):
+            cues.extend(presets[name].get("effects", []))
+        cues.extend(layer.get("effects", []))
     if "transition" in shot:
         cues.append(shot["transition"])
     return cues
@@ -33,7 +36,7 @@ def shot_report(scene, hashes, fps, minimum):
         distinct = len(set(hashes[cursor : cursor + count]))
         if distinct < minimum:
             raise ValueError(f"Shot {index + 1}: only {distinct} distinct frames")
-        cues = shot_cues(shot)
+        cues = shot_cues(shot, scene.get("presets", {}))
         main_cue = min(cues, key=lambda cue: cue.get("start", 0), default=None)
         if main_cue:
             through = main_cue["duration"] / main_cue.get("speed", 1) * 0.42

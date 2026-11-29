@@ -8,7 +8,7 @@ from itertools import pairwise
 from PIL import Image, ImageDraw
 
 from .core import register, smooth, unit
-from .geometry import Panel, mask_image, render_panels, strip_points
+from .geometry import mask_image, strip_points
 
 
 def orient(sheet, direction):
@@ -117,9 +117,55 @@ def curl_chart(w, amount, args):
 
 @register("paper_curl")
 def paper_curl(pose, p, args, ctx):
-    # Lift, hold briefly, then let the same corner fall back to its register.
-    span = math.sin(math.pi * p) ** 0.72 if args.get("settle", True) else p
-    return make_surface(pose, args, curl_chart, span) if span > 0.0001 else pose
+    """Bend an edge or corner along a cylindrical neutral surface."""
+    bounce = unit(float(args.get("elasticity", 0.28)))
+    if args.get("settle", True):
+        lift = math.sin(math.pi * p) ** 0.87
+        ramp = unit((p - 0.48) / 0.52)
+        lift += bounce * 0.28 * math.sin(4 * math.pi * ramp) * ramp * (1 - ramp)
+        lift = unit(lift)
+    else:
+        lift = unit(p + bounce * 0.12 * math.sin(math.tau * p) * math.sin(math.pi * p))
+    if lift <= 0.0001:
+        return pose
+    corner = args.get("corner")
+    angle = 0.0
+    if corner:
+        axes = {
+            "top-right": -45,
+            "top-left": -135,
+            "bottom-left": 135,
+            "bottom-right": 45,
+        }
+        if corner not in axes:
+            raise ValueError(f"Unknown paper corner {corner!r}")
+        angle = axes[corner] + float(args.get("crease_angle", 0))
+        sheet = pose.image.rotate(angle, Image.Resampling.BICUBIC, expand=True)
+        inverse = None
+    else:
+        sheet, inverse = orient(pose.image, args.get("direction", "right"))
+    settings = dict(args)
+    settings.setdefault("hinge", 0.67 if corner else 0.59)
+    w, h = sheet.size
+    focal = max(w, h) * max(1.0, float(settings.get("perspective", 2.8)))
+    guide, bins = curl_chart(w, lift, settings)
+    image, (x, y) = strip_points(
+        sheet,
+        guide,
+        bins,
+        focal,
+        settings.get("back", "#eee0bf"),
+        unit(float(settings.get("shadow", 0.28))),
+        contact=True,
+    )
+    if angle:
+        image = image.rotate(-angle, Image.Resampling.BICUBIC, expand=True)
+        radians = math.radians(angle)
+        x, y = (
+            math.cos(radians) * x - math.sin(radians) * y,
+            math.sin(radians) * x + math.cos(radians) * y,
+        )
+    return restore(pose, image, (x, y), inverse)
 
 
 def roll_chart(w, progress, args):
@@ -169,49 +215,9 @@ def page_turn(pose, p, args, ctx):
 
 @register("paper_crumple")
 def paper_crumple(pose, p, args, ctx):
-    if p <= 0:
-        return pose
-    image = pose.image
-    w, h = image.size
-    count = min(w, h, 12, max(3, int(args.get("grid", 7))))
-    if count < 2:
-        return pose
-    intensity = unit(float(args.get("intensity", 0.85))) * p
-    rng = random.Random(ctx.seed + int(args.get("seed", 44)))
-    xs = [round(i * w / count) for i in range(count + 1)]
-    ys = [round(i * h / count) for i in range(count + 1)]
-    nodes = {}
-    for i, x in enumerate(xs):
-        for j, y in enumerate(ys):
-            shrink = 1 - intensity * (0.44 + rng.random() * 0.18)
-            nodes[i, j] = (
-                (x - w / 2) * shrink + intensity * rng.uniform(-0.54, 0.54) * w / count,
-                (y - h / 2) * shrink + intensity * rng.uniform(-0.54, 0.54) * h / count,
-                intensity * min(w, h) * (0.02 + 0.25 * rng.random()),
-            )
-    panels = []
-    for i in range(count):
-        for j in range(count):
-            art = image.crop((xs[i], ys[j], xs[i + 1], ys[j + 1]))
-            u, v, r, s = (
-                nodes[ij] for ij in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))
-            )
-            gradient = (v[2] - u[2] + r[2] - s[2]) / max(1, art.width)
-            panels.append(
-                Panel(
-                    art,
-                    (u, v, r, s),
-                    max(0.54, min(1.2, 0.97 - intensity * 0.11 - gradient * 0.31)),
-                )
-            )
-    focal = max(w, h) * max(0.85, float(args.get("perspective", 2.65)))
-    surface, offset = render_panels(
-        panels,
-        focal,
-        args.get("back", "#f4dec2"),
-        unit(float(args.get("shadow", 0.23))),
-    )
-    return restore(pose, surface, offset, None)
+    from .surface import crumple_surface
+
+    return crumple_surface(pose, p, args, ctx)
 
 
 @register("paper_tear")
@@ -275,6 +281,10 @@ def paper_tear(pose, p, args, ctx):
 
 @register("paper_fragment_assembly")
 def paper_fragment_assembly(pose, p, args, ctx):
+    if args.get("entrances") or args.get("fragments"):
+        from .assembly import assemble_fragments
+
+        return assemble_fragments(pose, p, args, ctx)
     if p >= 0.9999:
         return pose
     image = pose.image

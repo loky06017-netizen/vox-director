@@ -1,0 +1,5 @@
+schema: 8 valid scenarios
+baseline: 40 RGBA frames identical
+full: 3024 decoded frames, 100.8 s, sha256 5a7e2fa6d684ad049957c5e74d0beed68f29764daa28d5362aba55e2f91d875f
+compare: 1080 decoded frames, 36.0 s, sha256 0edead6b093459a06818f3a4d2518a7aeb7fea0f017b831d4cefdee3f27f3263
+cinematic: 540 decoded frames, 18.0 s, sha256 cef4082f3551f773f50d97fd20925fc27c5a8cb6c0a8808e70f83d38187243d5

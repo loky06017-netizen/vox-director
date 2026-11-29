@@ -1,0 +1,5 @@
+# Versions used with Python 3.12 for the verified v2 export.
+Pillow==13.0.0
+numpy==2.3.5
+fonttools==4.61.1
+jsonschema==4.26.0

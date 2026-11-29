@@ -1,28 +1,24 @@
 ---
 name: collage-motion-director
-description: Turn a director's script into a visual beat plan and a runnable Collage Motion Engine JSON scene for Vox Director. Use for choosing and combining editorial paper-collage effects, composing layered photographs, fitting camera and transition timing, rendering local H.264 MP4, and checking individual effects and the finished video. Подходит для режиссуры бумажных коллажей и локального рендера их анимации.
+description: Turn a director's screenplay or storyboard into a paper-collage beat plan, executable Collage Motion Engine v2 JSON for Vox Director, and a verified local H.264 MP4. Use for directing layered photo collages, choosing and combining paper effects, rigging photographic cutouts, and reviewing rendered motion. Подходит для режиссуры и локального рендеринга бумажных коллажей по сценарию.
 license: MIT
-compatibility: Codex or another Agent Skills host, Vox Director with collage_motion, Python 3.10+, Pillow, NumPy, FFmpeg and ffprobe. The render runs offline.
+compatibility: Codex or another Agent Skills host with Vox Director and collage_motion 0.2.0, Python 3.10+, Pillow, NumPy, FontTools, FFmpeg with libx264, ffprobe, and a typeface for all required characters.
 ---
 
 # Collage Motion Director
 
-Turn the brief, director's script, or storyboard into visual beats, a scene JSON, and a checked render. Work in the user's repository and use its supplied photographs and paper elements. Keep the requested framing, runtime, language, and publication scope.
+Получив режиссёрский сценарий, выдели смысловые такты, выбери приёмы и собери исполняемый сценарий Collage Motion Engine. Используй исходные фотографии, бумагу и параметры выпуска заказчика.
 
-## Direct the scene
+1. Для каждого такта определяй объект внимания, эмоциональный поворот, длительность, начальное и конечное положение героя, наличие подготовленных слоёв и опорных форм для монтажа.
+2. Найди основной приём в [каталоге 24 эффектов](references/effects.md). Сверь выбор с [правилами режиссуры](references/direction.md). Сочетай его только с движением, которое помогает прочитать этот такт. При отсутствии обязательного материала перечисли нужные контуры, прозрачные слои или ракурсы.
+3. Запиши по каждому слою регистрацию, глубину, вход и финальную выдержку. Переведи решения в JSON по [руководству по сценарию](references/scene-authoring.md). Для готовых сочетаний возьми [каталог пресетов](presets/v2.json). Одиночному плоскому портрету назначь жёсткое движение целиком. Подвижные руки, ноги и голова требуют подготовленных вырезок с перекрытиями.
+4. Просмотри начало, середину и конец каждого такта в масштабе будущего видео. Уточни параметры, столкновения, естественность бумажных кромок и читаемость текста. Для нескольких эффектов на одном слое проверь, что маска следует за геометрией, а квантование времени идёт перед эффектами движения.
+5. Выполни [локальный рендер и контроль качества](references/render-and-qc.md). Сопоставь отснятый результат со сценарием. Сохрани метаданные, результат полного декодирования и находки визуальной проверки. Сообщи о неоднозначных кадрах, замене материалов и известных ограничениях.
 
-1. Read the brief as a sequence of changes in what the viewer should notice. For each beat, identify the subject, a key action or reveal, the relevant assets, the surrounding planes, the entrance, and the outgoing frame.
-2. Choose the principal effect with [the effect catalog](references/effects.md) and [the direction rules](references/direction.md). Use a secondary effect only when it supports the same cue. Choose a cut when the scene already reads without a transition.
-3. Record the choices in the scene JSON. Give each layer a registered position and depth, and each cue its own start, duration, and easing. Put captions in `overlays` to anchor them independently of the camera. Preview the assembled frame before animating it.
-4. When a script requests an effect by name, use the corresponding module and inspect intermediate poses. If the required art or geometry is missing, report the exact missing asset or capability. Describe a substitute as a substitution.
-5. Use [the rendering and QA workflow](references/render-and-qc.md). Inspect each effect at its onset, middle, and settled state. Run the final decode and check the actual file before delivering it.
+## С чего начать
 
-## Choose the working example
+- [Исполняемая сцена с пресетами](examples/v2-preset-scene.json) использует вложенный фотоотпечаток Earthrise NASA / William Anders, показывает отдельные каналы, подпись и движение камеры.
+- [Многослойное проявление v1](examples/layered-reveal.json) иллюстрирует старый синтаксис слоёв и камеры.
+- [Переход между композициями](examples/composition-transition.json) показывает монтаж с закреплённой подписью.
 
-- [Layered reveal](examples/layered-reveal.json) shows a registered reveal and a slow depth move.
-- [Composition transition](examples/composition-transition.json) shows two independent layer stacks with a screen overlay option.
-- The repository's `examples/collage_motion/photo-showreel.json` demonstrates the 12 priority techniques individually. `docs/collage-motion-engine-delivery.md` records the verified export and renderer limits.
-
-## Handle assets and delivery
-
-Use the repository's local renderer. Document licenses and attribution for photographs. Use rigid photo layers for people and use independently supplied registered parts for puppet animation. Keep publication separate from local output and obtain authorization for the repository, branch, and files before pushing externally.
+Локальный рендер работает на поставленных ассетах. Указывай авторство исходников. Публикуй исходники или медиа за пределами текущей среды после согласования места, ветки и состава файлов.

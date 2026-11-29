@@ -1,0 +1,254 @@
+{
+  "codec": "h264",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_seconds": 100.8,
+  "frames": 3024,
+  "audio_streams": [],
+  "size_bytes": 27831083,
+  "sha256": "5a7e2fa6d684ad049957c5e74d0beed68f29764daa28d5362aba55e2f91d875f",
+  "shots": [
+    {
+      "shot": 1,
+      "first_frame": 0,
+      "frames": 126,
+      "motion_frame": 42,
+      "distinct_frames": 121,
+      "effects": [
+        "paper_unfold"
+      ]
+    },
+    {
+      "shot": 2,
+      "first_frame": 126,
+      "frames": 126,
+      "motion_frame": 170,
+      "distinct_frames": 112,
+      "effects": [
+        "paper_fold"
+      ]
+    },
+    {
+      "shot": 3,
+      "first_frame": 252,
+      "frames": 126,
+      "motion_frame": 294,
+      "distinct_frames": 119,
+      "effects": [
+        "paper_roll"
+      ]
+    },
+    {
+      "shot": 4,
+      "first_frame": 378,
+      "frames": 126,
+      "motion_frame": 429,
+      "distinct_frames": 126,
+      "effects": [
+        "paper_curl"
+      ]
+    },
+    {
+      "shot": 5,
+      "first_frame": 504,
+      "frames": 126,
+      "motion_frame": 549,
+      "distinct_frames": 114,
+      "effects": [
+        "page_turn"
+      ]
+    },
+    {
+      "shot": 6,
+      "first_frame": 630,
+      "frames": 126,
+      "motion_frame": 675,
+      "distinct_frames": 89,
+      "effects": [
+        "paper_tear"
+      ]
+    },
+    {
+      "shot": 7,
+      "first_frame": 756,
+      "frames": 126,
+      "motion_frame": 808,
+      "distinct_frames": 120,
+      "effects": [
+        "paper_crumple"
+      ]
+    },
+    {
+      "shot": 8,
+      "first_frame": 882,
+      "frames": 126,
+      "motion_frame": 936,
+      "distinct_frames": 124,
+      "effects": [
+        "stroke_reveal"
+      ]
+    },
+    {
+      "shot": 9,
+      "first_frame": 1008,
+      "frames": 126,
+      "motion_frame": 1060,
+      "distinct_frames": 123,
+      "effects": [
+        "hand_draw_animation"
+      ]
+    },
+    {
+      "shot": 10,
+      "first_frame": 1134,
+      "frames": 126,
+      "motion_frame": 1179,
+      "distinct_frames": 109,
+      "effects": [
+        "sketch_to_photo"
+      ]
+    },
+    {
+      "shot": 11,
+      "first_frame": 1260,
+      "frames": 126,
+      "motion_frame": 1311,
+      "distinct_frames": 105,
+      "effects": [
+        "brush_reveal"
+      ]
+    },
+    {
+      "shot": 12,
+      "first_frame": 1386,
+      "frames": 126,
+      "motion_frame": 1438,
+      "distinct_frames": 101,
+      "effects": [
+        "ink_spread"
+      ]
+    },
+    {
+      "shot": 13,
+      "first_frame": 1512,
+      "frames": 126,
+      "motion_frame": 1553,
+      "distinct_frames": 97,
+      "effects": [
+        "halftone_reveal"
+      ]
+    },
+    {
+      "shot": 14,
+      "first_frame": 1638,
+      "frames": 126,
+      "motion_frame": 1692,
+      "distinct_frames": 114,
+      "effects": [
+        "dynamic_mask"
+      ]
+    },
+    {
+      "shot": 15,
+      "first_frame": 1764,
+      "frames": 126,
+      "motion_frame": 1815,
+      "distinct_frames": 123,
+      "effects": [
+        "paper_fragment_assembly"
+      ]
+    },
+    {
+      "shot": 16,
+      "first_frame": 1890,
+      "frames": 126,
+      "motion_frame": 1943,
+      "distinct_frames": 123,
+      "effects": [
+        "puppet_animation"
+      ]
+    },
+    {
+      "shot": 17,
+      "first_frame": 2016,
+      "frames": 126,
+      "motion_frame": 2067,
+      "distinct_frames": 126,
+      "effects": [
+        "object_morph"
+      ]
+    },
+    {
+      "shot": 18,
+      "first_frame": 2142,
+      "frames": 126,
+      "motion_frame": 2193,
+      "distinct_frames": 111,
+      "effects": [
+        "stop_motion",
+        "cutout_slide"
+      ]
+    },
+    {
+      "shot": 19,
+      "first_frame": 2268,
+      "frames": 126,
+      "motion_frame": 2303,
+      "distinct_frames": 126,
+      "effects": [
+        "kinetic_typography"
+      ]
+    },
+    {
+      "shot": 20,
+      "first_frame": 2394,
+      "frames": 126,
+      "motion_frame": 2447,
+      "distinct_frames": 120,
+      "effects": [
+        "motion_path"
+      ]
+    },
+    {
+      "shot": 21,
+      "first_frame": 2520,
+      "frames": 126,
+      "motion_frame": 2573,
+      "distinct_frames": 126,
+      "effects": [
+        "multi_layer_parallax"
+      ]
+    },
+    {
+      "shot": 22,
+      "first_frame": 2646,
+      "frames": 126,
+      "motion_frame": 2700,
+      "distinct_frames": 126,
+      "effects": [
+        "rack_focus"
+      ]
+    },
+    {
+      "shot": 23,
+      "first_frame": 2772,
+      "frames": 126,
+      "motion_frame": 2824,
+      "distinct_frames": 94,
+      "effects": [
+        "match_cut"
+      ]
+    },
+    {
+      "shot": 24,
+      "first_frame": 2898,
+      "frames": 126,
+      "motion_frame": 2945,
+      "distinct_frames": 84,
+      "effects": [
+        "seamless_transition"
+      ]
+    }
+  ]
+}

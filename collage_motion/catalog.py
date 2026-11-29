@@ -1,0 +1,56 @@
+"""The 24 effects covered by the v2 acceptance showreel."""
+
+V2_EFFECTS = (
+    "paper_unfold",
+    "paper_fold",
+    "paper_roll",
+    "paper_curl",
+    "page_turn",
+    "paper_tear",
+    "paper_crumple",
+    "stroke_reveal",
+    "hand_draw_animation",
+    "sketch_to_photo",
+    "brush_reveal",
+    "ink_spread",
+    "halftone_reveal",
+    "dynamic_mask",
+    "paper_fragment_assembly",
+    "puppet_animation",
+    "object_morph",
+    "stop_motion",
+    "kinetic_typography",
+    "motion_path",
+    "multi_layer_parallax",
+    "rack_focus",
+    "match_cut",
+    "seamless_transition",
+)
+
+GEOMETRY = {
+    "paper_unfold",
+    "paper_fold",
+    "paper_roll",
+    "paper_curl",
+    "page_turn",
+    "paper_tear",
+    "paper_crumple",
+    "paper_fragment_assembly",
+    "puppet_animation",
+    "photo_morph",
+    "object_morph",
+    "cutout_flip",
+    "match_cut",
+}
+
+MASKS = {
+    "halftone_reveal",
+    "brush_reveal",
+    "ink_reveal",
+    "ink_spread",
+    "mask_reveal",
+    "dynamic_mask",
+    "erase_reveal",
+    "sketch_to_photo",
+    "seamless_transition",
+}

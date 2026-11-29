@@ -5,7 +5,7 @@ from dataclasses import replace
 
 from PIL import Image, ImageOps
 
-from .core import register, unit
+from .core import register, smooth, unit
 from .reveal import wipe
 
 
@@ -24,6 +24,7 @@ def multi_layer_parallax(camera, p, args, ctx):
         x=camera.x + x * p,
         y=camera.y + y * p + arc,
         zoom=camera.zoom * (1 + float(args.get("zoom", 0.14)) * p),
+        perspective=unit(float(args.get("perspective", camera.perspective))),
     )
 
 
@@ -49,9 +50,52 @@ def camera_orbit(camera, p, args, ctx):
 
 @register("rack_focus", target="camera")
 def rack_focus(camera, p, args, ctx):
-    near, far = args.get("depths", [-0.45, 0.65])
+    from_depth, to_depth = args.get("depths", [-0.45, 0.65])
+    if args.get("return", False):
+        p = smooth(2 * p) if p < 0.5 else smooth(2 * (1 - p))
     return replace(
-        camera, focus=near + (far - near) * p, aperture=float(args.get("aperture", 12))
+        camera,
+        focus=from_depth + (to_depth - from_depth) * p,
+        aperture=max(0.0, float(args.get("aperture", 12))),
+        focus_limit=max(0.0, float(args.get("max_blur", 40))),
+    )
+
+
+def registered_cut(frame, p, cut, args, factor, color):
+    """Keep the incoming subject's position, scale and roll aligned at the cut."""
+    source = args.get("from_subject")
+    target = args.get("to_subject")
+    if not source or not target or p >= 1:
+        return frame
+    hold = max(0, float(args.get("hold", 0.09)))
+    strength = 1 - smooth((p - cut - hold) / max(0.001, 1 - cut - hold))
+    source_width, target_width = float(source["width"]), float(target["width"])
+    if min(source_width, target_width) <= 0:
+        raise ValueError("Match cut subject widths must be positive")
+    ratio = source_width / target_width
+    zoom = 1 + (ratio - 1) * strength
+    theta = (
+        math.radians(float(source.get("angle", 0)) - float(target.get("angle", 0)))
+        * strength
+    )
+    cosine, sine = math.cos(theta) / zoom, math.sin(theta) / zoom
+    tx, ty = (float(v) * factor for v in target["position"])
+    sx, sy = (float(v) * factor for v in source["position"])
+    px, py = tx + (sx - tx) * strength, ty + (sy - ty) * strength
+    matrix = (
+        cosine,
+        -sine,
+        tx - cosine * px + sine * py,
+        sine,
+        cosine,
+        ty - sine * px - cosine * py,
+    )
+    return frame.transform(
+        frame.size,
+        Image.Transform.AFFINE,
+        matrix,
+        Image.Resampling.BICUBIC,
+        fillcolor=color,
     )
 
 

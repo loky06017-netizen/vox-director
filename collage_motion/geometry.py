@@ -65,7 +65,7 @@ def reverse_paper(image, tint):
     return cream
 
 
-def render_panels(panels, focal, paper_back, shadow=0.0):
+def render_panels(panels, focal, paper_back, shadow=0.0, contact=False):
     if not panels:
         return Image.new("RGBA", (1, 1)), (0.0, 0.0)
     quads = [
@@ -92,6 +92,9 @@ def render_panels(panels, focal, paper_back, shadow=0.0):
         top = min(top, math.floor(min(y for quad in points for _, y in quad)) - pad)
     result = Image.new("RGBA", (right - left, bottom - top))
     if shadow:
+        height = max(abs(z) for panel in panels for _, _, z in panel.corners)
+        radius = min(18, 2.4 + height * 0.041) if contact else 7
+        strength = shadow * (1 / (1 + height * 0.0018) if contact else 1)
         shadow_mask = Image.new("L", result.size)
         for panel, quad in zip(panels, points):
             polygon = [(x - left, y - top) for x, y in quad]
@@ -107,8 +110,8 @@ def render_panels(panels, focal, paper_back, shadow=0.0):
                     shadow_mask.paste(combined, (dx, dy))
         shade = Image.new("RGBA", result.size, "#211717")
         shade.putalpha(
-            shadow_mask.filter(ImageFilter.GaussianBlur(7)).point(
-                lambda n: round(n * shadow)
+            shadow_mask.filter(ImageFilter.GaussianBlur(radius)).point(
+                lambda n: round(n * strength)
             )
         )
         result.alpha_composite(shade)
@@ -132,7 +135,7 @@ def render_panels(panels, focal, paper_back, shadow=0.0):
     return result, ((left + right) / 2, (top + bottom) / 2)
 
 
-def strip_points(image, guide, bins, focal, back, shadow):
+def strip_points(image, guide, bins, focal, back, shadow, contact=False):
     """Skin a ruled strip surface with a two-sided paper texture."""
     h = image.height
     panels = []
@@ -153,7 +156,7 @@ def strip_points(image, guide, bins, focal, back, shadow):
                 normal < 0,
             )
         )
-    return render_panels(panels, focal, back, shadow)
+    return render_panels(panels, focal, back, shadow, contact)
 
 
 def mask_image(image: Image.Image, mask: Image.Image) -> Image.Image:

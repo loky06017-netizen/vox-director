@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 
-from . import EFFECTS, load_scene, render_mp4
+from . import EFFECTS, V2_EFFECTS, load_scene, render_mp4
 from .vox import render_vox_project
 
 
@@ -24,11 +24,12 @@ def main():
     )
     vox.add_argument("directory", type=Path)
     vox.add_argument("--beat")
-    sub.add_parser("effects")
+    effects = sub.add_parser("effects")
+    effects.add_argument("--v2", action="store_true", help="List the 24 v2 effects")
     options = parser.parse_args()
     if options.method == "effects":
-        for name, effect in EFFECTS.items():
-            print(f"{name}\t{effect.target}")
+        for name in V2_EFFECTS if options.v2 else EFFECTS:
+            print(f"{name}\t{EFFECTS[name].target}")
         return
     try:
         if options.method == "vox":

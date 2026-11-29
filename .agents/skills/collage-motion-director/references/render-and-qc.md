@@ -22,3 +22,16 @@ python .agents/skills/collage-motion-director/scripts/check_render.py \
 4. У контура линия проходит заданный путь. Рисунок и фотография совпадают по регистрации. Растр в середине состоит из отдельных точек. Фрагменты сходятся без видимых щелей в финале.
 5. Декодируйте весь экспорт. Проверьте отсутствие чёрного кадра, видеоошибок, дрожания текста и случайного выхода главного объекта из кадра. При необходимости просмотрите клип в реальном времени и сравните движения с постановкой.
 6. Запишите кодек, длительность, разрешение, FPS, SHA-256 и итог тестов. Укажите известные ограничения и место хранения. Рендер и исходники публикуются только в согласованном объёме.
+
+## Воспроизводимая проверка v2
+
+```sh
+python -m collage_motion effects --v2
+python -m collage_motion frame .agents/skills/collage-motion-director/examples/v2-preset-scene.json 34 out/preset-v2.png
+python -m collage_motion render .agents/skills/collage-motion-director/examples/v2-preset-scene.json out/preset-v2.mp4
+python .agents/skills/collage-motion-director/scripts/check_render.py out/preset-v2.mp4 \
+  --scene .agents/skills/collage-motion-director/examples/v2-preset-scene.json \
+  --min-seconds 3.2 --max-seconds 3.2 --silent
+```
+
+Проверьте исходный и перекодированный кадры. При знакомстве с новым модулем снимите несколько проб с изменённым ключевым параметром и с прозрачными краями. Сравните одинаковый кадр при повторном рендере. Для `reverse` проверьте возврат геометрии и альфы, а для стоп-моушна проверяйте временной блок в целом. По готовому MP4 выполните полный decode, проверьте кадры на границах тактов, промежуточные стадии и пригодность файла для выдачи.

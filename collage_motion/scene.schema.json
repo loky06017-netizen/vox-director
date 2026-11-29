@@ -47,6 +47,19 @@
       "items": {
         "$ref": "#/$defs/shot"
       }
+    },
+    "vectors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "presets": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/preset"
+      }
     }
   },
   "$defs": {
@@ -88,6 +101,31 @@
         },
         "params": {
           "type": "object"
+        },
+        "channel": {
+          "enum": [
+            "layer",
+            "camera",
+            "geometry",
+            "position",
+            "scale",
+            "rotation",
+            "opacity",
+            "mask",
+            "style",
+            "clock"
+          ]
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "fill": {
+          "enum": [
+            "both",
+            "none",
+            "forwards",
+            "backwards"
+          ]
         }
       }
     },
@@ -141,6 +179,16 @@
           "items": {
             "$ref": "#/$defs/cue"
           }
+        },
+        "presets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "tracks": {
+          "$ref": "#/$defs/tracks"
         }
       }
     },
@@ -188,6 +236,9 @@
           "items": {
             "$ref": "#/$defs/layer"
           }
+        },
+        "depth_order": {
+          "type": "boolean"
         }
       }
     },
@@ -211,6 +262,9 @@
           "items": {
             "$ref": "#/$defs/cue"
           }
+        },
+        "depth_order": {
+          "type": "boolean"
         }
       }
     },
@@ -226,7 +280,10 @@
           ],
           "properties": {
             "effect": {
-              "const": "seamless_transition"
+              "enum": [
+                "seamless_transition",
+                "match_cut"
+              ]
             },
             "to": {
               "$ref": "#/$defs/composition"
@@ -234,6 +291,80 @@
           }
         }
       ]
+    },
+    "preset": {
+      "type": "object",
+      "properties": {
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cue"
+          }
+        },
+        "tracks": {
+          "$ref": "#/$defs/tracks"
+        }
+      }
+    },
+    "tracks": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "position",
+          "scale",
+          "rotation",
+          "opacity",
+          "depth",
+          "shadow",
+          "lift",
+          "blur"
+        ]
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "$ref": "#/$defs/keyframe"
+        }
+      }
+    },
+    "keyframe": {
+      "type": "object",
+      "required": [
+        "time",
+        "value"
+      ],
+      "properties": {
+        "time": {
+          "type": "number",
+          "minimum": 0
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          ]
+        },
+        "ease": {
+          "enum": [
+            "linear",
+            "smooth",
+            "smoother",
+            "in",
+            "out",
+            "spring"
+          ]
+        }
+      }
     }
   }
 }

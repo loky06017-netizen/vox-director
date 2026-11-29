@@ -61,15 +61,9 @@ def outline(image):
 
 @register("stroke_reveal")
 def stroke_reveal(pose, p, args, ctx):
-    plate = Image.new("RGBA", pose.image.size)
-    draw_path(
-        ImageDraw.Draw(plate),
-        points_for(pose.image, args.get("path") or outline(pose.image)),
-        p,
-        fill=args.get("color", "#142b43"),
-        width=max(1, round(float(args.get("width", 8)))),
-    )
-    return replace(pose, image=plate)
+    from .marks import stroke_art
+
+    return stroke_art(pose, p, args, ctx, (tuple(outline(pose.image)),))
 
 
 def sketch(image):
@@ -209,40 +203,9 @@ def ink_reveal(pose, p, args, ctx):
 
 @register("brush_reveal")
 def brush_reveal(pose, p, args, ctx):
-    if p >= 1:
-        return pose
-    art = pose.image
-    mask = Image.new("L", art.size)
-    draw = ImageDraw.Draw(mask)
-    count = min(18, max(2, int(args.get("strokes", 6))))
-    rng = random.Random(ctx.seed + int(args.get("seed", 53)))
-    for i in range(count):
-        y = (i + 0.45) / count
-        direction = (
-            1 if (i % 2 == 0) == (args.get("direction", "right") == "right") else -1
-        )
-        delay = i / count * 0.63
-        length = smooth((p - delay) / 0.38)
-        if not length:
-            continue
-        for _ in range(19):
-            y0 = y + rng.uniform(-0.69, 0.69) / count
-            y1 = y0 + rng.uniform(-0.25, 0.25) / count
-            x0 = -0.06 if direction > 0 else 1.06
-            draw_path(
-                draw,
-                points_for(
-                    art, [(x0, y0), (x0 + direction * rng.uniform(0.96, 1.17), y1)]
-                ),
-                length,
-                fill=rng.randint(135, 255),
-                width=max(1, round(art.height / count * rng.uniform(0.08, 0.20))),
-            )
-    if p > 0.82:
-        mask = Image.blend(
-            mask, Image.new("L", art.size, 255), smooth((p - 0.82) / 0.18)
-        )
-    return replace(pose, image=mask_image(art, mask))
+    from .marks import brush_effect
+
+    return brush_effect(pose, p, args, ctx)
 
 
 @register("erase_reveal")

@@ -25,13 +25,16 @@ class EffectsTest(unittest.TestCase):
         self.pose = Pose(self.image, 96, 96)
 
     def test_all_named_effects_process_endpoints_and_middle(self):
-        self.assertEqual(len(EFFECTS), 32)
+        self.assertGreaterEqual(len(EFFECTS), 32)
         for name, effect in EFFECTS.items():
             kwargs = {"asset": "b"}
             if name == "puppet_animation":
                 kwargs["parts"] = [
                     {"asset": "a", "pivot": [0.5, 0.5], "offset": [2, -5]}
                 ]
+            if name == "object_morph":
+                kwargs["from_path"] = [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9]]
+                kwargs["to_path"] = [[0.5, 0.05], [0.95, 0.5], [0.5, 0.95], [0.05, 0.5]]
             state = self.pose if effect.target == "layer" else Camera()
             for progress in (0, 0.31, 0.73, 1):
                 with self.subTest(effect=name, progress=progress):

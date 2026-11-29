@@ -6,7 +6,9 @@ import tempfile
 from pathlib import Path
 
 
-def render_mp4(timeline, destination, *, crf=17, preset="fast", progress=None):
+def render_mp4(
+    timeline, destination, *, crf=17, preset="fast", progress=None, threads=4
+):
     path = Path(destination)
     if path.suffix.lower() != ".mp4":
         raise ValueError("Output must use the .mp4 extension")
@@ -44,7 +46,7 @@ def render_mp4(timeline, destination, *, crf=17, preset="fast", progress=None):
                 "-movflags",
                 "+faststart",
                 "-threads",
-                "4",
+                str(max(1, int(threads))),
                 stage,
             ]
             with (

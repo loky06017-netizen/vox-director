@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 703,
+  "assets": {
+    "moon-print": "assets/v2-earthrise.png",
+    "type-plate": "assets/v2-type.png"
+  },
+  "presets": {
+    "raster_draw_flip": {
+      "effects": [
+        {
+          "effect": "paper_unfold",
+          "start": 0.15,
+          "duration": 1.4,
+          "ease": "smoother",
+          "channel": "geometry",
+          "priority": 10,
+          "params": {
+            "panels": 3,
+            "intensity": 75,
+            "shadow": 0.26
+          }
+        },
+        {
+          "effect": "halftone_reveal",
+          "start": 0.75,
+          "duration": 1.09,
+          "ease": "smooth",
+          "channel": "mask",
+          "priority": 20,
+          "params": {
+            "direction": "right",
+            "spacing": 16
+          }
+        }
+      ]
+    },
+    "quiet_newsprint": {
+      "effects": [
+        {
+          "effect": "kinetic_typography",
+          "start": 0.3,
+          "duration": 1.52,
+          "ease": "linear",
+          "channel": "style",
+          "priority": 10,
+          "params": {
+            "mode": "newsprint",
+            "text": "АРХИВ / ARCHIVE",
+            "size": 38,
+            "color": "#29343a",
+            "paper": "#e9d5a9"
+          }
+        }
+      ]
+    }
+  },
+  "shots": [
+    {
+      "duration": 3.2,
+      "color": "#d9c7a9",
+      "depth_order": true,
+      "camera": [
+        {
+          "effect": "multi_layer_parallax",
+          "start": 0.4,
+          "duration": 2.5,
+          "params": {
+            "offset": [
+              8,
+              -15
+            ],
+            "zoom": 0.12,
+            "perspective": 0.5
+          }
+        }
+      ],
+      "layers": [
+        {
+          "asset": "moon-print",
+          "position": [
+            270,
+            461
+          ],
+          "width": 396,
+          "depth": 0.33,
+          "angle": -3,
+          "presets": [
+            "raster_draw_flip"
+          ],
+          "tracks": {
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  0,
+                  12
+                ]
+              },
+              {
+                "time": 2.5,
+                "value": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "asset": "type-plate",
+          "position": [
+            270,
+            729
+          ],
+          "width": 345,
+          "depth": 0.6,
+          "presets": [
+            "quiet_newsprint"
+          ]
+        }
+      ]
+    }
+  ]
+}

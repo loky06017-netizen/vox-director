@@ -113,18 +113,23 @@ def stop_motion(pose, p, args, ctx):
     fps = max(1, float(args.get("fps", 10)))
     number = math.floor(pose.time * fps + 1e-8)
     rng = random.Random(ctx.seed + int(args.get("seed", 2)) * 193 + number * 17111)
-    intensity = float(args.get("intensity", 1.3))
+    intensity = max(0, float(args.get("jitter", args.get("intensity", 1.3))))
     return replace(
         pose,
         time=number / fps,
         x=pose.x + rng.uniform(-intensity, intensity),
         y=pose.y + rng.uniform(-intensity, intensity),
-        angle=pose.angle + rng.uniform(-intensity * 0.3, intensity * 0.3),
+        angle=pose.angle
+        + rng.uniform(-1, 1) * float(args.get("rotation", intensity * 0.3)),
     )
 
 
 @register("puppet_animation")
 def puppet_animation(pose, p, args, ctx):
+    if args.get("rig"):
+        from .rig import render_rig
+
+        return render_rig(pose, p, args, ctx)
     w, h = pose.image.size
     result = pose.image.copy()
     for part in args.get("parts", []):

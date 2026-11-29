@@ -1,0 +1,7 @@
+{
+  "source_pixels_above_128": 511773,
+  "rig_missing_pixels_above_128": 5452,
+  "rig_missing_percent": 1.0653160678660265,
+  "solid_rgb_pixels_different": 6034,
+  "joints": 16
+}
