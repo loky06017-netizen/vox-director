@@ -1,0 +1,1360 @@
+{
+  "version": 1,
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 96,
+  "assets": {
+    "earthrise": "assets/earthrise.png",
+    "rover": "assets/rover.png",
+    "field": "assets/field.png",
+    "astronaut": "assets/astronaut.png",
+    "moon-card": "assets/moon-card.png",
+    "astronaut-drawing": "assets/astronaut-drawing.png",
+    "moon": "assets/moon.png",
+    "earth": "assets/earth.png",
+    "terrain": "assets/terrain.png",
+    "strip": "assets/strip.png",
+    "folio": "assets/folio.png",
+    "night": "assets/night.png",
+    "album": "assets/album.png",
+    "stock-0": "assets/stock-0.png",
+    "stock-1": "assets/stock-1.png",
+    "stock-2": "assets/stock-2.png",
+    "stock-3": "assets/stock-3.png",
+    "label-01": "assets/label-01.png",
+    "label-02": "assets/label-02.png",
+    "label-03": "assets/label-03.png",
+    "label-04": "assets/label-04.png",
+    "label-05": "assets/label-05.png",
+    "label-06": "assets/label-06.png",
+    "label-07": "assets/label-07.png",
+    "label-08": "assets/label-08.png",
+    "label-09": "assets/label-09.png",
+    "label-10": "assets/label-10.png",
+    "label-11": "assets/label-11.png",
+    "label-12": "assets/label-12.png",
+    "night-panel": "assets/night-panel.png"
+  },
+  "shots": [
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "earthrise",
+          "position": [
+            270,
+            467
+          ],
+          "width": 400,
+          "effects": [
+            {
+              "effect": "paper_unfold",
+              "start": 0.35,
+              "duration": 2.48,
+              "ease": "smoother",
+              "params": {
+                "panels": 4,
+                "intensity": 78,
+                "perspective": 2.45,
+                "shadow": 0.31
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "label-01",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "asset": "stock-2",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "rover",
+          "position": [
+            270,
+            466
+          ],
+          "width": 398,
+          "effects": [
+            {
+              "effect": "paper_fold",
+              "start": 0.55,
+              "duration": 2.2,
+              "ease": "smoother",
+              "params": {
+                "hinge": 0.47,
+                "intensity": 146,
+                "perspective": 2.55,
+                "shadow": 0.37
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "label-02",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "asset": "stock-1",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "field",
+          "position": [
+            265,
+            460
+          ],
+          "width": 365,
+          "effects": [
+            {
+              "effect": "paper_roll",
+              "start": 0.37,
+              "duration": 2.45,
+              "ease": "smoother",
+              "params": {
+                "direction": "left",
+                "radius": 0.091,
+                "perspective": 2.52,
+                "shadow": 0.36
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "label-03",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "astronaut",
+          "position": [
+            270,
+            455
+          ],
+          "width": 391,
+          "effects": [
+            {
+              "effect": "paper_curl",
+              "start": 0.38,
+              "duration": 2.71,
+              "ease": "smoother",
+              "params": {
+                "direction": "down",
+                "hinge": 0.54,
+                "intensity": 153,
+                "settle": true,
+                "perspective": 2.43,
+                "shadow": 0.36
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "label-04",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "asset": "stock-2",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "folio",
+          "position": [
+            164,
+            468
+          ],
+          "width": 215,
+          "shadow": 0.2
+        },
+        {
+          "asset": "rover",
+          "position": [
+            376,
+            469
+          ],
+          "width": 219,
+          "shadow": 0.22
+        },
+        {
+          "asset": "earthrise",
+          "position": [
+            376,
+            465
+          ],
+          "width": 219,
+          "effects": [
+            {
+              "effect": "page_turn",
+              "start": 0.58,
+              "duration": 2.2,
+              "ease": "smoother",
+              "params": {
+                "perspective": 2.9,
+                "shadow": 0.3,
+                "intensity": 0.52
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "label-05",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "asset": "stock-3",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "moon-card",
+          "position": [
+            270,
+            466
+          ],
+          "width": 401,
+          "shadow": 0.26
+        },
+        {
+          "asset": "earthrise",
+          "position": [
+            270,
+            465
+          ],
+          "width": 400,
+          "shadow": 0.22,
+          "effects": [
+            {
+              "effect": "paper_tear",
+              "start": 0.58,
+              "duration": 2.19,
+              "ease": "linear",
+              "params": {
+                "intensity": 1.26,
+                "fiber": "#f4dfb8"
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "label-06",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "asset": "stock-1",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "night",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "moon",
+          "position": [
+            270,
+            465
+          ],
+          "width": 354,
+          "opacity": 0.78,
+          "shadow": 0.12
+        },
+        {
+          "asset": "moon",
+          "position": [
+            270,
+            465
+          ],
+          "width": 354,
+          "effects": [
+            {
+              "effect": "stroke_reveal",
+              "start": 0.42,
+              "duration": 2.47,
+              "ease": "linear",
+              "params": {
+                "path": [
+                  [
+                    0.5,
+                    0.0355
+                  ],
+                  [
+                    0.520261,
+                    0.035942
+                  ],
+                  [
+                    0.540484,
+                    0.037268
+                  ],
+                  [
+                    0.560629,
+                    0.039474
+                  ],
+                  [
+                    0.58066,
+                    0.042557
+                  ],
+                  [
+                    0.600536,
+                    0.046511
+                  ],
+                  [
+                    0.620221,
+                    0.051327
+                  ],
+                  [
+                    0.639678,
+                    0.056998
+                  ],
+                  [
+                    0.658868,
+                    0.063513
+                  ],
+                  [
+                    0.677756,
+                    0.070858
+                  ],
+                  [
+                    0.696306,
+                    0.07902
+                  ],
+                  [
+                    0.714482,
+                    0.087983
+                  ],
+                  [
+                    0.73225,
+                    0.097731
+                  ],
+                  [
+                    0.749576,
+                    0.108245
+                  ],
+                  [
+                    0.766426,
+                    0.119504
+                  ],
+                  [
+                    0.78277,
+                    0.131487
+                  ],
+                  [
+                    0.798575,
+                    0.144172
+                  ],
+                  [
+                    0.813812,
+                    0.157535
+                  ],
+                  [
+                    0.828451,
+                    0.171549
+                  ],
+                  [
+                    0.842465,
+                    0.186188
+                  ],
+                  [
+                    0.855828,
+                    0.201425
+                  ],
+                  [
+                    0.868513,
+                    0.21723
+                  ],
+                  [
+                    0.880496,
+                    0.233574
+                  ],
+                  [
+                    0.891755,
+                    0.250424
+                  ],
+                  [
+                    0.902269,
+                    0.26775
+                  ],
+                  [
+                    0.912017,
+                    0.285518
+                  ],
+                  [
+                    0.92098,
+                    0.303694
+                  ],
+                  [
+                    0.929142,
+                    0.322244
+                  ],
+                  [
+                    0.936487,
+                    0.341132
+                  ],
+                  [
+                    0.943002,
+                    0.360322
+                  ],
+                  [
+                    0.948673,
+                    0.379779
+                  ],
+                  [
+                    0.953489,
+                    0.399464
+                  ],
+                  [
+                    0.957443,
+                    0.41934
+                  ],
+                  [
+                    0.960526,
+                    0.439371
+                  ],
+                  [
+                    0.962732,
+                    0.459516
+                  ],
+                  [
+                    0.964058,
+                    0.479739
+                  ],
+                  [
+                    0.9645,
+                    0.5
+                  ],
+                  [
+                    0.964058,
+                    0.520261
+                  ],
+                  [
+                    0.962732,
+                    0.540484
+                  ],
+                  [
+                    0.960526,
+                    0.560629
+                  ],
+                  [
+                    0.957443,
+                    0.58066
+                  ],
+                  [
+                    0.953489,
+                    0.600536
+                  ],
+                  [
+                    0.948673,
+                    0.620221
+                  ],
+                  [
+                    0.943002,
+                    0.639678
+                  ],
+                  [
+                    0.936487,
+                    0.658868
+                  ],
+                  [
+                    0.929142,
+                    0.677756
+                  ],
+                  [
+                    0.92098,
+                    0.696306
+                  ],
+                  [
+                    0.912017,
+                    0.714482
+                  ],
+                  [
+                    0.902269,
+                    0.73225
+                  ],
+                  [
+                    0.891755,
+                    0.749576
+                  ],
+                  [
+                    0.880496,
+                    0.766426
+                  ],
+                  [
+                    0.868513,
+                    0.78277
+                  ],
+                  [
+                    0.855828,
+                    0.798575
+                  ],
+                  [
+                    0.842465,
+                    0.813812
+                  ],
+                  [
+                    0.828451,
+                    0.828451
+                  ],
+                  [
+                    0.813812,
+                    0.842465
+                  ],
+                  [
+                    0.798575,
+                    0.855828
+                  ],
+                  [
+                    0.78277,
+                    0.868513
+                  ],
+                  [
+                    0.766426,
+                    0.880496
+                  ],
+                  [
+                    0.749576,
+                    0.891755
+                  ],
+                  [
+                    0.73225,
+                    0.902269
+                  ],
+                  [
+                    0.714482,
+                    0.912017
+                  ],
+                  [
+                    0.696306,
+                    0.92098
+                  ],
+                  [
+                    0.677756,
+                    0.929142
+                  ],
+                  [
+                    0.658868,
+                    0.936487
+                  ],
+                  [
+                    0.639678,
+                    0.943002
+                  ],
+                  [
+                    0.620221,
+                    0.948673
+                  ],
+                  [
+                    0.600536,
+                    0.953489
+                  ],
+                  [
+                    0.58066,
+                    0.957443
+                  ],
+                  [
+                    0.560629,
+                    0.960526
+                  ],
+                  [
+                    0.540484,
+                    0.962732
+                  ],
+                  [
+                    0.520261,
+                    0.964058
+                  ],
+                  [
+                    0.5,
+                    0.9645
+                  ],
+                  [
+                    0.479739,
+                    0.964058
+                  ],
+                  [
+                    0.459516,
+                    0.962732
+                  ],
+                  [
+                    0.439371,
+                    0.960526
+                  ],
+                  [
+                    0.41934,
+                    0.957443
+                  ],
+                  [
+                    0.399464,
+                    0.953489
+                  ],
+                  [
+                    0.379779,
+                    0.948673
+                  ],
+                  [
+                    0.360322,
+                    0.943002
+                  ],
+                  [
+                    0.341132,
+                    0.936487
+                  ],
+                  [
+                    0.322244,
+                    0.929142
+                  ],
+                  [
+                    0.303694,
+                    0.92098
+                  ],
+                  [
+                    0.285518,
+                    0.912017
+                  ],
+                  [
+                    0.26775,
+                    0.902269
+                  ],
+                  [
+                    0.250424,
+                    0.891755
+                  ],
+                  [
+                    0.233574,
+                    0.880496
+                  ],
+                  [
+                    0.21723,
+                    0.868513
+                  ],
+                  [
+                    0.201425,
+                    0.855828
+                  ],
+                  [
+                    0.186188,
+                    0.842465
+                  ],
+                  [
+                    0.171549,
+                    0.828451
+                  ],
+                  [
+                    0.157535,
+                    0.813812
+                  ],
+                  [
+                    0.144172,
+                    0.798575
+                  ],
+                  [
+                    0.131487,
+                    0.78277
+                  ],
+                  [
+                    0.119504,
+                    0.766426
+                  ],
+                  [
+                    0.108245,
+                    0.749576
+                  ],
+                  [
+                    0.097731,
+                    0.73225
+                  ],
+                  [
+                    0.087983,
+                    0.714482
+                  ],
+                  [
+                    0.07902,
+                    0.696306
+                  ],
+                  [
+                    0.070858,
+                    0.677756
+                  ],
+                  [
+                    0.063513,
+                    0.658868
+                  ],
+                  [
+                    0.056998,
+                    0.639678
+                  ],
+                  [
+                    0.051327,
+                    0.620221
+                  ],
+                  [
+                    0.046511,
+                    0.600536
+                  ],
+                  [
+                    0.042557,
+                    0.58066
+                  ],
+                  [
+                    0.039474,
+                    0.560629
+                  ],
+                  [
+                    0.037268,
+                    0.540484
+                  ],
+                  [
+                    0.035942,
+                    0.520261
+                  ],
+                  [
+                    0.0355,
+                    0.5
+                  ],
+                  [
+                    0.035942,
+                    0.479739
+                  ],
+                  [
+                    0.037268,
+                    0.459516
+                  ],
+                  [
+                    0.039474,
+                    0.439371
+                  ],
+                  [
+                    0.042557,
+                    0.41934
+                  ],
+                  [
+                    0.046511,
+                    0.399464
+                  ],
+                  [
+                    0.051327,
+                    0.379779
+                  ],
+                  [
+                    0.056998,
+                    0.360322
+                  ],
+                  [
+                    0.063513,
+                    0.341132
+                  ],
+                  [
+                    0.070858,
+                    0.322244
+                  ],
+                  [
+                    0.07902,
+                    0.303694
+                  ],
+                  [
+                    0.087983,
+                    0.285518
+                  ],
+                  [
+                    0.097731,
+                    0.26775
+                  ],
+                  [
+                    0.108245,
+                    0.250424
+                  ],
+                  [
+                    0.119504,
+                    0.233574
+                  ],
+                  [
+                    0.131487,
+                    0.21723
+                  ],
+                  [
+                    0.144172,
+                    0.201425
+                  ],
+                  [
+                    0.157535,
+                    0.186188
+                  ],
+                  [
+                    0.171549,
+                    0.171549
+                  ],
+                  [
+                    0.186188,
+                    0.157535
+                  ],
+                  [
+                    0.201425,
+                    0.144172
+                  ],
+                  [
+                    0.21723,
+                    0.131487
+                  ],
+                  [
+                    0.233574,
+                    0.119504
+                  ],
+                  [
+                    0.250424,
+                    0.108245
+                  ],
+                  [
+                    0.26775,
+                    0.097731
+                  ],
+                  [
+                    0.285518,
+                    0.087983
+                  ],
+                  [
+                    0.303694,
+                    0.07902
+                  ],
+                  [
+                    0.322244,
+                    0.070858
+                  ],
+                  [
+                    0.341132,
+                    0.063513
+                  ],
+                  [
+                    0.360322,
+                    0.056998
+                  ],
+                  [
+                    0.379779,
+                    0.051327
+                  ],
+                  [
+                    0.399464,
+                    0.046511
+                  ],
+                  [
+                    0.41934,
+                    0.042557
+                  ],
+                  [
+                    0.439371,
+                    0.039474
+                  ],
+                  [
+                    0.459516,
+                    0.037268
+                  ],
+                  [
+                    0.479739,
+                    0.035942
+                  ],
+                  [
+                    0.5,
+                    0.0355
+                  ]
+                ],
+                "width": 8,
+                "color": "#ee8e68"
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "label-07",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "astronaut",
+          "position": [
+            270,
+            466
+          ],
+          "width": 396,
+          "shadow": 0.23,
+          "effects": [
+            {
+              "effect": "sketch_to_photo",
+              "start": 0.58,
+              "duration": 2.16,
+              "ease": "smoother",
+              "params": {
+                "drawing": "astronaut-drawing",
+                "shape": "ripped",
+                "feather": 19,
+                "intensity": 0.05
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "label-08",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "asset": "stock-1",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "night",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "moon-card",
+          "position": [
+            270,
+            461
+          ],
+          "width": 390,
+          "effects": [
+            {
+              "effect": "halftone_reveal",
+              "start": 0.31,
+              "duration": 2.53,
+              "ease": "linear",
+              "params": {
+                "spacing": 39,
+                "direction": "down"
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "label-09",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "asset": "stock-2",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "album",
+          "position": [
+            270,
+            442
+          ],
+          "width": 333,
+          "effects": [
+            {
+              "effect": "paper_fragment_assembly",
+              "start": 0.3,
+              "duration": 2.61,
+              "ease": "smoother",
+              "params": {
+                "grid": [
+                  4,
+                  3
+                ],
+                "intensity": 0.58
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "label-10",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ],
+      "motion_samples": 2,
+      "shutter": 0.36
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "asset": "stock-1",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "night",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "moon",
+          "position": [
+            332,
+            403
+          ],
+          "width": 221,
+          "depth": -0.62,
+          "shadow": 0.08
+        },
+        {
+          "asset": "terrain",
+          "position": [
+            296,
+            559
+          ],
+          "width": 462,
+          "depth": 0.1,
+          "shadow": 0.25
+        },
+        {
+          "asset": "rover",
+          "position": [
+            213,
+            554
+          ],
+          "width": 205,
+          "depth": 0.68,
+          "angle": -7,
+          "shadow": 0.31
+        },
+        {
+          "asset": "strip",
+          "position": [
+            358,
+            620
+          ],
+          "width": 249,
+          "depth": 0.97,
+          "angle": 4,
+          "shadow": 0.24
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "label-11",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ],
+      "camera": [
+        {
+          "effect": "multi_layer_parallax",
+          "start": 0.1,
+          "duration": 3.16,
+          "ease": "smoother",
+          "params": {
+            "offset": [
+              46,
+              4
+            ],
+            "zoom": 0.16,
+            "arc": 10
+          }
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "terrain",
+          "position": [
+            279,
+            533
+          ],
+          "width": 486,
+          "shadow": 0.17
+        },
+        {
+          "asset": "earth",
+          "position": [
+            271,
+            448
+          ],
+          "width": 185,
+          "shadow": 0.17
+        },
+        {
+          "asset": "strip",
+          "position": [
+            334,
+            595
+          ],
+          "width": 238,
+          "angle": -6,
+          "shadow": 0.2
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "label-12",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ],
+      "transition": {
+        "effect": "seamless_transition",
+        "start": 0.68,
+        "duration": 2.1,
+        "ease": "smoother",
+        "params": {
+          "shape": "iris",
+          "center": [
+            0.5,
+            0.46
+          ],
+          "feather": 28
+        },
+        "to": {
+          "layers": [
+            {
+              "asset": "stock-0",
+              "position": [
+                270,
+                480
+              ],
+              "width": 540,
+              "screen_space": true
+            },
+            {
+              "asset": "night-panel",
+              "position": [
+                270,
+                461
+              ],
+              "width": 446,
+              "shadow": 0.23
+            },
+            {
+              "asset": "moon",
+              "position": [
+                271,
+                448
+              ],
+              "width": 230,
+              "shadow": 0.08
+            },
+            {
+              "asset": "rover",
+              "position": [
+                363,
+                565
+              ],
+              "width": 186,
+              "angle": 7,
+              "shadow": 0.34
+            },
+            {
+              "asset": "terrain",
+              "position": [
+                280,
+                580
+              ],
+              "width": 408,
+              "shadow": 0.15
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

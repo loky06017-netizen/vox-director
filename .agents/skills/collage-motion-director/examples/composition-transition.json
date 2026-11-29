@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 16,
+  "assets": {
+    "moon": "../../../../examples/collage_motion/photos/moon-nearside-lroc-pia14011.webp",
+    "earth": "../../../../examples/collage_motion/photos/earthrise.jpg",
+    "rover": "../../../../examples/collage_motion/photos/apollo15-lrv.webp",
+    "field": "../../../../examples/collage_motion/photos/apollo17.webp"
+  },
+  "shots": [
+    {
+      "duration": 3.5,
+      "color": "#ebdcbb",
+      "layers": [
+        {
+          "asset": "earth",
+          "position": [
+            265,
+            463
+          ],
+          "width": 395,
+          "effects": [],
+          "depth": -0.45
+        },
+        {
+          "asset": "rover",
+          "position": [
+            165,
+            625
+          ],
+          "width": 189,
+          "effects": [],
+          "shadow": 0.24,
+          "angle": -8,
+          "depth": 0.7
+        }
+      ],
+      "transition": {
+        "effect": "seamless_transition",
+        "start": 0.65,
+        "duration": 2.12,
+        "ease": "smoother",
+        "params": {
+          "shape": "iris",
+          "center": [
+            0.5,
+            0.52
+          ],
+          "feather": 26
+        },
+        "to": {
+          "color": "#dedfc8",
+          "layers": [
+            {
+              "asset": "moon",
+              "position": [
+                265,
+                463
+              ],
+              "width": 399,
+              "effects": [],
+              "depth": -0.5
+            },
+            {
+              "asset": "field",
+              "position": [
+                370,
+                612
+              ],
+              "width": 183,
+              "effects": [],
+              "shadow": 0.24,
+              "angle": 8,
+              "depth": 0.72
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

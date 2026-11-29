@@ -67,10 +67,21 @@ def match_cut(pose, p, args, ctx):
     return replace(pose, image=match, x=pose.x + dx, y=pose.y + dy)
 
 
+def transition_frames(source, destination, progress, args):
+    """Composite two registered frames with a deterministic, feathered matte."""
+    if progress <= 0:
+        return source
+    if progress >= 1:
+        return destination
+    mask = wipe(source, progress, dict(args, feather=args.get("feather", 25)))
+    return Image.composite(destination, source, mask)
+
+
 @register("seamless_transition")
 def seamless_transition(pose, p, args, ctx):
+    if p <= 0:
+        return pose
     match = ImageOps.fit(
         ctx.assets[args["asset"]], pose.image.size, Image.Resampling.LANCZOS
     )
-    mask = wipe(pose.image, p, dict(args, feather=args.get("feather", 25)))
-    return replace(pose, image=Image.composite(match, pose.image, mask))
+    return replace(pose, image=transition_frames(pose.image, match, p, args))

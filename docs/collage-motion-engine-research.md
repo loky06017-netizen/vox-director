@@ -34,3 +34,15 @@
 | **Mask Reveal, Tear** | SVG Mask и SVG Displacement Map позволяют проявлять слой и искажать край маски. DirectionalWipe в GL Transitions порогово проявляет слой вдоль направления. Лицензия этого шейдера MIT. | В бумажном разрыве анимация маски дополняет разлёт половин листа и волокон. В движке край строится детерминированной полилинией и проходит по листу, разделяя его на самостоятельные фрагменты. [SVG Mask](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/mask) · [SVG Displacement Map](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feDisplacementMap) · [DirectionalWipe.glsl](https://raw.githubusercontent.com/gl-transitions/gl-transitions/master/transitions/DirectionalWipe.glsl) · [Ripped Page](https://github.com/harvzheng/de-lib) |
 
 Исследованные внешние библиотеки и шейдеры не требуются для запуска. В текущей реализации полосы проецируются перспективно, а их ориентация меняет свет и видимую сторону бумаги. Это обеспечивает плавную программную режиссуру и повторное использование эффектов в существующем Python-конвейере. Для тяжёлых 3D-сцен отдельный бэкенд Three.js или Blender можно ввести поверх той же модели сценария, сохранив текущий путь для массовых вертикальных роликов.
+
+## Готовые скиллы и источники для собственного пакета
+
+| Скилл | Практическая область |
+|---|---|
+| Remotion Agent Skills | React-композиции, ресурсные файлы, тайминг, рендер и лицензирование. [Документация](https://www.remotion.dev/docs/agents/skills) · [Исходники](https://github.com/remotion-dev/skills) |
+| GSAP AI Skills | Режиссура JavaScript-таймлайнов, SVG, плагины и движение по кривым. [Исходники](https://github.com/greensock/gsap-skills) |
+| dotLottie Web | Управление кадром, загрузка, встраивание и диагностика Lottie. [SKILL.md](https://github.com/lottiefiles/dotlottie-web/blob/main/SKILL.md) |
+| Papermotion | Постановка бумажного ролика, риги, детерминированная сцена, покадровый рендер. [Шаблон и скилл](https://github.com/francozanardi/papermotion) |
+| DCUF Paper Collage | Режиссура рваной бумаги, перекладной анимации и переходов. [Репозиторий](https://github.com/duycuf/dcuf-paper-collage) |
+
+При подготовке Collage Motion Director изучены опубликованные материалы. Пакет оформлен по формату Agent Skills. [Спецификация](https://agentskills.io/specification) · [Руководство OpenAI](https://developers.openai.com/plugins/build/skills)

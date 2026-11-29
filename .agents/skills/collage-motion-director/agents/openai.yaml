@@ -1,0 +1,4 @@
+interface:
+  display_name: "Collage Motion Director"
+  short_description: "Direct, render, and verify paper-collage motion"
+  default_prompt: "Turn this director's script into an effect plan, a Vox Director scene JSON, and a verified local MP4."

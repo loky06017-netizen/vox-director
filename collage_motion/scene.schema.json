@@ -179,8 +179,61 @@
           "items": {
             "$ref": "#/$defs/layer"
           }
+        },
+        "transition": {
+          "$ref": "#/$defs/composition_transition"
+        },
+        "overlays": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layer"
+          }
         }
       }
+    },
+    "composition": {
+      "type": "object",
+      "required": [
+        "layers"
+      ],
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layer"
+          }
+        },
+        "camera": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cue"
+          }
+        }
+      }
+    },
+    "composition_transition": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/cue"
+        },
+        {
+          "type": "object",
+          "required": [
+            "to"
+          ],
+          "properties": {
+            "effect": {
+              "const": "seamless_transition"
+            },
+            "to": {
+              "$ref": "#/$defs/composition"
+            }
+          }
+        }
+      ]
     }
   }
 }

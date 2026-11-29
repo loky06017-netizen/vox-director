@@ -73,12 +73,17 @@ def stroke_reveal(pose, p, args, ctx):
 
 
 def sketch(image):
+    """Render registered graphite strokes and hatching from tonal structure."""
     mono = ImageOps.grayscale(image)
-    edges = mono.filter(ImageFilter.FIND_EDGES)
-    edges = edges.filter(ImageFilter.GaussianBlur(0.55))
-    paper = ImageOps.colorize(ImageOps.invert(edges), "#233145", "#f0ddba").convert(
-        "RGBA"
-    )
+    tone = np.asarray(mono, dtype=np.float32)
+    local = np.asarray(mono.filter(ImageFilter.GaussianBlur(6)), dtype=np.float32)
+    yy, xx = np.ogrid[: image.height, : image.width]
+    ridge = np.maximum(0, local - tone) * 3.4
+    hatch = (np.sin((xx + yy * 0.73) * 1.08) > 0.62) * (255 - local) * 0.37
+    graphite = np.clip(245 - ridge - hatch - (255 - local) * 0.22, 12, 255)
+    paper = ImageOps.colorize(
+        Image.fromarray(graphite.astype(np.uint8)), "#22333c", "#f7e9cb"
+    ).convert("RGBA")
     paper.putalpha(image.getchannel("A"))
     return paper
 
@@ -151,9 +156,21 @@ def field_mask(image, p, seed, softness=0.05):
 def sketch_to_photo(pose, p, args, ctx):
     if p >= 1:
         return pose
-    paper = sketch(pose.image)
-    matte = field_mask(pose.image, p, ctx.seed + int(args.get("seed", 0)), 0.11)
-    return replace(pose, image=Image.composite(pose.image, paper, matte))
+    image = pose.image
+    drawing = ctx.assets.get(args.get("drawing"))
+    if args.get("drawing") and drawing is None:
+        raise ValueError(f"Unknown registered drawing {args['drawing']!r}")
+    if drawing is None:
+        drawing = sketch(image)
+    elif drawing.size != image.size:
+        raise ValueError("Sketch and photo must be registered to the same pixel canvas")
+    if p <= 0:
+        return replace(pose, image=drawing)
+    if args.get("shape"):
+        matte = wipe(image, p, args)
+    else:
+        matte = field_mask(image, p, ctx.seed + int(args.get("seed", 0)), 0.11)
+    return replace(pose, image=Image.composite(image, drawing, matte))
 
 
 @register("halftone_reveal")

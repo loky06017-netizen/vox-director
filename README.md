@@ -41,8 +41,9 @@ Animate PNG cutouts and paper surfaces with an offline Python timeline. The engi
 32 effects and a rendered 12-effect showreel recipe. It exports standalone MP4 files or supplies
 local clips to the existing Vox Director assembler.
 
-See the [Collage Motion Engine guide](docs/collage-motion-engine.md) and
-[stack comparison](docs/collage-motion-engine-research.md).
+See the [Collage Motion Engine guide](docs/collage-motion-engine.md),
+[12-effect photographic showreel report](docs/collage-motion-engine-delivery.md), and
+[Collage Motion Director skill](.agents/skills/collage-motion-director/SKILL.md).
 
 ## What it is
 

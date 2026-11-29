@@ -132,11 +132,12 @@ class Cue:
             dict(value.get("params", {})),
         )
 
+    def progress(self, t: float) -> float:
+        value = self.easing(unit((t - self.start) / (self.end - self.start)))
+        return 1 - value if self.reverse else value
+
     def apply(self, state, t: float, ctx: Context):
-        progress = self.easing(unit((t - self.start) / (self.end - self.start)))
-        return self.effect.function(
-            state, 1 - progress if self.reverse else progress, self.options, ctx
-        )
+        return self.effect.function(state, self.progress(t), self.options, ctx)
 
 
 @dataclass(frozen=True)
@@ -156,13 +157,26 @@ class Layer:
 
 
 @dataclass(frozen=True)
-class Shot:
-    frames: int
+class Composition:
     color: tuple[int, ...]
     layers: tuple[Layer, ...]
     camera: tuple[Cue, ...]
+
+
+@dataclass(frozen=True)
+class CompositionTransition:
+    cue: Cue
+    destination: Composition
+
+
+@dataclass(frozen=True)
+class Shot:
+    frames: int
+    composition: Composition
     shutter: float
     samples: int
+    transition: CompositionTransition | None
+    overlays: tuple[Layer, ...]
 
 
 def hold_images(paths: dict, folder: Path) -> dict[str, Image.Image]:
@@ -223,14 +237,33 @@ class Timeline:
         shutter = float(row.get("shutter", 0.5))
         if frames <= 0 or samples not in range(1, 9) or not 0 <= shutter <= 1:
             raise ValueError("Shot length, motion samples or shutter is invalid")
-        layers = sorted(row["layers"], key=lambda layer: layer.get("z", 0))
+        transition = None
+        if "transition" in row:
+            value = row["transition"]
+            if value["effect"] != "seamless_transition":
+                raise ValueError(
+                    "A composition transition must use seamless_transition"
+                )
+            cue = Cue.parse(value, "layer")
+            if cue.end > frames / self.fps:
+                raise ValueError("The composition transition extends beyond its shot")
+            transition = CompositionTransition(cue, self.parse_composition(value["to"]))
+        overlays = tuple(
+            parse_layer(dict(layer, screen_space=True), self.context.assets)
+            for layer in sorted(
+                row.get("overlays", []), key=lambda layer: layer.get("z", 0)
+            )
+        )
         return Shot(
-            frames,
+            frames, self.parse_composition(row), shutter, samples, transition, overlays
+        )
+
+    def parse_composition(self, row: dict) -> Composition:
+        layers = sorted(row["layers"], key=lambda layer: layer.get("z", 0))
+        return Composition(
             ImageColor.getcolor(row.get("color", "#f5ead4"), "RGBA"),
             tuple(parse_layer(layer, self.context.assets) for layer in layers),
             tuple(Cue.parse(effect, "camera") for effect in row.get("camera", [])),
-            shutter,
-            samples,
         )
 
     def frame(self, index: int) -> Image.Image:
@@ -257,12 +290,32 @@ class Timeline:
         return result
 
     def draw(self, shot: Shot, t: float) -> Image.Image:
+        from .camera import transition_frames
+
+        transition = shot.transition
+        amount = transition.cue.progress(t) if transition else 0
+        if amount >= 1:
+            canvas = self.draw_composition(transition.destination, t)
+        else:
+            canvas = self.draw_composition(shot.composition, t)
+            if amount > 0:
+                other = self.draw_composition(transition.destination, t)
+                canvas = transition_frames(
+                    canvas, other, amount, transition.cue.options
+                )
         camera = Camera()
-        for cue in shot.camera:
-            camera = cue.apply(camera, t, self.context)
-        canvas = Image.new("RGBA", (self.width, self.height), shot.color)
         factor = self.width / self.design_width
-        for layer in shot.layers:
+        for layer in shot.overlays:
+            layer.draw(canvas, t, camera, self.context, factor)
+        return canvas
+
+    def draw_composition(self, composition: Composition, t: float) -> Image.Image:
+        camera = Camera()
+        for cue in composition.camera:
+            camera = cue.apply(camera, t, self.context)
+        canvas = Image.new("RGBA", (self.width, self.height), composition.color)
+        factor = self.width / self.design_width
+        for layer in composition.layers:
             layer.draw(canvas, t, camera, self.context, factor)
         return canvas
 

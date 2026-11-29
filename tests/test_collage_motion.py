@@ -120,6 +120,23 @@ class EffectsTest(unittest.TestCase):
             self.other.tobytes(),
         )
 
+    def test_registered_drawing_and_photo_are_exact_at_endpoints(self):
+        fn = EFFECTS["sketch_to_photo"].function
+        options = {"drawing": "b", "shape": "ripped", "feather": 0}
+        self.assertEqual(
+            fn(self.pose, 0, options, self.context).image.tobytes(),
+            self.other.tobytes(),
+        )
+        self.assertEqual(
+            fn(self.pose, 1, options, self.context).image.tobytes(),
+            self.image.tobytes(),
+        )
+        halfway = fn(self.pose, 0.5, options, self.context).image.tobytes()
+        self.assertNotEqual(halfway, self.image.tobytes())
+        self.assertNotEqual(halfway, self.other.tobytes())
+        with self.assertRaisesRegex(ValueError, "same pixel canvas"):
+            fn(self.pose, 0.5, options, Context({"b": Image.new("RGBA", (3, 3))}, 0))
+
 
 class PipelineTest(unittest.TestCase):
     def make_scene(self, where):
@@ -192,6 +209,58 @@ class PipelineTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "broken effect"):
                 render_mp4(timeline, target)
             self.assertEqual(target.read_bytes(), b"existing file")
+
+    def test_composition_transition_renders_both_stacks_and_anchors_overlay(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            Image.new("RGBA", (10, 10), "yellow").save(root / "overlay.png")
+            Image.new("RGBA", (18, 18), "lime").save(root / "a.png")
+            Image.new("RGBA", (18, 18), "cyan").save(root / "b.png")
+            doc = {
+                "version": 1,
+                "fps": 10,
+                "size": [120, 100],
+                "assets": {"label": "overlay.png", "a": "a.png", "b": "b.png"},
+                "shots": [
+                    {
+                        "duration": 2,
+                        "color": "red",
+                        "layers": [{"asset": "a", "position": [18, 29]}],
+                        "transition": {
+                            "effect": "seamless_transition",
+                            "start": 0.2,
+                            "duration": 1.2,
+                            "ease": "linear",
+                            "params": {"shape": "iris", "feather": 0},
+                            "to": {
+                                "color": "blue",
+                                "layers": [{"asset": "b", "position": [60, 50]}],
+                                "camera": [
+                                    {
+                                        "effect": "camera_pan",
+                                        "duration": 2,
+                                        "params": {"offset": [12, 0]},
+                                    }
+                                ],
+                            },
+                        },
+                        "overlays": [{"asset": "label", "position": [60, 10]}],
+                    }
+                ],
+            }
+            scene = Timeline(doc, root)
+            before, middle, after = [scene.frame(i) for i in (0, 8, 17)]
+            self.assertEqual(before.getpixel((18, 29)), (0, 255, 0, 255))
+            self.assertEqual(middle.getpixel((4, 95)), (255, 0, 0, 255))
+            self.assertEqual(middle.getpixel((56, 50)), (0, 255, 255, 255))
+            self.assertEqual(after.getpixel((4, 95)), (0, 0, 255, 255))
+            self.assertEqual(after.getpixel((52, 50)), (0, 255, 255, 255))
+            self.assertTrue(
+                all(
+                    im.getpixel((60, 10)) == (255, 255, 0, 255)
+                    for im in (before, middle, after)
+                )
+            )
 
     def test_invalid_cue_does_not_silently_disappear(self):
         with self.assertRaisesRegex(ValueError, "effect"):

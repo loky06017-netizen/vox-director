@@ -8,17 +8,17 @@
 
 ```bash
 python -m pip install -e .
-python examples/collage_motion/build_showreel.py out/collage-showreel
-python -m collage_motion render out/collage-showreel/showreel.json out/collage-showreel/collage-motion-showreel.mp4
+python -m examples.collage_motion.build_photo_showreel out/photo-showreel
+python -m collage_motion render out/photo-showreel/showreel.json out/photo-showreel/collage-motion-showreel-photographic.mp4
 ```
 
 ```bash
 python -m collage_motion effects
-python -m collage_motion frame out/collage-showreel/showreel.json 111 out/collage-showreel/frame.png
+python -m collage_motion frame out/photo-showreel/showreel.json 51 out/photo-showreel/frame.png
 python -m unittest discover -s tests -v
 ```
 
-В каталоге **Collage Motion Engine Showreel** 12 демонстраций и заставка. Хронометраж 36,3 с. Вертикальный кадр 1080 × 1920, 30 FPS. Звуковая дорожка в демонстрации отсутствует. Изображения создаёт локальный скрипт, который использует оригинальные вектороподобные формы и процедурные текстуры.
+В актуальном каталоге **Lunar Field Notes** 12 демонстраций на фотографиях NASA и процедурной бумаге. Хронометраж 42 секунды. Размер 1080 × 1920, 30 FPS, H.264 MP4 без звуковой дорожки. Первый демонстрационный сценарий по-прежнему можно собрать скриптом `examples/collage_motion/build_showreel.py`. [Отчёт о новой версии](collage-motion-engine-delivery.md)
 
 ## Сценарий
 
@@ -62,6 +62,8 @@ python -m unittest discover -s tests -v
 
 `start` и `duration` измеряются в секундах сцены. `speed` делит длительность. `ease` поддерживает `linear`, `smooth`, `smoother`, `in`, `out` и `spring`. `reverse` переворачивает прогресс эффекта. Для выборочного размытия движения можно задать в сцене `motion_samples: 2` и `shutter: 0.5`. Кадр включает среднее нескольких экспозиций внутри интервала затвора.
 
+Для перехода между двумя композициями задайте `transition` в сцене. Внутри укажите тайминг эффекта `seamless_transition` и `to` с собственными `color`, `layers` и опциональными `camera`. Обе композиции вычисляются на времени текущей сцены. Пропишите подписи в массиве `overlays`, который отрисовывается после перехода и не принадлежит ни одной из композиций. [Рабочий JSON-пример](../.agents/skills/collage-motion-director/examples/composition-transition.json)
+
 Сценарии можно проверять редактором с поддержкой [JSON Schema](../collage_motion/scene.schema.json). Вызывающая система может сформировать JSON из текста вне процесса рендера. Сам рендерер принимает структурированные данные.
 
 ## Эффекты
@@ -69,9 +71,9 @@ python -m unittest discover -s tests -v
 | Группа | Имена и основные параметры |
 |---|---|
 | Бумага | `paper_unfold` — `panels`, `intensity` в градусах. `paper_fold` — `hinge` от 0 до 1, `intensity` в градусах. `paper_roll` — `radius` как доля ширины. `paper_curl` — `hinge`, `intensity`, `settle`. `paper_tear` — `intensity`, `seed`, `fiber`. `page_turn` — `intensity` кривизны. `paper_crumple` — `grid`, `intensity`, `seed`. `paper_fragment_assembly` — `grid` [колонки, строки], `intensity`, `seed`, `stagger`. |
-| Проявление | `stroke_reveal` — `path` в нормированных координатах, `width`, `color`. `hand_draw_reveal` — `paths`, `width`, `seed`. `sketch_to_photo` — `seed`. `halftone_reveal` — `spacing`, `direction`. `ink_reveal` — `seed`, `softness`. `brush_reveal` — `strokes`, `direction`, `seed`. `erase_reveal` — `seed`. `mask_reveal` — `shape` (`ripped` или `iris`), `direction`, `center`, `feather`. |
+| Проявление | `stroke_reveal` — `path` в нормированных координатах, `width`, `color`. `hand_draw_reveal` — `paths`, `width`, `seed`. `sketch_to_photo` — `drawing` для зарегистрированного рисунка, `shape` или `seed` для выбора маски. `halftone_reveal` — `spacing`, `direction`. `ink_reveal` — `seed`, `softness`. `brush_reveal` — `strokes`, `direction`, `seed`. `erase_reveal` — `seed`. `mask_reveal` — `shape` (`ripped` или `iris`), `direction`, `center`, `feather`. |
 | Вырезки | `cutout_drop` — `height`, `angle`, `shadow`. `cutout_flip` — `direction`, `perspective`, `protect_portrait`. `cutout_slide` — `offset` или `trajectory`, `elasticity`, `angle`. `collage_assembly` — `order`, `count`, `stagger`, `entrance`. `stop_motion` — `fps`, `intensity`, `seed`. `puppet_animation` — `parts` с `asset`, `pivot`, `angle`, `phase`, `cycles`, `offset`. `photo_morph` — `asset` и опциональные `from_points`, `to_points`, `triangles`. `cutout_shadow` — `height`, `travel`, `strength`. |
-| Камера и монтаж | `multi_layer_parallax` — `offset`, `zoom`, `arc`. `camera_push_in` и `camera_pull_out` — `zoom`. `camera_pan` — `offset`. `camera_orbit` — `degrees`, `radius`. `rack_focus` — `depths`, `aperture`. `match_cut` — `asset`, `cut_at`, `register`. `seamless_transition` — `asset`, `feather`, `direction`. Первые шесть задаются в `camera`, два монтажных эффекта задаются на слое. |
+| Камера и монтаж | `multi_layer_parallax` — `offset`, `zoom`, `arc`. `camera_push_in` и `camera_pull_out` — `zoom`. `camera_pan` — `offset`. `camera_orbit` — `degrees`, `radius`. `rack_focus` — `depths`, `aperture`. `match_cut` — `asset`, `cut_at`, `register`. `seamless_transition` — `asset`, `feather`, `direction`. Первые шесть задаются в `camera`. `match_cut` применяется к слою, а `seamless_transition` поддерживает и слой, и полную композицию через `transition.to`. |
 
 Для перспективных поверхностей доступны `direction` (вправо, влево, вверх, вниз через `right`, `left`, `up`, `down`), `perspective`, `back` и `shadow`. Оборот листа имеет собственный цвет, а освещение зависит от ориентации полос и граней. При сгибе, завитке и рулоне изображение проецируется на движущиеся панели. Смятие аппроксимируется сеткой. Сортировка граней по средней глубине рассчитана на короткие редакционные эффекты и может показывать пересечения на экстремальной геометрии. Дополнительный GPU-решатель столкновений для этих эффектов не используется.
 
