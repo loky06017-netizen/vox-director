@@ -35,6 +35,15 @@ https://github.com/user-attachments/assets/ed08d230-7bcb-4b48-a17d-23c079208f9f
 
 ---
 
+## Local Collage Motion Engine
+
+Animate PNG cutouts and paper surfaces with an offline Python timeline. The engine includes
+32 effects and a rendered 12-effect showreel recipe. It exports standalone MP4 files or supplies
+local clips to the existing Vox Director assembler.
+
+See the [Collage Motion Engine guide](docs/collage-motion-engine.md) and
+[stack comparison](docs/collage-motion-engine-research.md).
+
 ## What it is
 
 The look is the modern editorial **paper-collage** popularized by Vox explainers: hand-cut paper cut-outs, torn edges, tape, halftone dots, newspaper clippings, bold flat color per beat, big cut-out headlines — brought to life with motion, a narrator, music and captions.

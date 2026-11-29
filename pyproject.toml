@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "collage-motion-engine"
+version = "0.1.0"
+description = "Offline compositing and animation for layered paper collages"
+requires-python = ">=3.10"
+dependencies = ["Pillow>=10.1", "numpy>=1.24"]
+
+[project.scripts]
+collage-motion = "collage_motion.__main__:main"
+
+[tool.setuptools]
+packages = ["collage_motion"]
+
+[tool.setuptools.package-data]
+collage_motion = ["scene.schema.json"]
