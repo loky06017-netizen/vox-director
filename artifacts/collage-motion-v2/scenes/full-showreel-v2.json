@@ -1,0 +1,2454 @@
+{
+  "version": 1,
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 684,
+  "assets": {
+    "astronaut-drawing": "assets/astronaut-drawing.png",
+    "astronaut": "assets/astronaut.png",
+    "blank-square": "assets/blank-square.png",
+    "blank-type": "assets/blank-type.png",
+    "detail-01": "assets/detail-01.png",
+    "detail-02": "assets/detail-02.png",
+    "detail-03": "assets/detail-03.png",
+    "detail-04": "assets/detail-04.png",
+    "detail-05": "assets/detail-05.png",
+    "detail-06": "assets/detail-06.png",
+    "detail-07": "assets/detail-07.png",
+    "detail-08": "assets/detail-08.png",
+    "detail-09": "assets/detail-09.png",
+    "detail-10": "assets/detail-10.png",
+    "detail-11": "assets/detail-11.png",
+    "detail-12": "assets/detail-12.png",
+    "detail-13": "assets/detail-13.png",
+    "detail-14": "assets/detail-14.png",
+    "detail-15": "assets/detail-15.png",
+    "detail-16": "assets/detail-16.png",
+    "detail-17": "assets/detail-17.png",
+    "detail-18": "assets/detail-18.png",
+    "detail-19": "assets/detail-19.png",
+    "detail-20": "assets/detail-20.png",
+    "detail-21": "assets/detail-21.png",
+    "detail-22": "assets/detail-22.png",
+    "detail-23": "assets/detail-23.png",
+    "detail-24": "assets/detail-24.png",
+    "earth": "assets/earth.png",
+    "earthrise": "assets/earthrise.png",
+    "field": "assets/field.png",
+    "folio": "assets/folio.png",
+    "lunar-texture": "assets/lunar-texture.png",
+    "madeira-coast": "assets/madeira-coast.png",
+    "madeira-joint-base": "assets/madeira-joint-base.png",
+    "madeira-joint-head": "assets/madeira-joint-head.png",
+    "madeira-joint-near_arm": "assets/madeira-joint-near_arm.png",
+    "madeira-joint-near_foot": "assets/madeira-joint-near_foot.png",
+    "madeira-joint-near_forearm": "assets/madeira-joint-near_forearm.png",
+    "madeira-joint-near_hand": "assets/madeira-joint-near_hand.png",
+    "madeira-joint-near_shin": "assets/madeira-joint-near_shin.png",
+    "madeira-joint-near_shoulder": "assets/madeira-joint-near_shoulder.png",
+    "madeira-joint-near_thigh": "assets/madeira-joint-near_thigh.png",
+    "madeira-joint-rear_arm": "assets/madeira-joint-rear_arm.png",
+    "madeira-joint-rear_foot": "assets/madeira-joint-rear_foot.png",
+    "madeira-joint-rear_forearm": "assets/madeira-joint-rear_forearm.png",
+    "madeira-joint-rear_hand": "assets/madeira-joint-rear_hand.png",
+    "madeira-joint-rear_shin": "assets/madeira-joint-rear_shin.png",
+    "madeira-joint-rear_shoulder": "assets/madeira-joint-rear_shoulder.png",
+    "madeira-joint-rear_thigh": "assets/madeira-joint-rear_thigh.png",
+    "madeira-joint-torso": "assets/madeira-joint-torso.png",
+    "moon-card": "assets/moon-card.png",
+    "moon": "assets/moon.png",
+    "morph-diamond": "assets/morph-diamond.png",
+    "morph-round": "assets/morph-round.png",
+    "night-panel": "assets/night-panel.png",
+    "night": "assets/night.png",
+    "orbit-guide": "assets/orbit-guide.png",
+    "rover": "assets/rover.png",
+    "stock-0": "assets/stock-0.png",
+    "stock-1": "assets/stock-1.png",
+    "stock-2": "assets/stock-2.png",
+    "stock-3": "assets/stock-3.png",
+    "strip": "assets/strip.png",
+    "terrain": "assets/terrain.png"
+  },
+  "vectors": {
+    "diamond": "assets/diamond.svg",
+    "disk-detail": "assets/disk-detail.svg",
+    "disk": "assets/disk.svg",
+    "mask-shard": "assets/mask-shard.svg",
+    "rover-details": "assets/rover-details.svg",
+    "rover-outline": "assets/rover-outline.svg"
+  },
+  "shots": [
+    {
+      "name": "paper_unfold",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "earthrise",
+          "position": [
+            270,
+            467
+          ],
+          "width": 400,
+          "effects": [
+            {
+              "effect": "paper_unfold",
+              "start": 0.35,
+              "duration": 2.48,
+              "ease": "smoother",
+              "params": {
+                "panels": 4,
+                "intensity": 78,
+                "perspective": 2.45,
+                "shadow": 0.31
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-01",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "paper_fold",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-2",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "rover",
+          "position": [
+            270,
+            466
+          ],
+          "width": 398,
+          "effects": [
+            {
+              "effect": "paper_fold",
+              "start": 0.55,
+              "duration": 2.2,
+              "ease": "smoother",
+              "params": {
+                "hinge": 0.47,
+                "intensity": 146,
+                "perspective": 2.55,
+                "shadow": 0.37
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-02",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "paper_roll",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-1",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "field",
+          "position": [
+            265,
+            460
+          ],
+          "width": 365,
+          "effects": [
+            {
+              "effect": "paper_roll",
+              "start": 0.37,
+              "duration": 2.45,
+              "ease": "smoother",
+              "params": {
+                "direction": "left",
+                "radius": 0.091,
+                "perspective": 2.52,
+                "shadow": 0.36
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-03",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "paper_curl",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "moon-card",
+          "position": [
+            270,
+            463
+          ],
+          "width": 390,
+          "effects": [
+            {
+              "effect": "paper_curl",
+              "start": 0.32,
+              "duration": 3.3,
+              "ease": "linear",
+              "params": {
+                "corner": "bottom-right",
+                "intensity": 217,
+                "elasticity": 0.37,
+                "shadow": 0.47
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-04",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "page_turn",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-2",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "folio",
+          "position": [
+            164,
+            468
+          ],
+          "width": 215,
+          "shadow": 0.2
+        },
+        {
+          "asset": "rover",
+          "position": [
+            376,
+            469
+          ],
+          "width": 219,
+          "shadow": 0.22
+        },
+        {
+          "asset": "earthrise",
+          "position": [
+            376,
+            465
+          ],
+          "width": 219,
+          "effects": [
+            {
+              "effect": "page_turn",
+              "start": 0.58,
+              "duration": 2.2,
+              "ease": "smoother",
+              "params": {
+                "perspective": 2.9,
+                "shadow": 0.3,
+                "intensity": 0.52
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-05",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "paper_tear",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-3",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "moon-card",
+          "position": [
+            270,
+            466
+          ],
+          "width": 401,
+          "shadow": 0.26
+        },
+        {
+          "asset": "earthrise",
+          "position": [
+            270,
+            465
+          ],
+          "width": 400,
+          "shadow": 0.22,
+          "effects": [
+            {
+              "effect": "paper_tear",
+              "start": 0.58,
+              "duration": 2.19,
+              "ease": "linear",
+              "params": {
+                "intensity": 1.26,
+                "fiber": "#f4dfb8"
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-06",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "paper_crumple",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "field",
+          "position": [
+            270,
+            463
+          ],
+          "width": 400,
+          "effects": [
+            {
+              "effect": "paper_crumple",
+              "start": 0.5,
+              "duration": 2.92,
+              "ease": "smoother",
+              "params": {
+                "grid": 7,
+                "intensity": 0.99,
+                "shadow": 0.38
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-07",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "stroke_reveal",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "orbit-guide",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "blank-square",
+          "position": [
+            270,
+            463
+          ],
+          "width": 415,
+          "effects": [
+            {
+              "effect": "stroke_reveal",
+              "start": 0.37,
+              "duration": 3.4,
+              "ease": "linear",
+              "params": {
+                "svg": "disk",
+                "detail_svg": "disk-detail",
+                "fill_asset": "lunar-texture",
+                "fill_start": 0.73,
+                "medium": "ink",
+                "pressure": [
+                  [
+                    0,
+                    0.62
+                  ],
+                  [
+                    0.21,
+                    1.45
+                  ],
+                  [
+                    0.4,
+                    0.61
+                  ],
+                  [
+                    0.72,
+                    1.36
+                  ],
+                  [
+                    1,
+                    0.55
+                  ]
+                ],
+                "width": 7.4
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-08",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "hand_draw_animation",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-2",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "blank-square",
+          "position": [
+            270,
+            463
+          ],
+          "width": 460,
+          "effects": [
+            {
+              "effect": "hand_draw_animation",
+              "start": 0.25,
+              "duration": 3.57,
+              "ease": "linear",
+              "params": {
+                "svg": "rover-outline",
+                "detail_svg": "rover-details",
+                "texture_asset": "rover",
+                "width": 5.9,
+                "spacing": 17
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-09",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "sketch_to_photo",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "astronaut",
+          "position": [
+            270,
+            466
+          ],
+          "width": 396,
+          "shadow": 0.23,
+          "effects": [
+            {
+              "effect": "sketch_to_photo",
+              "start": 0.58,
+              "duration": 2.16,
+              "ease": "smoother",
+              "params": {
+                "drawing": "astronaut-drawing",
+                "shape": "ripped",
+                "feather": 19,
+                "intensity": 0.05
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-10",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "brush_reveal",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-1",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "field",
+          "position": [
+            270,
+            463
+          ],
+          "width": 425,
+          "shadow": 0.21,
+          "effects": [
+            {
+              "effect": "brush_reveal",
+              "start": 0.35,
+              "duration": 3.25,
+              "ease": "smoother",
+              "params": {
+                "strokes": 8
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-11",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "ink_spread",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "astronaut",
+          "position": [
+            270,
+            463
+          ],
+          "width": 419,
+          "shadow": 0.17,
+          "effects": [
+            {
+              "effect": "ink_spread",
+              "start": 0.3,
+              "duration": 3.38,
+              "ease": "smoother",
+              "params": {
+                "sources": [
+                  [
+                    0.24,
+                    0.46,
+                    0
+                  ],
+                  [
+                    0.58,
+                    0.36,
+                    0.17
+                  ],
+                  [
+                    0.68,
+                    0.67,
+                    0.28
+                  ]
+                ],
+                "roughness": 0.75,
+                "softness": 0.095
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-12",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "halftone_reveal",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-1",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "night",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "moon-card",
+          "position": [
+            270,
+            461
+          ],
+          "width": 390,
+          "effects": [
+            {
+              "effect": "halftone_reveal",
+              "start": 0.31,
+              "duration": 2.53,
+              "ease": "linear",
+              "params": {
+                "spacing": 39,
+                "direction": "down"
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-13",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "dynamic_mask",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-2",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "earthrise",
+          "position": [
+            270,
+            463
+          ],
+          "width": 465,
+          "shadow": 0.3,
+          "effects": [
+            {
+              "effect": "dynamic_mask",
+              "start": 0.36,
+              "duration": 3.46,
+              "ease": "smoother",
+              "params": {
+                "masks": [
+                  {
+                    "shape": "ellipse",
+                    "center": [
+                      0.34,
+                      0.33
+                    ],
+                    "radii": [
+                      0.3,
+                      0.27
+                    ],
+                    "duration": 0.67
+                  },
+                  {
+                    "shape": "torn",
+                    "center": [
+                      0.66,
+                      0.62
+                    ],
+                    "radii": [
+                      0.34,
+                      0.31
+                    ],
+                    "start": 0.2,
+                    "duration": 0.8
+                  },
+                  {
+                    "shape": "svg",
+                    "svg": "mask-shard",
+                    "center": [
+                      0.42,
+                      0.68
+                    ],
+                    "scale": 0.58,
+                    "start": 0.36,
+                    "duration": 0.61
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-14",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "paper_fragment_assembly",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-2",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "rover",
+          "position": [
+            270,
+            463
+          ],
+          "width": 376,
+          "shadow": 0.09,
+          "effects": [
+            {
+              "effect": "paper_fragment_assembly",
+              "start": 0.21,
+              "duration": 3.56,
+              "ease": "linear",
+              "params": {
+                "entrances": [
+                  "unfold",
+                  "flip",
+                  "drop",
+                  "stroke",
+                  "halftone",
+                  "mask",
+                  "under",
+                  "tear"
+                ],
+                "grid": [
+                  4,
+                  2
+                ],
+                "intensity": 0.81,
+                "shadow": 0.38
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-15",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "puppet_animation",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-3",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "madeira-coast",
+          "position": [
+            348,
+            362
+          ],
+          "width": 248,
+          "shadow": 0.2,
+          "angle": -7
+        },
+        {
+          "asset": "madeira-joint-base",
+          "position": [
+            267,
+            477
+          ],
+          "width": 305,
+          "shadow": 0.31,
+          "effects": [
+            {
+              "effect": "puppet_animation",
+              "start": 0.41,
+              "duration": 3.22,
+              "ease": "linear",
+              "params": {
+                "rig": [
+                  {
+                    "name": "torso",
+                    "asset": "madeira-joint-torso",
+                    "parent": null,
+                    "pivot": [
+                      0.5527704485488126,
+                      0.4889632107023411
+                    ],
+                    "origin": [
+                      0.20580474934036938,
+                      0.19665551839464884
+                    ],
+                    "z": 6,
+                    "limits": [
+                      -1.25,
+                      1.25
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        0.0
+                      ],
+                      [
+                        0.64,
+                        -1.055
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "head",
+                    "asset": "madeira-joint-head",
+                    "parent": "torso",
+                    "pivot": [
+                      0.4920844327176781,
+                      0.2468227424749164
+                    ],
+                    "origin": [
+                      0.24010554089709762,
+                      0.018729096989966554
+                    ],
+                    "z": 8,
+                    "limits": [
+                      -1.85,
+                      1.85
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        1.759
+                      ],
+                      [
+                        0.64,
+                        -0.46
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_shoulder",
+                    "asset": "madeira-joint-rear_shoulder",
+                    "parent": "torso",
+                    "pivot": [
+                      0.31398416886543534,
+                      0.2976588628762542
+                    ],
+                    "origin": [
+                      0.19261213720316622,
+                      0.231438127090301
+                    ],
+                    "z": 3,
+                    "limits": [
+                      -2.8,
+                      2.8
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        2.364
+                      ],
+                      [
+                        0.64,
+                        -0.0
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_arm",
+                    "asset": "madeira-joint-rear_arm",
+                    "parent": "rear_shoulder",
+                    "pivot": [
+                      0.2638522427440633,
+                      0.3511705685618729
+                    ],
+                    "origin": [
+                      0.158311345646438,
+                      0.31906354515050167
+                    ],
+                    "z": 2,
+                    "limits": [
+                      -3.2,
+                      3.2
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        1.542
+                      ],
+                      [
+                        0.64,
+                        1.542
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_forearm",
+                    "asset": "madeira-joint-rear_forearm",
+                    "parent": "rear_arm",
+                    "pivot": [
+                      0.21503957783641162,
+                      0.4367892976588629
+                    ],
+                    "origin": [
+                      0.11213720316622691,
+                      0.40267558528428093
+                    ],
+                    "z": 2,
+                    "limits": [
+                      -3.6,
+                      3.6
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -1.112
+                      ],
+                      [
+                        0.64,
+                        3.487
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_hand",
+                    "asset": "madeira-joint-rear_hand",
+                    "parent": "rear_forearm",
+                    "pivot": [
+                      0.16094986807387862,
+                      0.5103678929765886
+                    ],
+                    "origin": [
+                      0.09894459102902374,
+                      0.4842809364548495
+                    ],
+                    "z": 2,
+                    "limits": [
+                      -3.4,
+                      3.4
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -2.327
+                      ],
+                      [
+                        0.64,
+                        3.34
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_shoulder",
+                    "asset": "madeira-joint-near_shoulder",
+                    "parent": "torso",
+                    "pivot": [
+                      0.7229551451187335,
+                      0.28695652173913044
+                    ],
+                    "origin": [
+                      0.6596306068601583,
+                      0.2254180602006689
+                    ],
+                    "z": 9,
+                    "limits": [
+                      -2.15,
+                      2.15
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -2.112
+                      ],
+                      [
+                        0.64,
+                        1.472
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_arm",
+                    "asset": "madeira-joint-near_arm",
+                    "parent": "near_shoulder",
+                    "pivot": [
+                      0.820580474934037,
+                      0.3137123745819398
+                    ],
+                    "origin": [
+                      0.7348284960422163,
+                      0.24816053511705685
+                    ],
+                    "z": 10,
+                    "limits": [
+                      -4.15,
+                      4.15
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -4.076
+                      ],
+                      [
+                        0.64,
+                        1.528
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_forearm",
+                    "asset": "madeira-joint-near_forearm",
+                    "parent": "near_arm",
+                    "pivot": [
+                      0.8746701846965699,
+                      0.38929765886287626
+                    ],
+                    "origin": [
+                      0.6517150395778364,
+                      0.34448160535117056
+                    ],
+                    "z": 11,
+                    "limits": [
+                      -5.6,
+                      5.6
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -4.53
+                      ],
+                      [
+                        0.64,
+                        -0.352
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_hand",
+                    "asset": "madeira-joint-near_hand",
+                    "parent": "near_forearm",
+                    "pivot": [
+                      0.7071240105540897,
+                      0.462876254180602
+                    ],
+                    "origin": [
+                      0.5448548812664907,
+                      0.44214046822742475
+                    ],
+                    "z": 12,
+                    "limits": [
+                      -4.0,
+                      4.0
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -1.927
+                      ],
+                      [
+                        0.64,
+                        -1.927
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_thigh",
+                    "asset": "madeira-joint-rear_thigh",
+                    "parent": "torso",
+                    "pivot": [
+                      0.6385224274406333,
+                      0.5505016722408027
+                    ],
+                    "origin": [
+                      0.4656992084432718,
+                      0.5297658862876254
+                    ],
+                    "z": 1,
+                    "limits": [
+                      -3.2,
+                      3.2
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -1.362
+                      ],
+                      [
+                        0.64,
+                        3.175
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_shin",
+                    "asset": "madeira-joint-rear_shin",
+                    "parent": "rear_thigh",
+                    "pivot": [
+                      0.6134564643799473,
+                      0.7083612040133779
+                    ],
+                    "origin": [
+                      0.4313984168865435,
+                      0.6755852842809364
+                    ],
+                    "z": 1,
+                    "limits": [
+                      -5,
+                      5
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -4.222
+                      ],
+                      [
+                        0.64,
+                        4.524
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_foot",
+                    "asset": "madeira-joint-rear_foot",
+                    "parent": "rear_shin",
+                    "pivot": [
+                      0.49076517150395776,
+                      0.8046822742474916
+                    ],
+                    "origin": [
+                      0.3021108179419525,
+                      0.7578595317725753
+                    ],
+                    "z": 1,
+                    "limits": [
+                      -4,
+                      4
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -4.0
+                      ],
+                      [
+                        0.64,
+                        2.143
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_thigh",
+                    "asset": "madeira-joint-near_thigh",
+                    "parent": "torso",
+                    "pivot": [
+                      0.43007915567282323,
+                      0.5424749163879599
+                    ],
+                    "origin": [
+                      0.23746701846965698,
+                      0.4882943143812709
+                    ],
+                    "z": 5,
+                    "limits": [
+                      -3.25,
+                      3.25
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        3.091
+                      ],
+                      [
+                        0.64,
+                        -2.504
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_shin",
+                    "asset": "madeira-joint-near_shin",
+                    "parent": "near_thigh",
+                    "pivot": [
+                      0.38258575197889183,
+                      0.6408026755852843
+                    ],
+                    "origin": [
+                      0.1437994722955145,
+                      0.6066889632107023
+                    ],
+                    "z": 5,
+                    "limits": [
+                      -4.5,
+                      4.5
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        4.28
+                      ],
+                      [
+                        0.64,
+                        -1.119
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_foot",
+                    "asset": "madeira-joint-near_foot",
+                    "parent": "near_shin",
+                    "pivot": [
+                      0.22031662269129287,
+                      0.7979933110367893
+                    ],
+                    "origin": [
+                      0.025065963060686015,
+                      0.7645484949832776
+                    ],
+                    "z": 5,
+                    "limits": [
+                      -4,
+                      4
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        2.738
+                      ],
+                      [
+                        0.64,
+                        0.995
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-16",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "object_morph",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-1",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "orbit-guide",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true,
+          "opacity": 0.6
+        },
+        {
+          "asset": "morph-round",
+          "position": [
+            270,
+            463
+          ],
+          "width": 435,
+          "shadow": 0.21,
+          "effects": [
+            {
+              "effect": "object_morph",
+              "start": 0.4,
+              "duration": 3.13,
+              "ease": "smoother",
+              "params": {
+                "asset": "morph-diamond",
+                "from_svg": "disk",
+                "to_svg": "diamond",
+                "from_anchor": [
+                  0.5,
+                  0.5
+                ],
+                "to_anchor": [
+                  0.5,
+                  0.5
+                ],
+                "samples": 32
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-17",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "stop_motion",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "rover",
+          "position": [
+            270,
+            433
+          ],
+          "width": 380,
+          "shadow": 0.26,
+          "effects": [
+            {
+              "effect": "stop_motion",
+              "start": 0.32,
+              "duration": 3.32,
+              "ease": "linear",
+              "params": {
+                "fps": 9,
+                "jitter": 1.75,
+                "rotation": 0.55
+              },
+              "priority": 0,
+              "channel": "clock",
+              "fill": "none"
+            },
+            {
+              "effect": "cutout_slide",
+              "start": 0.35,
+              "duration": 3.25,
+              "ease": "smooth",
+              "params": {
+                "offset": [
+                  -129,
+                  61
+                ],
+                "elasticity": 0.4,
+                "angle": 19
+              },
+              "priority": 10
+            }
+          ],
+          "tracks": {
+            "rotation": [
+              {
+                "time": 0,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 2.5,
+                "value": 5,
+                "ease": "smoother"
+              },
+              {
+                "time": 3.65,
+                "value": -2,
+                "ease": "smoother"
+              }
+            ]
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-18",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "kinetic_typography",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "blank-type",
+          "position": [
+            270,
+            266
+          ],
+          "width": 366,
+          "effects": [
+            {
+              "effect": "kinetic_typography",
+              "start": 0.19,
+              "duration": 2.33,
+              "ease": "linear",
+              "params": {
+                "text": "ЛУННЫЙ АРХИВ",
+                "mode": "draw",
+                "size": 45,
+                "color": "#24373d",
+                "paper": "#e9cf9a"
+              }
+            }
+          ]
+        },
+        {
+          "asset": "blank-type",
+          "position": [
+            270,
+            333
+          ],
+          "width": 366,
+          "effects": [
+            {
+              "effect": "kinetic_typography",
+              "start": 0.35,
+              "duration": 2.33,
+              "ease": "linear",
+              "params": {
+                "text": "FIELD NOTES",
+                "mode": "unfold",
+                "size": 48,
+                "color": "#24373d",
+                "paper": "#e9cf9a"
+              }
+            }
+          ]
+        },
+        {
+          "asset": "blank-type",
+          "position": [
+            270,
+            400
+          ],
+          "width": 366,
+          "effects": [
+            {
+              "effect": "kinetic_typography",
+              "start": 0.51,
+              "duration": 2.33,
+              "ease": "linear",
+              "params": {
+                "text": "ОТПЕЧАТОК",
+                "mode": "print",
+                "size": 48,
+                "color": "#24373d",
+                "paper": "#e9cf9a"
+              }
+            }
+          ]
+        },
+        {
+          "asset": "blank-type",
+          "position": [
+            270,
+            467
+          ],
+          "width": 366,
+          "effects": [
+            {
+              "effect": "kinetic_typography",
+              "start": 0.6699999999999999,
+              "duration": 2.33,
+              "ease": "linear",
+              "params": {
+                "text": "LUNAR",
+                "mode": "letters",
+                "size": 48,
+                "color": "#24373d",
+                "paper": "#e9cf9a"
+              }
+            }
+          ]
+        },
+        {
+          "asset": "blank-type",
+          "position": [
+            270,
+            534
+          ],
+          "width": 366,
+          "effects": [
+            {
+              "effect": "kinetic_typography",
+              "start": 0.8300000000000001,
+              "duration": 2.33,
+              "ease": "linear",
+              "params": {
+                "text": "КАРТА ЛУНЫ",
+                "mode": "words",
+                "size": 48,
+                "color": "#24373d",
+                "paper": "#e9cf9a"
+              }
+            }
+          ]
+        },
+        {
+          "asset": "blank-type",
+          "position": [
+            270,
+            601
+          ],
+          "width": 366,
+          "effects": [
+            {
+              "effect": "kinetic_typography",
+              "start": 0.99,
+              "duration": 2.33,
+              "ease": "linear",
+              "params": {
+                "text": "APOLLO 15",
+                "mode": "newsprint",
+                "size": 45,
+                "color": "#24373d",
+                "paper": "#e9cf9a"
+              }
+            }
+          ]
+        },
+        {
+          "asset": "blank-type",
+          "position": [
+            270,
+            668
+          ],
+          "width": 366,
+          "effects": [
+            {
+              "effect": "kinetic_typography",
+              "start": 1.15,
+              "duration": 2.33,
+              "ease": "linear",
+              "params": {
+                "text": "ФРАГМЕНТЫ",
+                "mode": "fragments",
+                "size": 48,
+                "color": "#24373d",
+                "paper": "#e9cf9a"
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-19",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "motion_path",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-2",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "orbit-guide",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "moon",
+          "position": [
+            124,
+            543
+          ],
+          "width": 128,
+          "shadow": 0.27,
+          "effects": [
+            {
+              "effect": "motion_path",
+              "start": 0.3,
+              "duration": 3.5,
+              "ease": "smooth",
+              "params": {
+                "beziers": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      24,
+                      -146
+                    ],
+                    [
+                      78,
+                      -216
+                    ],
+                    [
+                      138,
+                      -149
+                    ]
+                  ],
+                  [
+                    [
+                      138,
+                      -149
+                    ],
+                    [
+                      183,
+                      -98
+                    ],
+                    [
+                      180,
+                      88
+                    ],
+                    [
+                      292,
+                      25
+                    ]
+                  ]
+                ],
+                "orient": true,
+                "rotation_cycles": 0.34,
+                "elasticity": 0.72,
+                "zoom": 0.29,
+                "stops": [
+                  {
+                    "at": 0.52,
+                    "hold": 0.12
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-20",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "multi_layer_parallax",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-1",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "night-panel",
+          "position": [
+            270,
+            458
+          ],
+          "width": 466,
+          "depth": -0.65,
+          "z": 1,
+          "shadow": 0.12
+        },
+        {
+          "asset": "earth",
+          "position": [
+            391,
+            325
+          ],
+          "width": 136,
+          "depth": -0.34,
+          "z": 2
+        },
+        {
+          "asset": "terrain",
+          "position": [
+            270,
+            557
+          ],
+          "width": 460,
+          "depth": -0.05,
+          "z": 3,
+          "shadow": 0.13
+        },
+        {
+          "asset": "moon-card",
+          "position": [
+            401,
+            511
+          ],
+          "width": 158,
+          "depth": 0.24,
+          "z": 4,
+          "angle": -10,
+          "shadow": 0.24
+        },
+        {
+          "asset": "astronaut",
+          "position": [
+            207,
+            470
+          ],
+          "width": 179,
+          "depth": 0.48,
+          "z": 5,
+          "angle": 7,
+          "shadow": 0.31
+        },
+        {
+          "asset": "strip",
+          "position": [
+            197,
+            600
+          ],
+          "width": 303,
+          "depth": 0.74,
+          "z": 6,
+          "angle": 3,
+          "shadow": 0.21
+        }
+      ],
+      "camera": [
+        {
+          "effect": "multi_layer_parallax",
+          "start": 0.25,
+          "duration": 3.62,
+          "ease": "smoother",
+          "params": {
+            "offset": [
+              77,
+              -27
+            ],
+            "arc": 12,
+            "zoom": 0.17,
+            "perspective": 0.62
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-21",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "rack_focus",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-1",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "night-panel",
+          "position": [
+            270,
+            458
+          ],
+          "width": 466,
+          "depth": -0.65,
+          "z": 1,
+          "shadow": 0.12
+        },
+        {
+          "asset": "earth",
+          "position": [
+            391,
+            325
+          ],
+          "width": 136,
+          "depth": -0.34,
+          "z": 2
+        },
+        {
+          "asset": "terrain",
+          "position": [
+            270,
+            557
+          ],
+          "width": 460,
+          "depth": -0.05,
+          "z": 3,
+          "shadow": 0.13
+        },
+        {
+          "asset": "moon-card",
+          "position": [
+            401,
+            511
+          ],
+          "width": 158,
+          "depth": 0.24,
+          "z": 4,
+          "angle": -10,
+          "shadow": 0.24
+        },
+        {
+          "asset": "astronaut",
+          "position": [
+            207,
+            470
+          ],
+          "width": 179,
+          "depth": 0.48,
+          "z": 5,
+          "angle": 7,
+          "shadow": 0.31
+        },
+        {
+          "asset": "strip",
+          "position": [
+            197,
+            600
+          ],
+          "width": 303,
+          "depth": 0.74,
+          "z": 6,
+          "angle": 3,
+          "shadow": 0.21
+        }
+      ],
+      "camera": [
+        {
+          "effect": "rack_focus",
+          "start": 0.22,
+          "duration": 3.74,
+          "ease": "linear",
+          "params": {
+            "depths": [
+              0.6,
+              -0.65
+            ],
+            "aperture": 17,
+            "max_blur": 19,
+            "return": true
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-22",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "match_cut",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "orbit-guide",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "moon",
+          "position": [
+            259,
+            458
+          ],
+          "width": 246,
+          "angle": 12,
+          "shadow": 0.26
+        }
+      ],
+      "transition": {
+        "effect": "match_cut",
+        "start": 0.54,
+        "duration": 2.83,
+        "ease": "linear",
+        "params": {
+          "cut_at": 0.48,
+          "hold": 0.13,
+          "from_subject": {
+            "position": [
+              259,
+              458
+            ],
+            "width": 246,
+            "angle": 12
+          },
+          "to_subject": {
+            "position": [
+              289,
+              482
+            ],
+            "width": 232,
+            "angle": -8
+          }
+        },
+        "to": {
+          "color": "#dfb779",
+          "layers": [
+            {
+              "asset": "stock-3",
+              "position": [
+                270,
+                480
+              ],
+              "width": 540,
+              "screen_space": true
+            },
+            {
+              "asset": "earth",
+              "position": [
+                289,
+                482
+              ],
+              "width": 232,
+              "angle": -8,
+              "shadow": 0.24
+            },
+            {
+              "asset": "strip",
+              "position": [
+                280,
+                650
+              ],
+              "width": 322,
+              "angle": -4,
+              "shadow": 0.16
+            }
+          ]
+        }
+      },
+      "overlays": [
+        {
+          "asset": "detail-23",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    },
+    {
+      "name": "seamless_transition",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "terrain",
+          "position": [
+            279,
+            533
+          ],
+          "width": 486,
+          "shadow": 0.17
+        },
+        {
+          "asset": "earth",
+          "position": [
+            271,
+            448
+          ],
+          "width": 185,
+          "shadow": 0.17
+        },
+        {
+          "asset": "strip",
+          "position": [
+            334,
+            595
+          ],
+          "width": 238,
+          "angle": -6,
+          "shadow": 0.2
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "detail-24",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ],
+      "transition": {
+        "effect": "seamless_transition",
+        "start": 0.68,
+        "duration": 2.1,
+        "ease": "smoother",
+        "params": {
+          "shape": "iris",
+          "center": [
+            0.5,
+            0.46
+          ],
+          "feather": 28
+        },
+        "to": {
+          "layers": [
+            {
+              "asset": "stock-0",
+              "position": [
+                270,
+                480
+              ],
+              "width": 540,
+              "screen_space": true
+            },
+            {
+              "asset": "night-panel",
+              "position": [
+                270,
+                461
+              ],
+              "width": 446,
+              "shadow": 0.23
+            },
+            {
+              "asset": "moon",
+              "position": [
+                271,
+                448
+              ],
+              "width": 230,
+              "shadow": 0.08
+            },
+            {
+              "asset": "rover",
+              "position": [
+                363,
+                565
+              ],
+              "width": 186,
+              "angle": 7,
+              "shadow": 0.34
+            },
+            {
+              "asset": "terrain",
+              "position": [
+                280,
+                580
+              ],
+              "width": 408,
+              "shadow": 0.15
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

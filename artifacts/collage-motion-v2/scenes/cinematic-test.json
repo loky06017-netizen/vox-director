@@ -1,0 +1,1864 @@
+{
+  "version": 1,
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 684,
+  "assets": {
+    "madeira-background": "assets/madeira-background.png",
+    "madeira-ball": "assets/madeira-ball.png",
+    "madeira-church": "assets/madeira-church.png",
+    "madeira-coast": "assets/madeira-coast.png",
+    "madeira-end": "assets/madeira-end.png",
+    "madeira-film-title": "assets/madeira-film-title.png",
+    "madeira-friends": "assets/madeira-friends.png",
+    "madeira-halftone": "assets/madeira-halftone.png",
+    "madeira-houses": "assets/madeira-houses.png",
+    "madeira-joint-base": "assets/madeira-joint-base.png",
+    "madeira-joint-head": "assets/madeira-joint-head.png",
+    "madeira-joint-near_arm": "assets/madeira-joint-near_arm.png",
+    "madeira-joint-near_foot": "assets/madeira-joint-near_foot.png",
+    "madeira-joint-near_forearm": "assets/madeira-joint-near_forearm.png",
+    "madeira-joint-near_hand": "assets/madeira-joint-near_hand.png",
+    "madeira-joint-near_shin": "assets/madeira-joint-near_shin.png",
+    "madeira-joint-near_shoulder": "assets/madeira-joint-near_shoulder.png",
+    "madeira-joint-near_thigh": "assets/madeira-joint-near_thigh.png",
+    "madeira-joint-rear_arm": "assets/madeira-joint-rear_arm.png",
+    "madeira-joint-rear_foot": "assets/madeira-joint-rear_foot.png",
+    "madeira-joint-rear_forearm": "assets/madeira-joint-rear_forearm.png",
+    "madeira-joint-rear_hand": "assets/madeira-joint-rear_hand.png",
+    "madeira-joint-rear_shin": "assets/madeira-joint-rear_shin.png",
+    "madeira-joint-rear_shoulder": "assets/madeira-joint-rear_shoulder.png",
+    "madeira-joint-rear_thigh": "assets/madeira-joint-rear_thigh.png",
+    "madeira-joint-torso": "assets/madeira-joint-torso.png",
+    "madeira-panorama": "assets/madeira-panorama.png",
+    "madeira-pavement": "assets/madeira-pavement.png",
+    "madeira-plants": "assets/madeira-plants.png",
+    "madeira-red_left": "assets/madeira-red_left.png",
+    "madeira-red_low": "assets/madeira-red_low.png",
+    "madeira-red_mid": "assets/madeira-red_mid.png",
+    "madeira-yellow_low": "assets/madeira-yellow_low.png",
+    "madeira-yellow_top": "assets/madeira-yellow_top.png"
+  },
+  "vectors": {},
+  "shots": [
+    {
+      "name": "madeira",
+      "duration": 18,
+      "color": "#0db1be",
+      "layers": [
+        {
+          "asset": "madeira-background",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "depth": -0.84,
+          "z": 0,
+          "screen_space": true
+        },
+        {
+          "asset": "madeira-panorama",
+          "position": [
+            270,
+            410
+          ],
+          "width": 376,
+          "depth": -0.59,
+          "z": 0.5,
+          "shadow": 0.33,
+          "tracks": {
+            "opacity": [
+              {
+                "time": 0,
+                "value": 1,
+                "ease": "smoother"
+              },
+              {
+                "time": 2.29,
+                "value": 1,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.3,
+                "value": 0,
+                "ease": "smoother"
+              }
+            ],
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  0,
+                  0
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 2.21,
+                "value": [
+                  0,
+                  0
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 4.47,
+                "value": [
+                  110,
+                  -102
+                ],
+                "ease": "smoother"
+              }
+            ],
+            "scale": [
+              {
+                "time": 0,
+                "value": 1,
+                "ease": "smoother"
+              },
+              {
+                "time": 2.26,
+                "value": 1,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.5,
+                "value": 0.58,
+                "ease": "smoother"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "effect": "paper_unfold",
+              "start": 0.22,
+              "duration": 2.72,
+              "ease": "smoother",
+              "params": {
+                "panels": 4,
+                "intensity": 84,
+                "shadow": 0.29
+              }
+            }
+          ]
+        },
+        {
+          "asset": "madeira-coast",
+          "position": [
+            414.61211477151966,
+            297.25823591923483
+          ],
+          "width": 250.7757704569607,
+          "depth": -0.59,
+          "z": 1,
+          "tracks": {
+            "opacity": [
+              {
+                "time": 0,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 2.66,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.52,
+                "value": 1,
+                "ease": "smoother"
+              }
+            ],
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  48,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 2.66,
+                "value": [
+                  48,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 4.52,
+                "value": [
+                  0,
+                  0
+                ],
+                "ease": "smoother"
+              }
+            ],
+            "rotation": [
+              {
+                "time": 0,
+                "value": -2.4,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.52,
+                "value": 0,
+                "ease": "smoother"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "effect": "halftone_reveal",
+              "start": 2.66,
+              "duration": 1.8599999999999994,
+              "ease": "smoother",
+              "params": {
+                "step": 13,
+                "direction": "up"
+              }
+            }
+          ],
+          "shadow": 0.14
+        },
+        {
+          "asset": "madeira-yellow_top",
+          "position": [
+            436.99256110520724,
+            56.81190223166844
+          ],
+          "width": 206.01487778958554,
+          "depth": -0.52,
+          "z": 2,
+          "tracks": {
+            "opacity": [
+              {
+                "time": 0,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 3.1,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.45,
+                "value": 1,
+                "ease": "smoother"
+              }
+            ],
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  48,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 3.1,
+                "value": [
+                  48,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 4.45,
+                "value": [
+                  0,
+                  0
+                ],
+                "ease": "smoother"
+              }
+            ],
+            "rotation": [
+              {
+                "time": 0,
+                "value": -2.4,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.45,
+                "value": 0,
+                "ease": "smoother"
+              }
+            ]
+          }
+        },
+        {
+          "asset": "madeira-red_left",
+          "position": [
+            16.928799149840597,
+            190.23379383634432
+          ],
+          "width": 33.85759829968119,
+          "depth": -0.43,
+          "z": 3,
+          "tracks": {
+            "opacity": [
+              {
+                "time": 0,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 3.14,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.18,
+                "value": 1,
+                "ease": "smoother"
+              }
+            ],
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  -44,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 3.14,
+                "value": [
+                  -44,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 4.18,
+                "value": [
+                  0,
+                  0
+                ],
+                "ease": "smoother"
+              }
+            ],
+            "rotation": [
+              {
+                "time": 0,
+                "value": 2.6,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.18,
+                "value": 0,
+                "ease": "smoother"
+              }
+            ]
+          }
+        },
+        {
+          "asset": "madeira-church",
+          "position": [
+            63.69819341126461,
+            204.86716259298618
+          ],
+          "width": 127.39638682252922,
+          "depth": -0.34,
+          "z": 4,
+          "tracks": {
+            "opacity": [
+              {
+                "time": 0,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 2.32,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.64,
+                "value": 1,
+                "ease": "smoother"
+              }
+            ],
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  -44,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 2.32,
+                "value": [
+                  -44,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 4.64,
+                "value": [
+                  0,
+                  0
+                ],
+                "ease": "smoother"
+              }
+            ],
+            "rotation": [
+              {
+                "time": 0,
+                "value": 2.6,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.64,
+                "value": 0,
+                "ease": "smoother"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "effect": "halftone_reveal",
+              "start": 2.32,
+              "duration": 2.32,
+              "ease": "smoother",
+              "params": {
+                "step": 13,
+                "direction": "up"
+              }
+            }
+          ],
+          "shadow": 0.14
+        },
+        {
+          "asset": "madeira-red_mid",
+          "position": [
+            124.52709883103081,
+            403.42189160467586
+          ],
+          "width": 149.2029755579171,
+          "depth": -0.25,
+          "z": 5,
+          "tracks": {
+            "opacity": [
+              {
+                "time": 0,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 3.22,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 5.0,
+                "value": 1,
+                "ease": "smoother"
+              }
+            ],
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  -44,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 3.22,
+                "value": [
+                  -44,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 5.0,
+                "value": [
+                  0,
+                  0
+                ],
+                "ease": "smoother"
+              }
+            ],
+            "rotation": [
+              {
+                "time": 0,
+                "value": 2.6,
+                "ease": "smoother"
+              },
+              {
+                "time": 5.0,
+                "value": 0,
+                "ease": "smoother"
+              }
+            ]
+          }
+        },
+        {
+          "asset": "madeira-friends",
+          "position": [
+            77.7577045696068,
+            518.480340063762
+          ],
+          "width": 155.5154091392136,
+          "depth": -0.21,
+          "z": 6,
+          "tracks": {
+            "opacity": [
+              {
+                "time": 0,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.72,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 6.18,
+                "value": 1,
+                "ease": "smoother"
+              }
+            ],
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  -44,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 4.72,
+                "value": [
+                  -44,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 6.18,
+                "value": [
+                  0,
+                  0
+                ],
+                "ease": "smoother"
+              }
+            ],
+            "rotation": [
+              {
+                "time": 0,
+                "value": 2.6,
+                "ease": "smoother"
+              },
+              {
+                "time": 6.18,
+                "value": 0,
+                "ease": "smoother"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "effect": "halftone_reveal",
+              "start": 4.72,
+              "duration": 1.46,
+              "ease": "smoother",
+              "params": {
+                "step": 13,
+                "direction": "up"
+              }
+            }
+          ],
+          "shadow": 0.14
+        },
+        {
+          "asset": "madeira-houses",
+          "position": [
+            456.5037194473964,
+            571.5621679064825
+          ],
+          "width": 166.99256110520722,
+          "depth": -0.12,
+          "z": 7,
+          "tracks": {
+            "opacity": [
+              {
+                "time": 0,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 3.65,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 5.8,
+                "value": 1,
+                "ease": "smoother"
+              }
+            ],
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  48,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 3.65,
+                "value": [
+                  48,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 5.8,
+                "value": [
+                  0,
+                  0
+                ],
+                "ease": "smoother"
+              }
+            ],
+            "rotation": [
+              {
+                "time": 0,
+                "value": -2.4,
+                "ease": "smoother"
+              },
+              {
+                "time": 5.8,
+                "value": 0,
+                "ease": "smoother"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "effect": "halftone_reveal",
+              "start": 3.65,
+              "duration": 2.15,
+              "ease": "smoother",
+              "params": {
+                "step": 13,
+                "direction": "up"
+              }
+            }
+          ],
+          "shadow": 0.14
+        },
+        {
+          "asset": "madeira-halftone",
+          "position": [
+            270.28692879914985,
+            438.4272051009564
+          ],
+          "width": 539.4261424017003,
+          "depth": -0.08,
+          "z": 8,
+          "tracks": {
+            "opacity": [
+              {
+                "time": 0,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.4,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 6.4,
+                "value": 1,
+                "ease": "smoother"
+              }
+            ]
+          }
+        },
+        {
+          "asset": "madeira-pavement",
+          "position": [
+            270.0,
+            889.7662061636557
+          ],
+          "width": 540.0,
+          "depth": 0.03,
+          "z": 9,
+          "tracks": {
+            "opacity": [
+              {
+                "time": 0,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.02,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 6.6,
+                "value": 1,
+                "ease": "smoother"
+              }
+            ],
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  48,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 4.02,
+                "value": [
+                  48,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 6.6,
+                "value": [
+                  0,
+                  0
+                ],
+                "ease": "smoother"
+              }
+            ],
+            "rotation": [
+              {
+                "time": 0,
+                "value": -2.4,
+                "ease": "smoother"
+              },
+              {
+                "time": 6.6,
+                "value": 0,
+                "ease": "smoother"
+              }
+            ]
+          }
+        },
+        {
+          "asset": "madeira-plants",
+          "position": [
+            61.40276301806589,
+            721.0520722635495
+          ],
+          "width": 122.80552603613178,
+          "depth": 0.06,
+          "z": 10,
+          "tracks": {
+            "opacity": [
+              {
+                "time": 0,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.56,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 6.58,
+                "value": 1,
+                "ease": "smoother"
+              }
+            ],
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  -44,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 4.56,
+                "value": [
+                  -44,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 6.58,
+                "value": [
+                  0,
+                  0
+                ],
+                "ease": "smoother"
+              }
+            ],
+            "rotation": [
+              {
+                "time": 0,
+                "value": 2.6,
+                "ease": "smoother"
+              },
+              {
+                "time": 6.58,
+                "value": 0,
+                "ease": "smoother"
+              }
+            ]
+          }
+        },
+        {
+          "asset": "madeira-yellow_low",
+          "position": [
+            398.8310308182784,
+            776.4293304994686
+          ],
+          "width": 282.33793836344313,
+          "depth": 0.1,
+          "z": 11,
+          "tracks": {
+            "opacity": [
+              {
+                "time": 0,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.2,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 6.6,
+                "value": 1,
+                "ease": "smoother"
+              }
+            ],
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  48,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 4.2,
+                "value": [
+                  48,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 6.6,
+                "value": [
+                  0,
+                  0
+                ],
+                "ease": "smoother"
+              }
+            ],
+            "rotation": [
+              {
+                "time": 0,
+                "value": -2.4,
+                "ease": "smoother"
+              },
+              {
+                "time": 6.6,
+                "value": 0,
+                "ease": "smoother"
+              }
+            ]
+          }
+        },
+        {
+          "asset": "madeira-red_low",
+          "position": [
+            409.73432518597235,
+            725.9298618490967
+          ],
+          "width": 260.53134962805524,
+          "depth": 0.14,
+          "z": 12,
+          "tracks": {
+            "opacity": [
+              {
+                "time": 0,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 4.4,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 6.61,
+                "value": 1,
+                "ease": "smoother"
+              }
+            ],
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  48,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 4.4,
+                "value": [
+                  48,
+                  16
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 6.61,
+                "value": [
+                  0,
+                  0
+                ],
+                "ease": "smoother"
+              }
+            ],
+            "rotation": [
+              {
+                "time": 0,
+                "value": -2.4,
+                "ease": "smoother"
+              },
+              {
+                "time": 6.61,
+                "value": 0,
+                "ease": "smoother"
+              }
+            ]
+          }
+        },
+        {
+          "asset": "madeira-joint-base",
+          "position": [
+            254.79277364505845,
+            512.1679064824655
+          ],
+          "width": 434.98405951115836,
+          "depth": 0.31,
+          "z": 13,
+          "tracks": {
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  4,
+                  30
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 5.55,
+                "value": [
+                  4,
+                  30
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 9.35,
+                "value": [
+                  0,
+                  0
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 13.3,
+                "value": [
+                  -5,
+                  -10
+                ],
+                "ease": "smoother"
+              }
+            ],
+            "rotation": [
+              {
+                "time": 0,
+                "value": -1.1,
+                "ease": "smoother"
+              },
+              {
+                "time": 11.8,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 14,
+                "value": 1.2,
+                "ease": "smoother"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "effect": "puppet_animation",
+              "start": 6.65,
+              "duration": 7.2,
+              "ease": "linear",
+              "params": {
+                "rig": [
+                  {
+                    "name": "torso",
+                    "asset": "madeira-joint-torso",
+                    "parent": null,
+                    "pivot": [
+                      0.5527704485488126,
+                      0.4889632107023411
+                    ],
+                    "origin": [
+                      0.20580474934036938,
+                      0.19665551839464884
+                    ],
+                    "z": 6,
+                    "limits": [
+                      -1.25,
+                      1.25
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        0.0
+                      ],
+                      [
+                        0.64,
+                        -1.055
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "head",
+                    "asset": "madeira-joint-head",
+                    "parent": "torso",
+                    "pivot": [
+                      0.4920844327176781,
+                      0.2468227424749164
+                    ],
+                    "origin": [
+                      0.24010554089709762,
+                      0.018729096989966554
+                    ],
+                    "z": 8,
+                    "limits": [
+                      -1.85,
+                      1.85
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        1.759
+                      ],
+                      [
+                        0.64,
+                        -0.46
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_shoulder",
+                    "asset": "madeira-joint-rear_shoulder",
+                    "parent": "torso",
+                    "pivot": [
+                      0.31398416886543534,
+                      0.2976588628762542
+                    ],
+                    "origin": [
+                      0.19261213720316622,
+                      0.231438127090301
+                    ],
+                    "z": 3,
+                    "limits": [
+                      -2.8,
+                      2.8
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        2.364
+                      ],
+                      [
+                        0.64,
+                        -0.0
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_arm",
+                    "asset": "madeira-joint-rear_arm",
+                    "parent": "rear_shoulder",
+                    "pivot": [
+                      0.2638522427440633,
+                      0.3511705685618729
+                    ],
+                    "origin": [
+                      0.158311345646438,
+                      0.31906354515050167
+                    ],
+                    "z": 2,
+                    "limits": [
+                      -3.2,
+                      3.2
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        1.542
+                      ],
+                      [
+                        0.64,
+                        1.542
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_forearm",
+                    "asset": "madeira-joint-rear_forearm",
+                    "parent": "rear_arm",
+                    "pivot": [
+                      0.21503957783641162,
+                      0.4367892976588629
+                    ],
+                    "origin": [
+                      0.11213720316622691,
+                      0.40267558528428093
+                    ],
+                    "z": 2,
+                    "limits": [
+                      -3.6,
+                      3.6
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -1.112
+                      ],
+                      [
+                        0.64,
+                        3.487
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_hand",
+                    "asset": "madeira-joint-rear_hand",
+                    "parent": "rear_forearm",
+                    "pivot": [
+                      0.16094986807387862,
+                      0.5103678929765886
+                    ],
+                    "origin": [
+                      0.09894459102902374,
+                      0.4842809364548495
+                    ],
+                    "z": 2,
+                    "limits": [
+                      -3.4,
+                      3.4
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -2.327
+                      ],
+                      [
+                        0.64,
+                        3.34
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_shoulder",
+                    "asset": "madeira-joint-near_shoulder",
+                    "parent": "torso",
+                    "pivot": [
+                      0.7229551451187335,
+                      0.28695652173913044
+                    ],
+                    "origin": [
+                      0.6596306068601583,
+                      0.2254180602006689
+                    ],
+                    "z": 9,
+                    "limits": [
+                      -2.15,
+                      2.15
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -2.112
+                      ],
+                      [
+                        0.64,
+                        1.472
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_arm",
+                    "asset": "madeira-joint-near_arm",
+                    "parent": "near_shoulder",
+                    "pivot": [
+                      0.820580474934037,
+                      0.3137123745819398
+                    ],
+                    "origin": [
+                      0.7348284960422163,
+                      0.24816053511705685
+                    ],
+                    "z": 10,
+                    "limits": [
+                      -4.15,
+                      4.15
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -4.076
+                      ],
+                      [
+                        0.64,
+                        1.528
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_forearm",
+                    "asset": "madeira-joint-near_forearm",
+                    "parent": "near_arm",
+                    "pivot": [
+                      0.8746701846965699,
+                      0.38929765886287626
+                    ],
+                    "origin": [
+                      0.6517150395778364,
+                      0.34448160535117056
+                    ],
+                    "z": 11,
+                    "limits": [
+                      -5.6,
+                      5.6
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -4.53
+                      ],
+                      [
+                        0.64,
+                        -0.352
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_hand",
+                    "asset": "madeira-joint-near_hand",
+                    "parent": "near_forearm",
+                    "pivot": [
+                      0.7071240105540897,
+                      0.462876254180602
+                    ],
+                    "origin": [
+                      0.5448548812664907,
+                      0.44214046822742475
+                    ],
+                    "z": 12,
+                    "limits": [
+                      -4.0,
+                      4.0
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -1.927
+                      ],
+                      [
+                        0.64,
+                        -1.927
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_thigh",
+                    "asset": "madeira-joint-rear_thigh",
+                    "parent": "torso",
+                    "pivot": [
+                      0.6385224274406333,
+                      0.5505016722408027
+                    ],
+                    "origin": [
+                      0.4656992084432718,
+                      0.5297658862876254
+                    ],
+                    "z": 1,
+                    "limits": [
+                      -3.2,
+                      3.2
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -1.362
+                      ],
+                      [
+                        0.64,
+                        3.175
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_shin",
+                    "asset": "madeira-joint-rear_shin",
+                    "parent": "rear_thigh",
+                    "pivot": [
+                      0.6134564643799473,
+                      0.7083612040133779
+                    ],
+                    "origin": [
+                      0.4313984168865435,
+                      0.6755852842809364
+                    ],
+                    "z": 1,
+                    "limits": [
+                      -5,
+                      5
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -4.222
+                      ],
+                      [
+                        0.64,
+                        4.524
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_foot",
+                    "asset": "madeira-joint-rear_foot",
+                    "parent": "rear_shin",
+                    "pivot": [
+                      0.49076517150395776,
+                      0.8046822742474916
+                    ],
+                    "origin": [
+                      0.3021108179419525,
+                      0.7578595317725753
+                    ],
+                    "z": 1,
+                    "limits": [
+                      -4,
+                      4
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -4.0
+                      ],
+                      [
+                        0.64,
+                        2.143
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_thigh",
+                    "asset": "madeira-joint-near_thigh",
+                    "parent": "torso",
+                    "pivot": [
+                      0.43007915567282323,
+                      0.5424749163879599
+                    ],
+                    "origin": [
+                      0.23746701846965698,
+                      0.4882943143812709
+                    ],
+                    "z": 5,
+                    "limits": [
+                      -3.25,
+                      3.25
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        3.091
+                      ],
+                      [
+                        0.64,
+                        -2.504
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_shin",
+                    "asset": "madeira-joint-near_shin",
+                    "parent": "near_thigh",
+                    "pivot": [
+                      0.38258575197889183,
+                      0.6408026755852843
+                    ],
+                    "origin": [
+                      0.1437994722955145,
+                      0.6066889632107023
+                    ],
+                    "z": 5,
+                    "limits": [
+                      -4.5,
+                      4.5
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        4.28
+                      ],
+                      [
+                        0.64,
+                        -1.119
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_foot",
+                    "asset": "madeira-joint-near_foot",
+                    "parent": "near_shin",
+                    "pivot": [
+                      0.22031662269129287,
+                      0.7979933110367893
+                    ],
+                    "origin": [
+                      0.025065963060686015,
+                      0.7645484949832776
+                    ],
+                    "z": 5,
+                    "limits": [
+                      -4,
+                      4
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        2.738
+                      ],
+                      [
+                        0.64,
+                        0.995
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "priority": 10
+            },
+            {
+              "effect": "halftone_reveal",
+              "start": 5.77,
+              "duration": 3.31,
+              "ease": "smoother",
+              "params": {
+                "step": 15,
+                "direction": "up"
+              },
+              "channel": "mask",
+              "priority": 30
+            }
+          ],
+          "shadow": 0.23
+        },
+        {
+          "asset": "madeira-ball",
+          "position": [
+            290.08501594048886,
+            871.6896918172157
+          ],
+          "width": 165.84484590860785,
+          "depth": 0.58,
+          "z": 14,
+          "tracks": {
+            "opacity": [
+              {
+                "time": 0,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 8.18,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 9.12,
+                "value": 1,
+                "ease": "smoother"
+              }
+            ],
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  -18,
+                  -80
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 14.7,
+                "value": [
+                  -4,
+                  -88
+                ],
+                "ease": "smoother"
+              }
+            ],
+            "scale": [
+              {
+                "time": 0,
+                "value": 0.77,
+                "ease": "smoother"
+              },
+              {
+                "time": 14.67,
+                "value": 0.91,
+                "ease": "smoother"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "effect": "motion_path",
+              "start": 9.12,
+              "duration": 5.55,
+              "ease": "smoother",
+              "params": {
+                "beziers": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      18,
+                      10
+                    ],
+                    [
+                      27,
+                      -6
+                    ],
+                    [
+                      38,
+                      -16
+                    ]
+                  ],
+                  [
+                    [
+                      38,
+                      -16
+                    ],
+                    [
+                      52,
+                      -111
+                    ],
+                    [
+                      84,
+                      -114
+                    ],
+                    [
+                      110,
+                      -20
+                    ]
+                  ],
+                  [
+                    [
+                      110,
+                      -20
+                    ],
+                    [
+                      127,
+                      11
+                    ],
+                    [
+                      143,
+                      -17
+                    ],
+                    [
+                      173,
+                      -35
+                    ]
+                  ]
+                ],
+                "rotation_cycles": -1.32,
+                "zoom": 0.16,
+                "stops": [
+                  {
+                    "at": 0.15,
+                    "hold": 0.045
+                  }
+                ]
+              },
+              "priority": 20,
+              "channel": "position"
+            }
+          ],
+          "shadow": 0.37
+        }
+      ],
+      "camera": [
+        {
+          "effect": "multi_layer_parallax",
+          "start": 3.08,
+          "duration": 10.4,
+          "ease": "smoother",
+          "params": {
+            "offset": [
+              -24,
+              -31
+            ],
+            "arc": 7,
+            "zoom": 0.105,
+            "perspective": 0.55
+          }
+        },
+        {
+          "effect": "camera_push_in",
+          "start": 8.55,
+          "duration": 5.85,
+          "ease": "smoother",
+          "params": {
+            "zoom": 0.12
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "madeira-film-title",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true,
+          "tracks": {
+            "opacity": [
+              {
+                "time": 0,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 0.48,
+                "value": 0,
+                "ease": "smoother"
+              },
+              {
+                "time": 1.23,
+                "value": 1,
+                "ease": "smoother"
+              },
+              {
+                "time": 3.08,
+                "value": 1,
+                "ease": "smoother"
+              },
+              {
+                "time": 5.1,
+                "value": 0,
+                "ease": "smoother"
+              }
+            ]
+          }
+        }
+      ],
+      "transition": {
+        "effect": "seamless_transition",
+        "start": 14.67,
+        "duration": 2.2,
+        "ease": "smoother",
+        "params": {
+          "shape": "torn",
+          "direction": "down",
+          "feather": 16,
+          "seed": 104
+        },
+        "to": {
+          "color": "#edd5ad",
+          "layers": [
+            {
+              "asset": "madeira-end",
+              "position": [
+                270,
+                480
+              ],
+              "width": 540,
+              "screen_space": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

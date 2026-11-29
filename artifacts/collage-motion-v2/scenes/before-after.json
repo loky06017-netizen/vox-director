@@ -1,0 +1,337 @@
+{
+  "version": 1,
+  "size": [
+    1080,
+    784
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 684,
+  "assets": {
+    "astronaut": "assets/astronaut.png",
+    "blank-square": "assets/blank-square.png",
+    "earth": "assets/earth.png",
+    "lunar-texture": "assets/lunar-texture.png",
+    "moon-card": "assets/moon-card.png",
+    "night-panel": "assets/night-panel.png",
+    "rover": "assets/rover.png",
+    "strip": "assets/strip.png",
+    "terrain": "assets/terrain.png"
+  },
+  "vectors": {
+    "disk-detail": "assets/disk-detail.svg",
+    "disk": "assets/disk.svg"
+  },
+  "shots": [
+    {
+      "name": "paper_curl",
+      "duration": 9.0,
+      "color": "#eddfbd",
+      "layers": [
+        {
+          "asset": "moon-card",
+          "position": [
+            270,
+            196
+          ],
+          "width": 252,
+          "effects": [
+            {
+              "effect": "paper_curl",
+              "start": 0.7,
+              "duration": 7.4,
+              "ease": "linear",
+              "params": {
+                "direction": "down",
+                "corner": "bottom-right",
+                "intensity": 210,
+                "elasticity": 0.39,
+                "shadow": 0.44
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stroke_reveal",
+      "duration": 9.0,
+      "color": "#d9dfcc",
+      "layers": [
+        {
+          "asset": "blank-square",
+          "position": [
+            270,
+            196
+          ],
+          "width": 285,
+          "effects": [
+            {
+              "effect": "stroke_reveal",
+              "start": 0.72,
+              "duration": 7.5,
+              "ease": "linear",
+              "params": {
+                "path": [
+                  [
+                    0.5,
+                    0.07600000000000001
+                  ],
+                  [
+                    0.6194546041007661,
+                    0.0931749791874531
+                  ],
+                  [
+                    0.7292317066011733,
+                    0.14330850207957918
+                  ],
+                  [
+                    0.8204378195262054,
+                    0.22233904880719912
+                  ],
+                  [
+                    0.8856839660303157,
+                    0.32386403448720014
+                  ],
+                  [
+                    0.9196842913575154,
+                    0.4396585085721271
+                  ],
+                  [
+                    0.9196842913575155,
+                    0.5603414914278728
+                  ],
+                  [
+                    0.8856839660303157,
+                    0.6761359655127999
+                  ],
+                  [
+                    0.8204378195262054,
+                    0.7776609511928008
+                  ],
+                  [
+                    0.7292317066011734,
+                    0.8566914979204208
+                  ],
+                  [
+                    0.6194546041007661,
+                    0.9068250208125469
+                  ],
+                  [
+                    0.5000000000000002,
+                    0.9239999999999999
+                  ],
+                  [
+                    0.380545395899234,
+                    0.9068250208125469
+                  ],
+                  [
+                    0.27076829339882663,
+                    0.8566914979204208
+                  ],
+                  [
+                    0.17956218047379457,
+                    0.777660951192801
+                  ],
+                  [
+                    0.11431603396968437,
+                    0.6761359655128001
+                  ],
+                  [
+                    0.08031570864248455,
+                    0.5603414914278729
+                  ],
+                  [
+                    0.0803157086424845,
+                    0.43965850857212724
+                  ],
+                  [
+                    0.11431603396968415,
+                    0.32386403448720036
+                  ],
+                  [
+                    0.1795621804737943,
+                    0.22233904880719935
+                  ],
+                  [
+                    0.2707682933988267,
+                    0.14330850207957918
+                  ],
+                  [
+                    0.38054539589923375,
+                    0.0931749791874531
+                  ],
+                  [
+                    0.4999999999999995,
+                    0.07600000000000001
+                  ]
+                ],
+                "svg": "disk",
+                "detail_svg": "disk-detail",
+                "medium": "pencil",
+                "fill_asset": "lunar-texture",
+                "fill_start": 0.74,
+                "width": 10,
+                "pressure": [
+                  [
+                    0,
+                    0.7
+                  ],
+                  [
+                    0.28,
+                    1.55
+                  ],
+                  [
+                    0.54,
+                    0.67
+                  ],
+                  [
+                    0.79,
+                    1.44
+                  ],
+                  [
+                    1,
+                    0.7
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paper_fragment_assembly",
+      "duration": 9.0,
+      "color": "#daae78",
+      "layers": [
+        {
+          "asset": "rover",
+          "position": [
+            270,
+            196
+          ],
+          "width": 253,
+          "effects": [
+            {
+              "effect": "paper_fragment_assembly",
+              "start": 0.5,
+              "duration": 7.63,
+              "ease": "linear",
+              "params": {
+                "entrances": [
+                  "unfold",
+                  "flip",
+                  "drop",
+                  "stroke",
+                  "halftone",
+                  "mask",
+                  "under",
+                  "tear"
+                ],
+                "grid": [
+                  4,
+                  2
+                ],
+                "intensity": 0.76,
+                "shadow": 0.35
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "multi_layer_parallax",
+      "duration": 9.0,
+      "color": "#273c48",
+      "layers": [
+        {
+          "asset": "night-panel",
+          "position": [
+            270,
+            202
+          ],
+          "width": 321.53999999999996,
+          "depth": -0.65,
+          "z": 1,
+          "shadow": 0.12
+        },
+        {
+          "asset": "earth",
+          "position": [
+            349,
+            110.23
+          ],
+          "width": 93.83999999999999,
+          "depth": -0.34,
+          "z": 2
+        },
+        {
+          "asset": "terrain",
+          "position": [
+            270,
+            270.31
+          ],
+          "width": 317.4,
+          "depth": -0.05,
+          "z": 3,
+          "shadow": 0.13
+        },
+        {
+          "asset": "moon-card",
+          "position": [
+            357,
+            238.57
+          ],
+          "width": 109.02,
+          "depth": 0.24,
+          "z": 4,
+          "angle": -10,
+          "shadow": 0.24
+        },
+        {
+          "asset": "astronaut",
+          "position": [
+            219,
+            210.28
+          ],
+          "width": 123.50999999999999,
+          "depth": 0.48,
+          "z": 5,
+          "angle": 7,
+          "shadow": 0.31
+        },
+        {
+          "asset": "strip",
+          "position": [
+            225,
+            299.98
+          ],
+          "width": 209.07,
+          "depth": 0.74,
+          "z": 6,
+          "angle": 3,
+          "shadow": 0.21
+        }
+      ],
+      "camera": [
+        {
+          "effect": "multi_layer_parallax",
+          "start": 0.58,
+          "duration": 7.87,
+          "ease": "smoother",
+          "params": {
+            "offset": [
+              75,
+              -35
+            ],
+            "arc": 12,
+            "zoom": 0.19,
+            "perspective": 0.72
+          }
+        }
+      ]
+    }
+  ]
+}

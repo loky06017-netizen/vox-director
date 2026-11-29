@@ -2,6 +2,23 @@
 
 Рабочий комплект рассчитан на Python 3.10+, FFmpeg и ffprobe с `libx264`, а также установленный шрифт DejaVu Sans. В Cloud Codex использованы Python 3.12.14 и FFmpeg 7.1.5. Под Linux установите FFmpeg и шрифт через пакетный менеджер ОС. Для точной проверки версий Python-пакетов можно применить `examples/collage_motion/requirements-v2-lock.txt` с Python 3.12.
 
+## Запуск из ветки GitHub
+
+В клоне этой ветки сценарии, используемые ассеты и MP4 находятся в `artifacts/collage-motion-v2/`. Установите зависимости и проверьте файлы и локальный движок из корня репозитория:
+
+```sh
+git clone --branch feature/collage-motion-engine-v2 https://github.com/loky06017-netizen/vox-director.git
+cd vox-director
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install . jsonschema
+(cd artifacts/collage-motion-v2 && sha256sum -c SHA256SUMS)
+python -m unittest discover -s tests -v
+python -m collage_motion frame artifacts/collage-motion-v2/scenes/cinematic-test.json 340 out/madeira-preview.png
+```
+
+Чтобы повторить сравнение, создайте отдельную рабочую копию v1 командой `git worktree add --detach ../vox-director-v1 9511fbc7dd41e45dfdbcad804cfe722423a862e2`. Для команд рендеринга ниже замените `../scenes` на `artifacts/collage-motion-v2/scenes`.
+
 ## Распаковка комплекта
 
 В ZIP находятся `source.git.bundle`, готовые `scenes/` с растровыми и векторными слоями, три `videos/`, журнал `verification/`, скилл и контрольные суммы. Распакуйте ZIP в отдельный каталог и из него выполните:
