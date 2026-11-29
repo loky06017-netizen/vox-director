@@ -9,28 +9,43 @@ from .core import register, smooth, unit
 from .reveal import wipe
 
 
+def framing(camera, args, ctx):
+    if not ctx.refined:
+        return camera
+    target = args.get("target")
+    return replace(
+        camera,
+        target=tuple(target) if target is not None else camera.target,
+        subpixel=bool(args.get("subpixel", camera.subpixel)),
+    )
+
+
 @register("camera_pan", target="camera")
 def camera_pan(camera, p, args, ctx):
     x, y = args.get("offset", [84, 0])
-    return replace(camera, x=camera.x + x * p, y=camera.y + y * p)
+    return framing(replace(camera, x=camera.x + x * p, y=camera.y + y * p), args, ctx)
 
 
 @register("multi_layer_parallax", target="camera")
 def multi_layer_parallax(camera, p, args, ctx):
     x, y = args.get("offset", [98, -28])
     arc = math.sin(math.pi * p) * float(args.get("arc", 28))
-    return replace(
+    updated = replace(
         camera,
         x=camera.x + x * p,
         y=camera.y + y * p + arc,
         zoom=camera.zoom * (1 + float(args.get("zoom", 0.14)) * p),
         perspective=unit(float(args.get("perspective", camera.perspective))),
     )
+    return framing(updated, args, ctx)
 
 
 @register("camera_push_in", target="camera")
 def camera_push_in(camera, p, args, ctx):
-    return replace(camera, zoom=camera.zoom * (1 + float(args.get("zoom", 0.24)) * p))
+    updated = replace(
+        camera, zoom=camera.zoom * (1 + float(args.get("zoom", 0.24)) * p)
+    )
+    return framing(updated, args, ctx)
 
 
 @register("camera_pull_out", target="camera")
@@ -111,13 +126,13 @@ def match_cut(pose, p, args, ctx):
     return replace(pose, image=match, x=pose.x + dx, y=pose.y + dy)
 
 
-def transition_frames(source, destination, progress, args):
+def transition_frames(source, destination, progress, args, ctx=None):
     """Composite two registered frames with a deterministic, feathered matte."""
     if progress <= 0:
         return source
     if progress >= 1:
         return destination
-    mask = wipe(source, progress, dict(args, feather=args.get("feather", 25)))
+    mask = wipe(source, progress, dict(args, feather=args.get("feather", 25)), ctx)
     return Image.composite(destination, source, mask)
 
 
@@ -128,4 +143,4 @@ def seamless_transition(pose, p, args, ctx):
     match = ImageOps.fit(
         ctx.assets[args["asset"]], pose.image.size, Image.Resampling.LANCZOS
     )
-    return replace(pose, image=transition_frames(pose.image, match, p, args))
+    return replace(pose, image=transition_frames(pose.image, match, p, args, ctx))

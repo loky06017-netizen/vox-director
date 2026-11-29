@@ -13,6 +13,7 @@ from pathlib import Path
 
 from PIL import Image, ImageColor, ImageFilter, ImageOps
 
+from . import contracts
 from .catalog import GEOMETRY, MASKS
 
 
@@ -56,6 +57,7 @@ class Pose:
     time: float = 0.0
     # Offsets stay anchored to the original full-size surface.
     origin: tuple[float, float] = (0.0, 0.0)
+    anchors: Mapping = field(default_factory=dict, compare=False, repr=False)
 
 
 @dataclass(frozen=True)
@@ -68,6 +70,8 @@ class Camera:
     aperture: float = 0.0
     perspective: float = 0.0
     focus_limit: float = 40.0
+    target: tuple[float, float] | None = None
+    subpixel: bool = False
 
 
 @dataclass(frozen=True)
@@ -76,6 +80,7 @@ class Context:
     seed: int
     vectors: Mapping = field(default_factory=dict)
     cache: OrderedDict = field(default_factory=OrderedDict, compare=False, repr=False)
+    refined: bool = False
 
     def remember(self, key, build):
         if key not in self.cache:
@@ -121,13 +126,27 @@ class Cue:
     priority: int = 0
     channel: str = "style"
     fill: str = "both"
+    hold: float = math.inf
+    compose: str = ""
 
     @classmethod
-    def parse(cls, value: dict, target: str) -> Cue:
+    def parse(
+        cls, value: dict, target: str, *, refined=False, events=None, composition=False
+    ) -> Cue:
         name = value["effect"]
+        if refined:
+            fields = "effect start duration speed ease reverse params priority channel fill hold compose"
+            if composition:
+                fields += " to source_offset destination_at"
+            contracts.unknown(value, fields, name)
         if name not in EFFECTS or EFFECTS[name].target != target:
             raise ValueError(f"Unknown {target} effect {name!r}")
-        start = float(value.get("start", 0))
+        start = value.get("start", 0)
+        if refined and isinstance(start, str):
+            if not events or start not in events:
+                raise ValueError(f"{name}: unknown time marker {start!r}")
+            start = events[start]
+        start = float(start)
         length = float(value["duration"])
         speed = float(value.get("speed", 1))
         easing = value.get("ease", "smooth")
@@ -142,12 +161,16 @@ class Cue:
             )
         if easing not in EASINGS:
             raise ValueError(f"{name}: unknown easing {easing!r}")
-        fill = value.get("fill", "both")
+        fill = value.get(
+            "fill", "none" if refined and name == "stop_motion" else "both"
+        )
         if fill not in {"both", "none", "forwards", "backwards"}:
             raise ValueError(f"{name}: invalid fill {fill!r}")
         default_channel = (
             "geometry" if name in GEOMETRY else "mask" if name in MASKS else target
         )
+        if refined:
+            default_channel = contracts.channel_for(name, target)
         channel = value.get("channel", default_channel)
         allowed = {
             "layer",
@@ -163,28 +186,65 @@ class Cue:
         }
         if channel not in allowed:
             raise ValueError(f"{name}: invalid animation channel {channel!r}")
+        options = value.get("params", {}) if refined else dict(value.get("params", {}))
+        hold = math.inf
+        compose = ""
+        if refined:
+            if channel != default_channel:
+                raise ValueError(
+                    f"{name}: refined channel is {default_channel!r}, not {channel!r}"
+                )
+            if name == "stop_motion" and value.get("reverse"):
+                raise ValueError("stop_motion: reverse the prepared pose sequence")
+            if composition and (fill != "both" or "hold" in value):
+                raise ValueError(
+                    "Composition transitions hold their destination for the rest of the shot"
+                )
+            options = contracts.normalize(name, options, composition=composition)
+            if "hold" in value:
+                if fill not in {"both", "forwards"}:
+                    raise ValueError(f"{name}: hold needs a forwards fill")
+                hold = contracts.finite(value["hold"], f"{name}.hold", minimum=0)
+            compose = value.get("compose", "")
+            if compose and (channel, compose) not in {
+                ("position", "add"),
+                ("mask", "multiply"),
+            }:
+                raise ValueError(
+                    f"{name}: unsupported composition {compose!r} for {channel!r}"
+                )
         return cls(
             EFFECTS[name],
             start,
             start + length / speed,
             EASINGS[easing],
             bool(value.get("reverse", False)),
-            dict(value.get("params", {})),
+            options,
             int(value.get("priority", 0)),
             channel,
             fill,
+            hold,
+            compose,
         )
 
     def progress(self, t: float) -> float:
         value = self.easing(unit((t - self.start) / (self.end - self.start)))
         return 1 - value if self.reverse else value
 
-    def apply(self, state, t: float, ctx: Context):
+    def active(self, t):
         if t < self.start and self.fill not in {"both", "backwards"}:
+            return False
+        return not (
+            t > self.end
+            and (self.fill not in {"both", "forwards"} or t > self.end + self.hold)
+        )
+
+    def apply(self, state, t: float, ctx: Context, *, sample=None):
+        if not self.active(t):
             return state
-        if t > self.end and self.fill not in {"both", "forwards"}:
-            return state
-        return self.effect.function(state, self.progress(t), self.options, ctx)
+        return self.effect.function(
+            state, self.progress(t if sample is None else sample), self.options, ctx
+        )
 
 
 @dataclass(frozen=True)
@@ -252,7 +312,16 @@ class Track:
         return replace(pose, **{name: value[0]})
 
 
-def sort_cues(cues, target):
+def sort_cues(cues, target, *, refined=False, events=None):
+    if refined:
+        results = tuple(
+            sorted(
+                (Cue.parse(row, target, refined=True, events=events) for row in cues),
+                key=lambda cue: (contracts.ORDER[cue.channel], cue.priority),
+            )
+        )
+        contracts.check_sequence(results)
+        return results
     results = tuple(
         sorted(
             (Cue.parse(effect, target) for effect in cues), key=lambda cue: cue.priority
@@ -279,8 +348,13 @@ class Layer:
     cues: tuple[Cue, ...]
     tracks: tuple[Track, ...] = ()
     order: float | None = None
+    name: str | None = None
 
     def evaluate(self, t: float, ctx: Context):
+        if ctx.refined:
+            from .clocks import evaluate_layer
+
+            return evaluate_layer(self, t, ctx)
         stamp = replace(self.base, time=t)
         for cue in self.cues:
             stamp = cue.apply(stamp, stamp.time, ctx)
@@ -308,6 +382,8 @@ class Composition:
 class CompositionTransition:
     cue: Cue
     destination: Composition
+    source_offset: float = 0.0
+    destination_at: float | None = None
 
 
 @dataclass(frozen=True)
@@ -328,7 +404,9 @@ def hold_images(paths: dict, folder: Path) -> dict[str, Image.Image]:
     return images
 
 
-def parse_layer(description: dict, assets: dict, presets=None) -> Layer:
+def parse_layer(
+    description: dict, assets: dict, presets=None, *, context=None, events=None
+) -> Layer:
     presets = presets or {}
     selected = description.get("presets", [])
     cues = []
@@ -356,11 +434,18 @@ def parse_layer(description: dict, assets: dict, presets=None) -> Layer:
         float(description.get("shadow", 0)),
         screen_space=bool(description.get("screen_space", False)),
     )
+    refined = bool(context and context.refined)
+    effects = sort_cues(cues, "layer", refined=refined, events=events)
+    if refined:
+        from .preflight import check_layer
+
+        check_layer(pose, effects, context)
     return Layer(
         pose,
-        sort_cues(cues, "layer"),
+        effects,
         tuple(Track.parse(name, keys) for name, keys in tracks.items()),
         float(description["z"]) if "z" in description else None,
+        description.get("id"),
     )
 
 
@@ -383,10 +468,22 @@ class Timeline:
             name: read_svg(directory / relative)
             for name, relative in document.get("vectors", {}).items()
         }
+        mode = document.get("engine_mode", "legacy")
+        if mode not in {"legacy", "refined"}:
+            raise ValueError(f"Unknown engine mode {mode!r}")
         self.context = Context(
             hold_images(document["assets"], directory),
             int(document.get("seed", 17)),
             paths,
+            refined=mode == "refined",
+        )
+        self.events = (
+            {
+                name: contracts.finite(value, f"events.{name}", minimum=0)
+                for name, value in document.get("events", {}).items()
+            }
+            if self.context.refined
+            else {}
         )
         self.presets = document.get("presets", {})
         self._backgrounds = OrderedDict()
@@ -408,34 +505,80 @@ class Timeline:
                 raise ValueError(
                     "A composition transition must use seamless_transition or match_cut"
                 )
-            cue = Cue.parse(value, "layer")
+            cue = Cue.parse(
+                value,
+                "layer",
+                refined=self.context.refined,
+                events=self.events,
+                composition=True,
+            )
             if cue.end > frames / self.fps:
                 raise ValueError("The composition transition extends beyond its shot")
-            transition = CompositionTransition(cue, self.parse_composition(value["to"]))
+            source_offset, destination_at = 0.0, None
+            if self.context.refined:
+                source_offset = contracts.finite(
+                    value.get("source_offset", 0), "transition.source_offset"
+                )
+                if "destination_at" in value:
+                    destination_at = contracts.finite(
+                        value["destination_at"], "transition.destination_at", minimum=0
+                    )
+            transition = CompositionTransition(
+                cue, self.parse_composition(value["to"]), source_offset, destination_at
+            )
         overlays = tuple(
             parse_layer(
-                dict(layer, screen_space=True), self.context.assets, self.presets
+                dict(layer, screen_space=True),
+                self.context.assets,
+                self.presets,
+                context=self.context,
+                events=self.events,
             )
             for layer in sorted(
                 row.get("overlays", []), key=lambda layer: layer.get("z", 0)
             )
         )
-        return Shot(
-            frames, self.parse_composition(row), shutter, samples, transition, overlays
-        )
+        composition = self.parse_composition(row)
+        if transition and self.context.refined:
+            from .editing import check_transition
+
+            check_transition(composition, transition, self.context)
+        return Shot(frames, composition, shutter, samples, transition, overlays)
 
     def parse_composition(self, row: dict) -> Composition:
         key = "depth" if row.get("depth_order") else "z"
         layers = sorted(
             row["layers"], key=lambda layer: layer.get("z", layer.get(key, 0))
         )
+        parsed = tuple(
+            parse_layer(
+                layer,
+                self.context.assets,
+                self.presets,
+                context=self.context,
+                events=self.events,
+            )
+            for layer in layers
+        )
+        if self.context.refined:
+            names = [layer.name for layer in parsed if layer.name]
+            if len(names) != len(set(names)):
+                raise ValueError("Layer IDs in a composition must be unique")
+            if row.get("contacts"):
+                from .rig import bind_contacts
+
+                parsed = bind_contacts(
+                    parsed, row["contacts"], self.events, self.context
+                )
         return Composition(
             ImageColor.getcolor(row.get("color", "#f5ead4"), "RGBA"),
-            tuple(
-                parse_layer(layer, self.context.assets, self.presets)
-                for layer in layers
+            parsed,
+            sort_cues(
+                row.get("camera", []),
+                "camera",
+                refined=self.context.refined,
+                events=self.events,
             ),
-            sort_cues(row.get("camera", []), "camera"),
             bool(row.get("depth_order", False)),
         )
 
@@ -467,7 +610,11 @@ class Timeline:
 
         transition = shot.transition
         amount = transition.cue.progress(t) if transition else 0
-        if transition and transition.cue.effect.name == "match_cut":
+        if transition and self.context.refined:
+            from .editing import edit_frame
+
+            canvas = edit_frame(self, shot, t, amount)
+        elif transition and transition.cue.effect.name == "match_cut":
             options = transition.cue.options
             cut = unit(float(options.get("cut_at", 0.5)))
             if amount < cut:
@@ -519,23 +666,38 @@ class Timeline:
             self._backgrounds.popitem(last=False)
         return canvas, count
 
-    def draw_composition(self, composition: Composition, t: float) -> Image.Image:
+    def camera_at(self, composition, t):
         camera = Camera()
         for cue in composition.camera:
             camera = cue.apply(camera, t, self.context)
+        return camera
+
+    def draw_composition(
+        self, composition: Composition, t: float, replacement=None
+    ) -> Image.Image:
+        camera = self.camera_at(composition, t)
         factor = self.width / self.design_width
-        if composition.depth_order and any(
+        dynamic_order = composition.depth_order and any(
             track.property == "depth" and layer.order is None
             for layer in composition.layers
             for track in layer.tracks
-        ):
+        )
+        if replacement or dynamic_order:
             canvas = Image.new("RGBA", (self.width, self.height), composition.color)
             poses = [
-                (layer.order, layer.evaluate(t, self.context))
+                (
+                    layer.order,
+                    replacement[1]
+                    if replacement and layer.name == replacement[0]
+                    else layer.evaluate(t, self.context),
+                )
                 for layer in composition.layers
             ]
-            order = lambda item: item[1].depth if item[0] is None else item[0]
-            for _, pose in sorted(poses, key=order):
+            if dynamic_order:
+                poses.sort(
+                    key=lambda item: item[1].depth if item[0] is None else item[0]
+                )
+            for _, pose in poses:
                 if pose.opacity > 0 and pose.scale > 0:
                     paint(canvas, pose, camera, factor)
             return canvas
@@ -557,7 +719,11 @@ def lookup_table(opacity: int):
 
 
 def project_layer(pose, camera, size, factor):
-    cx, cy = size[0] / 2, size[1] / 2
+    cx, cy = (
+        (size[0] / 2, size[1] / 2)
+        if camera.target is None
+        else tuple(v * factor for v in camera.target)
+    )
     x, y = pose.x * factor, pose.y * factor
     if pose.screen_space:
         return x, y, 1.0, 0.0
@@ -607,7 +773,21 @@ def paint(canvas, pose: Pose, camera: Camera, factor: float):
         stamp.putalpha(
             stamp.getchannel("A").point(lookup_table(round(unit(pose.opacity) * 255)))
         )
-    dest = round(x - stamp.width / 2), round(y - stamp.height / 2)
+    left, top = x - stamp.width / 2, y - stamp.height / 2
+    if camera.subpixel and not pose.screen_space:
+        dest = math.floor(left), math.floor(top)
+        dx, dy = left - dest[0], top - dest[1]
+        if dx > 1e-5 or dy > 1e-5:
+            stamp = ImageOps.expand(stamp, (2,) * 4)
+            stamp = stamp.transform(
+                stamp.size,
+                Image.Transform.AFFINE,
+                (1, 0, -dx, 0, 1, -dy),
+                Image.Resampling.BICUBIC,
+            )
+            dest = dest[0] - 2, dest[1] - 2
+    else:
+        dest = round(left), round(top)
     if pose.shadow > 0:
         radius = min(30, (4 + max(0, pose.lift) * 0.041) * factor)
         shift = min(33, (5 + max(0, pose.lift) * 0.084) * factor)

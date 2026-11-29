@@ -32,6 +32,10 @@ def object_morph(pose, p, args, ctx):
 
     if args.get("subject", "object") != "object":
         raise ValueError("Object morph is for non-portrait objects")
+    if ctx.refined:
+        from .verified_morph import morph
+
+        return morph(pose, p, args, ctx)
     if p <= 0:
         return pose
     before = pose.image

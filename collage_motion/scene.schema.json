@@ -60,6 +60,20 @@
       "additionalProperties": {
         "$ref": "#/$defs/preset"
       }
+    },
+    "engine_mode": {
+      "enum": [
+        "legacy",
+        "refined"
+      ],
+      "default": "legacy"
+    },
+    "events": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
     }
   },
   "$defs": {
@@ -75,8 +89,16 @@
           "pattern": "^[a-z][a-z_]*$"
         },
         "start": {
-          "type": "number",
-          "minimum": 0
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
         },
         "duration": {
           "type": "number",
@@ -125,6 +147,16 @@
             "none",
             "forwards",
             "backwards"
+          ]
+        },
+        "hold": {
+          "type": "number",
+          "minimum": 0
+        },
+        "compose": {
+          "enum": [
+            "add",
+            "multiply"
           ]
         }
       }
@@ -189,6 +221,10 @@
         },
         "tracks": {
           "$ref": "#/$defs/tracks"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },
@@ -239,6 +275,12 @@
         },
         "depth_order": {
           "type": "boolean"
+        },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contact"
+          }
         }
       }
     },
@@ -265,6 +307,12 @@
         },
         "depth_order": {
           "type": "boolean"
+        },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contact"
+          }
         }
       }
     },
@@ -287,6 +335,13 @@
             },
             "to": {
               "$ref": "#/$defs/composition"
+            },
+            "source_offset": {
+              "type": "number"
+            },
+            "destination_at": {
+              "type": "number",
+              "minimum": 0
             }
           }
         }
@@ -363,6 +418,42 @@
             "out",
             "spring"
           ]
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "required": [
+        "event",
+        "driver",
+        "marker",
+        "follower"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "event": {
+          "type": "string",
+          "minLength": 1
+        },
+        "driver": {
+          "type": "string",
+          "minLength": 1
+        },
+        "marker": {
+          "type": "string",
+          "minLength": 1
+        },
+        "follower": {
+          "type": "string",
+          "minLength": 1
+        },
+        "anchor": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
         }
       }
     }

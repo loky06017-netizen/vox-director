@@ -161,7 +161,7 @@ def sketch_to_photo(pose, p, args, ctx):
     if p <= 0:
         return replace(pose, image=drawing)
     if args.get("shape"):
-        matte = wipe(image, p, args)
+        matte = wipe(image, p, args, ctx)
     else:
         matte = field_mask(image, p, ctx.seed + int(args.get("seed", 0)), 0.11)
     return replace(pose, image=Image.composite(image, drawing, matte))
@@ -205,6 +205,10 @@ def ink_reveal(pose, p, args, ctx):
 def brush_reveal(pose, p, args, ctx):
     from .marks import brush_effect
 
+    if ctx.refined:
+        from .brush import brush_reveal as apply_brush
+
+        return apply_brush(pose, p, args, ctx)
     return brush_effect(pose, p, args, ctx)
 
 
@@ -214,7 +218,11 @@ def erase_reveal(pose, p, args, ctx):
     return replace(pose, image=mask_image(pose.image, ImageOps.invert(mask)))
 
 
-def wipe(image, p, args):
+def wipe(image, p, args, ctx=None):
+    if ctx and ctx.refined:
+        from .mattes import directional_wipe
+
+        return directional_wipe(image.size, p, args, ctx.seed)
     w, h = image.size
     if p <= 0 or p >= 1:
         return Image.new("L", image.size, 0 if p <= 0 else 255)
@@ -245,4 +253,4 @@ def wipe(image, p, args):
 
 @register("mask_reveal")
 def mask_reveal(pose, p, args, ctx):
-    return replace(pose, image=mask_image(pose.image, wipe(pose.image, p, args)))
+    return replace(pose, image=mask_image(pose.image, wipe(pose.image, p, args, ctx)))

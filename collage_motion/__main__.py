@@ -26,10 +26,20 @@ def main():
     vox.add_argument("--beat")
     effects = sub.add_parser("effects")
     effects.add_argument("--v2", action="store_true", help="List the 24 v2 effects")
+    effects.add_argument(
+        "--params", action="store_true", help="List accepted refined parameters"
+    )
+    validate = sub.add_parser(
+        "validate", help="Load and preflight a scene before rendering"
+    )
+    validate.add_argument("scene", type=Path)
     options = parser.parse_args()
     if options.method == "effects":
+        from .contracts import KEYS
+
         for name in V2_EFFECTS if options.v2 else EFFECTS:
-            print(f"{name}\t{EFFECTS[name].target}")
+            suffix = f"\t{KEYS.get(name, '')}" if options.params else ""
+            print(f"{name}\t{EFFECTS[name].target}{suffix}")
         return
     try:
         if options.method == "vox":
@@ -37,7 +47,11 @@ def main():
                 print(path)
             return
         timeline = load_scene(options.scene)
-        if options.method == "frame":
+        if options.method == "validate":
+            print(
+                f"{timeline.frames} frames at {timeline.fps} fps, {timeline.width}x{timeline.height}"
+            )
+        elif options.method == "frame":
             options.output.parent.mkdir(parents=True, exist_ok=True)
             timeline.frame(options.index).save(options.output)
         else:

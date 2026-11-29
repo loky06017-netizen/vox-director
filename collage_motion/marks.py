@@ -68,7 +68,17 @@ def paper_tooth(size, seed):
 
 
 def line_mask(
-    size, paths, p, width, seed, medium, variation, irregularity, pressure=None
+    size,
+    paths,
+    p,
+    width,
+    seed,
+    medium,
+    variation,
+    irregularity,
+    pressure=None,
+    *,
+    cap="round",
 ):
     mask = Image.new("L", size)
     if not paths or p <= 0:
@@ -105,12 +115,16 @@ def line_mask(
                         i / (len(coordinates) - 1), pressure_points, pressure_values
                     )
                 )
+            if cap == "taper":
+                along = i / max(1, len(coordinates) - 1)
+                weight *= 0.36 + 0.64 * min(1, along * 8, (1 - along) * 8)
             pixels_w = max(1, round(width * weight))
             density = round(255 * alpha * min(1, 0.72 + 0.27 * force[i - 1]))
             draw.line((tuple(a), tuple(b)), fill=density, width=pixels_w)
             r = pixels_w * 0.49
             x, y = b
-            draw.ellipse((x - r, y - r, x + r, y + r), fill=density)
+            if cap != "butt" or i < count - 1:
+                draw.ellipse((x - r, y - r, x + r, y + r), fill=density)
     if tooth > 1:
         layer = np.asarray(mask, dtype=np.float32)
         grit = paper_tooth(size, seed).astype(np.float32) / 255
@@ -223,6 +237,11 @@ def hatch_paths(image, size, seed, spacing):
 @register("hand_draw_animation")
 def hand_draw_animation(pose, p, args, ctx):
     from .reveal import outline
+
+    if ctx.refined:
+        from .drawing import draw_groups
+
+        return draw_groups(pose, p, args, ctx)
 
     art = pose.image
     size = art.size

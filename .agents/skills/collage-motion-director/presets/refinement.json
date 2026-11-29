@@ -1,0 +1,48 @@
+{
+  "paper_then_print": {
+    "effects": [
+      {
+        "effect":"paper_unfold",
+        "start":0.15,"duration":1.55,"ease":"smoother",
+        "params":{"panels":4,"intensity":74,"shadow":0.24}
+      },
+      {
+        "effect":"halftone_reveal",
+        "start":0.72,"duration":1.52,"ease":"smooth",
+        "params":{"direction":"up","spacing":14}
+      }
+    ]
+  },
+  "held_positions": {
+    "effects": [
+      {
+        "effect":"stop_motion",
+        "start":0.15,"duration":2.4,"fill":"none",
+        "params":{"fps":10,"tracks":["position"],"effects":["puppet_animation"],"jitter":0,
+          "holds":[{"start":0.7,"duration":0.22}],"ramp":0.12}
+      }
+    ],
+    "tracks": {
+      "position":[
+        {"time":0,"value":[-45,0]},
+        {"time":0.4,"value":[-45,0]},
+        {"time":2.55,"value":[15,0],"ease":"smoother"}
+      ]
+    }
+  },
+  "portrait_print": {
+    "effects": [
+      {
+        "effect":"halftone_reveal",
+        "start":0.30,"duration":1.48,"ease":"smoother",
+        "params":{"direction":"up","spacing":17}
+      }
+    ],
+    "tracks":{
+      "position":[
+        {"time":0,"value":[0,18]},
+        {"time":1.9,"value":[0,0],"ease":"smoother"}
+      ]
+    }
+  }
+}

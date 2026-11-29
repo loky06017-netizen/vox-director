@@ -87,6 +87,10 @@ def stamp_affine(canvas, image, matrix):
 
 
 def render_rig(pose, p, args, ctx):
+    if ctx.refined:
+        from .pose_rig import render
+
+        return render(pose, p, args, ctx)
     parts = args["rig"]
     result = pose.image.copy()
     w, h = result.size
@@ -97,3 +101,70 @@ def render_rig(pose, p, args, ctx):
         place = np.array([[1.0, 0.0, x * w], [0.0, 1.0, y * h], [0.0, 0.0, 1.0]])
         stamp_affine(result, image, transforms[part["name"]] @ place)
     return replace(pose, image=result)
+
+
+def world_point(pose, offset):
+    """Transform a local pixel offset from the registered art's center."""
+    theta = math.radians(pose.angle)
+    x, y = offset
+    return np.array([pose.x, pose.y]) + pose.scale * np.array(
+        [
+            math.cos(theta) * x + math.sin(theta) * y,
+            -math.sin(theta) * x + math.cos(theta) * y,
+        ]
+    )
+
+
+def normalized_offset(pose, point):
+    return tuple(
+        (value - 0.5) * length + origin
+        for value, length, origin in zip(
+            point, pose.image.size, pose.origin, strict=True
+        )
+    )
+
+
+def bind_contacts(layers, contacts, events, ctx):
+    """Place a follower using the driver's rendered marker at the named cue."""
+    from .contracts import unknown
+
+    indices = {layer.name: i for i, layer in enumerate(layers) if layer.name}
+    layers = list(layers)
+    bound = set()
+    for row in contacts:
+        unknown(row, "event driver marker follower anchor", "contact")
+        try:
+            event = events[row["event"]]
+            driver = layers[indices[row["driver"]]]
+            i = indices[row["follower"]]
+        except KeyError as error:
+            raise ValueError(
+                f"Unknown contact event or layer {error.args[0]!r}"
+            ) from error
+        if i in bound or driver is layers[i] or indices[row["driver"]] in bound:
+            raise ValueError(
+                "Contact followers must be distinct and cannot drive a second contact"
+            )
+        follower = layers[i]
+        a, b = driver.evaluate(event, ctx), follower.evaluate(event, ctx)
+        if a.screen_space != b.screen_space or abs(a.depth - b.depth) > 1e-6:
+            raise ValueError(
+                "Contact layers must share a projection plane at the event"
+            )
+        try:
+            mark = a.anchors[row["marker"]]
+        except KeyError as error:
+            raise ValueError(f"Unknown active rig marker {error.args[0]!r}") from error
+        delta = world_point(a, mark) - world_point(
+            b, normalized_offset(b, row.get("anchor", (0.5, 0.5)))
+        )
+        layers[i] = replace(
+            follower,
+            base=replace(
+                follower.base,
+                x=follower.base.x + delta[0],
+                y=follower.base.y + delta[1],
+            ),
+        )
+        bound.add(i)
+    return tuple(layers)

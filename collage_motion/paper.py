@@ -281,6 +281,10 @@ def paper_tear(pose, p, args, ctx):
 
 @register("paper_fragment_assembly")
 def paper_fragment_assembly(pose, p, args, ctx):
+    if ctx.refined and "pieces" in args:
+        from .piece_layout import layout
+
+        return layout(pose, p, args, ctx)
     if args.get("entrances") or args.get("fragments"):
         from .assembly import assemble_fragments
 

@@ -2,6 +2,7 @@
 
 import math
 from dataclasses import replace
+from functools import lru_cache
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
@@ -78,6 +79,47 @@ def crumple_mesh(width, height, cells, amount, seed):
     return uv, vertices
 
 
+@lru_cache(maxsize=16)
+def grid_triangles(cells):
+    cells_indices = []
+    for y in range(cells):
+        for x in range(cells):
+            a = y * (cells + 1) + x
+            b, c, d = a + 1, a + cells + 2, a + cells + 1
+            cells_indices.extend(
+                ((a, b, d), (b, c, d)) if (x + y) % 2 else ((a, b, c), (a, c, d))
+            )
+    return tuple(cells_indices)
+
+
+def minimum_projected_area(mesh, cells, focal):
+    projected = np.array([project(v, focal) for v in mesh.reshape(-1, 3)])
+    a, b, c = projected[np.asarray(grid_triangles(cells))].transpose(1, 0, 2)
+    u, v = b - a, c - a
+    return float(np.min(u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]))
+
+
+@lru_cache(maxsize=64)
+def crumple_limit(width, height, cells, focal, seed):
+    """Stop before the first near-zero projected triangle for this sheet."""
+    floor = 0.065 * width * height / cells**2
+    prev = 0.0
+    for amount in np.linspace(0.015, 1, 80):
+        _, mesh = crumple_mesh(width, height, cells, amount, seed)
+        if minimum_projected_area(mesh, cells, focal) < floor:
+            before, after = prev, amount
+            for _ in range(12):
+                mid = (before + after) / 2
+                _, mesh = crumple_mesh(width, height, cells, mid, seed)
+                if minimum_projected_area(mesh, cells, focal) < floor:
+                    after = mid
+                else:
+                    before = mid
+            return float(before * 0.98)
+        prev = amount
+    return 1.0
+
+
 def crumple_surface(pose, p, args, ctx):
     if p <= 1e-5:
         return pose
@@ -86,11 +128,15 @@ def crumple_surface(pose, p, args, ctx):
     if min(w, h) < 3 or image.getchannel("A").getbbox() is None:
         return pose
     cells = min(9, max(3, int(args.get("grid", 6))))
-    factor = smooth(p) * unit(float(args.get("intensity", 0.91)))
-    uv, mesh = crumple_mesh(w, h, cells, factor, ctx.seed + int(args.get("seed", 44)))
+    intensity = unit(float(args.get("intensity", 0.91)))
+    seed = ctx.seed + int(args.get("seed", 44))
+    focal = max(w, h) * max(1.4, float(args.get("perspective", 2.8)))
+    if ctx.refined:
+        intensity = min(intensity, crumple_limit(w, h, cells, focal, seed))
+    factor = smooth(p) * intensity
+    uv, mesh = crumple_mesh(w, h, cells, factor, seed)
     vertices = mesh.reshape(-1, 3)
     texture = uv.reshape(-1, 2)
-    focal = max(w, h) * max(1.4, float(args.get("perspective", 2.8)))
     surface = np.asarray([project(vertex, focal) for vertex in vertices])
     left, top = np.floor(surface.min(0)).astype(int) - 24
     right, bottom = np.ceil(surface.max(0)).astype(int) + 34
@@ -98,14 +144,7 @@ def crumple_surface(pose, p, args, ctx):
     canvas = Image.new("RGBA", size)
     back = reverse_paper(image, args.get("back", "#eacda4"))
     local = surface - (left, top)
-    triangles = []
-    for y in range(cells):
-        for x in range(cells):
-            a = y * (cells + 1) + x
-            b, c, d = a + 1, a + cells + 2, a + cells + 1
-            triangles.extend(
-                ((a, b, d), (b, c, d)) if (x + y) % 2 else ((a, b, c), (a, c, d))
-            )
+    triangles = grid_triangles(cells)
     order = sorted(triangles, key=lambda indices: np.mean(vertices[list(indices), 2]))
     for tri in order:
         idx = list(tri)
