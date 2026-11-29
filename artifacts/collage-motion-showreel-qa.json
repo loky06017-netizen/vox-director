@@ -1,0 +1,133 @@
+{
+  "codec": "h264",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_seconds": 42.0,
+  "frames": 1260,
+  "audio_streams": [],
+  "size_bytes": 18791794,
+  "sha256": "3b50a12b1052ff1a824778d5c3ef1112980b0ec79695398017394f6fdcc53d61",
+  "shots": [
+    {
+      "shot": 1,
+      "first_frame": 0,
+      "frames": 105,
+      "motion_frame": 42,
+      "distinct_frames": 105,
+      "effects": [
+        "paper_unfold"
+      ]
+    },
+    {
+      "shot": 2,
+      "first_frame": 105,
+      "frames": 105,
+      "motion_frame": 149,
+      "distinct_frames": 103,
+      "effects": [
+        "paper_fold"
+      ]
+    },
+    {
+      "shot": 3,
+      "first_frame": 210,
+      "frames": 105,
+      "motion_frame": 252,
+      "distinct_frames": 96,
+      "effects": [
+        "paper_roll"
+      ]
+    },
+    {
+      "shot": 4,
+      "first_frame": 315,
+      "frames": 105,
+      "motion_frame": 361,
+      "distinct_frames": 105,
+      "effects": [
+        "paper_curl"
+      ]
+    },
+    {
+      "shot": 5,
+      "first_frame": 420,
+      "frames": 105,
+      "motion_frame": 465,
+      "distinct_frames": 95,
+      "effects": [
+        "page_turn"
+      ]
+    },
+    {
+      "shot": 6,
+      "first_frame": 525,
+      "frames": 105,
+      "motion_frame": 570,
+      "distinct_frames": 92,
+      "effects": [
+        "paper_tear"
+      ]
+    },
+    {
+      "shot": 7,
+      "first_frame": 630,
+      "frames": 105,
+      "motion_frame": 674,
+      "distinct_frames": 93,
+      "effects": [
+        "stroke_reveal"
+      ]
+    },
+    {
+      "shot": 8,
+      "first_frame": 735,
+      "frames": 105,
+      "motion_frame": 780,
+      "distinct_frames": 102,
+      "effects": [
+        "sketch_to_photo"
+      ]
+    },
+    {
+      "shot": 9,
+      "first_frame": 840,
+      "frames": 105,
+      "motion_frame": 881,
+      "distinct_frames": 99,
+      "effects": [
+        "halftone_reveal"
+      ]
+    },
+    {
+      "shot": 10,
+      "first_frame": 945,
+      "frames": 105,
+      "motion_frame": 987,
+      "distinct_frames": 97,
+      "effects": [
+        "paper_fragment_assembly"
+      ]
+    },
+    {
+      "shot": 11,
+      "first_frame": 1050,
+      "frames": 105,
+      "motion_frame": 1093,
+      "distinct_frames": 105,
+      "effects": [
+        "multi_layer_parallax"
+      ]
+    },
+    {
+      "shot": 12,
+      "first_frame": 1155,
+      "frames": 105,
+      "motion_frame": 1202,
+      "distinct_frames": 92,
+      "effects": [
+        "seamless_transition"
+      ]
+    }
+  ]
+}
