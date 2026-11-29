@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "engine_mode": "refined",
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 684,
+  "assets": {
+    "d06-b": "assets/d06-b.png",
+    "field": "assets/field.png",
+    "stock-0": "assets/stock-0.png"
+  },
+  "vectors": {},
+  "shots": [
+    {
+      "duration": 4.2,
+      "color": "#ead5ad",
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "field",
+          "position": [
+            270,
+            466
+          ],
+          "width": 397,
+          "effects": [
+            {
+              "effect": "paper_crumple",
+              "start": 0.39,
+              "duration": 3.44,
+              "ease": "linear",
+              "params": {
+                "grid": 7,
+                "intensity": 1.0,
+                "shadow": 0.25,
+                "seed": 44
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "d06-b",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    }
+  ]
+}

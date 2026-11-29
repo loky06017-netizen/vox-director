@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "engine_mode": "refined",
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 684,
+  "assets": {
+    "blank-type": "assets/blank-type.png",
+    "d11-b": "assets/d11-b.png",
+    "stock-0": "assets/stock-0.png"
+  },
+  "vectors": {},
+  "shots": [
+    {
+      "name": "kinetic_typography",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "blank-type",
+          "position": [
+            270,
+            266
+          ],
+          "width": 366,
+          "effects": [
+            {
+              "effect": "kinetic_typography",
+              "start": 0.19,
+              "duration": 2.33,
+              "ease": "linear",
+              "params": {
+                "text": "ЛУННЫЙ АРХИВ",
+                "mode": "draw",
+                "size": 45,
+                "color": "#24373d",
+                "paper": "#e9cf9a"
+              }
+            }
+          ]
+        },
+        {
+          "asset": "blank-type",
+          "position": [
+            270,
+            333
+          ],
+          "width": 366,
+          "effects": [
+            {
+              "effect": "kinetic_typography",
+              "start": 0.35,
+              "duration": 2.33,
+              "ease": "linear",
+              "params": {
+                "text": "FIELD NOTES",
+                "mode": "unfold",
+                "size": 48,
+                "color": "#24373d",
+                "paper": "#e9cf9a"
+              }
+            }
+          ]
+        },
+        {
+          "asset": "blank-type",
+          "position": [
+            270,
+            400
+          ],
+          "width": 366,
+          "effects": [
+            {
+              "effect": "kinetic_typography",
+              "start": 0.51,
+              "duration": 2.33,
+              "ease": "linear",
+              "params": {
+                "text": "ОТПЕЧАТОК",
+                "mode": "print",
+                "size": 48,
+                "color": "#24373d",
+                "paper": "#e9cf9a"
+              }
+            }
+          ]
+        },
+        {
+          "asset": "blank-type",
+          "position": [
+            270,
+            467
+          ],
+          "width": 366,
+          "effects": [
+            {
+              "effect": "kinetic_typography",
+              "start": 0.6699999999999999,
+              "duration": 2.33,
+              "ease": "linear",
+              "params": {
+                "text": "LUNAR",
+                "mode": "letters",
+                "size": 48,
+                "color": "#24373d",
+                "paper": "#e9cf9a"
+              }
+            }
+          ]
+        },
+        {
+          "asset": "blank-type",
+          "position": [
+            270,
+            534
+          ],
+          "width": 366,
+          "effects": [
+            {
+              "effect": "kinetic_typography",
+              "start": 0.8300000000000001,
+              "duration": 2.33,
+              "ease": "linear",
+              "params": {
+                "text": "КАРТА ЛУНЫ",
+                "mode": "words",
+                "size": 48,
+                "color": "#24373d",
+                "paper": "#e9cf9a"
+              }
+            }
+          ]
+        },
+        {
+          "asset": "blank-type",
+          "position": [
+            270,
+            601
+          ],
+          "width": 366,
+          "effects": [
+            {
+              "effect": "kinetic_typography",
+              "start": 0.99,
+              "duration": 2.33,
+              "ease": "linear",
+              "params": {
+                "text": "APOLLO 15",
+                "mode": "newsprint",
+                "size": 45,
+                "color": "#24373d",
+                "paper": "#e9cf9a"
+              }
+            }
+          ]
+        },
+        {
+          "asset": "blank-type",
+          "position": [
+            270,
+            668
+          ],
+          "width": 366,
+          "effects": [
+            {
+              "effect": "kinetic_typography",
+              "start": 1.15,
+              "duration": 2.33,
+              "ease": "linear",
+              "params": {
+                "text": "ФРАГМЕНТЫ",
+                "mode": "fragments",
+                "size": 48,
+                "color": "#24373d",
+                "paper": "#e9cf9a"
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "d11-b",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    }
+  ]
+}

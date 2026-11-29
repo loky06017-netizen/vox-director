@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "engine_mode": "legacy",
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 684,
+  "assets": {
+    "d02-a": "assets/d02-a.png",
+    "madeira-ball": "assets/madeira-ball.png",
+    "madeira-church": "assets/madeira-church.png",
+    "r-architectural": "assets/r-architectural.png",
+    "r-blank": "assets/r-blank.png",
+    "stock-2": "assets/stock-2.png"
+  },
+  "vectors": {
+    "r-annotation": "assets/r-annotation.svg",
+    "r-ball-seams": "assets/r-ball-seams.svg",
+    "r-bell-lines": "assets/r-bell-lines.svg",
+    "r-bell-shape": "assets/r-bell-shape.svg",
+    "r-draw-ball": "assets/r-draw-ball.svg"
+  },
+  "shots": [
+    {
+      "duration": 4.2,
+      "color": "#ead5ad",
+      "layers": [
+        {
+          "asset": "stock-2",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "r-architectural",
+          "position": [
+            256,
+            454
+          ],
+          "width": 344,
+          "effects": [
+            {
+              "effect": "hand_draw_animation",
+              "start": 0.3,
+              "duration": 3.42,
+              "ease": "linear",
+              "params": {
+                "svg": "r-bell-shape",
+                "detail_svg": "r-bell-lines",
+                "texture_asset": "madeira-church",
+                "spacing": 17,
+                "width": 6
+              }
+            }
+          ]
+        },
+        {
+          "asset": "r-blank",
+          "position": [
+            393,
+            610
+          ],
+          "width": 128,
+          "effects": [
+            {
+              "effect": "hand_draw_animation",
+              "start": 0.3,
+              "duration": 3.42,
+              "ease": "linear",
+              "params": {
+                "svg": "r-draw-ball",
+                "detail_svg": "r-ball-seams",
+                "texture_asset": "madeira-ball",
+                "spacing": 17,
+                "width": 6
+              }
+            }
+          ]
+        },
+        {
+          "asset": "r-blank",
+          "position": [
+            146,
+            609
+          ],
+          "width": 158,
+          "effects": [
+            {
+              "effect": "stroke_reveal",
+              "start": 2.16,
+              "duration": 1.19,
+              "ease": "linear",
+              "params": {
+                "svg": "r-annotation",
+                "medium": "ink",
+                "width": 10,
+                "color": "#924733",
+                "pressure": [
+                  0.38,
+                  1.12,
+                  0.61,
+                  0.29
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "d02-a",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "engine_mode": "legacy",
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 684,
+  "assets": {
+    "d07-a": "assets/d07-a.png",
+    "r-legacy-layout": "assets/r-legacy-layout.png",
+    "stock-2": "assets/stock-2.png"
+  },
+  "vectors": {},
+  "shots": [
+    {
+      "duration": 4.2,
+      "color": "#ead5ad",
+      "layers": [
+        {
+          "asset": "stock-2",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "r-legacy-layout",
+          "position": [
+            270,
+            464
+          ],
+          "width": 420,
+          "effects": [
+            {
+              "effect": "paper_fragment_assembly",
+              "start": 0.32,
+              "duration": 3.5,
+              "ease": "linear",
+              "params": {
+                "grid": [
+                  4,
+                  2
+                ],
+                "entrances": [
+                  "drop",
+                  "flip",
+                  "under",
+                  "tear"
+                ],
+                "intensity": 0.72
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "d07-a",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    }
+  ]
+}

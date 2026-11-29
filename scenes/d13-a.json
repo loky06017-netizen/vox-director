@@ -1,0 +1,703 @@
+{
+  "version": 1,
+  "engine_mode": "legacy",
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 684,
+  "assets": {
+    "d13-a": "assets/d13-a.png",
+    "madeira-coast": "assets/madeira-coast.png",
+    "madeira-joint-base": "assets/madeira-joint-base.png",
+    "madeira-joint-head": "assets/madeira-joint-head.png",
+    "madeira-joint-near_arm": "assets/madeira-joint-near_arm.png",
+    "madeira-joint-near_foot": "assets/madeira-joint-near_foot.png",
+    "madeira-joint-near_forearm": "assets/madeira-joint-near_forearm.png",
+    "madeira-joint-near_hand": "assets/madeira-joint-near_hand.png",
+    "madeira-joint-near_shin": "assets/madeira-joint-near_shin.png",
+    "madeira-joint-near_shoulder": "assets/madeira-joint-near_shoulder.png",
+    "madeira-joint-near_thigh": "assets/madeira-joint-near_thigh.png",
+    "madeira-joint-rear_arm": "assets/madeira-joint-rear_arm.png",
+    "madeira-joint-rear_foot": "assets/madeira-joint-rear_foot.png",
+    "madeira-joint-rear_forearm": "assets/madeira-joint-rear_forearm.png",
+    "madeira-joint-rear_hand": "assets/madeira-joint-rear_hand.png",
+    "madeira-joint-rear_shin": "assets/madeira-joint-rear_shin.png",
+    "madeira-joint-rear_shoulder": "assets/madeira-joint-rear_shoulder.png",
+    "madeira-joint-rear_thigh": "assets/madeira-joint-rear_thigh.png",
+    "madeira-joint-torso": "assets/madeira-joint-torso.png",
+    "stock-0": "assets/stock-0.png"
+  },
+  "vectors": {},
+  "shots": [
+    {
+      "duration": 4.2,
+      "color": "#ead5ad",
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "madeira-coast",
+          "position": [
+            383,
+            356
+          ],
+          "width": 269,
+          "depth": -0.24,
+          "shadow": 0.22
+        },
+        {
+          "asset": "madeira-joint-base",
+          "position": [
+            263,
+            469
+          ],
+          "width": 296,
+          "id": "figure",
+          "shadow": 0.21,
+          "depth": 0.22,
+          "effects": [
+            {
+              "effect": "puppet_animation",
+              "start": 0.45,
+              "duration": 3.2,
+              "ease": "linear",
+              "params": {
+                "rig": [
+                  {
+                    "name": "torso",
+                    "asset": "madeira-joint-torso",
+                    "parent": null,
+                    "pivot": [
+                      0.5527704485488126,
+                      0.4889632107023411
+                    ],
+                    "origin": [
+                      0.20580474934036938,
+                      0.19665551839464884
+                    ],
+                    "z": 6,
+                    "limits": [
+                      -1.25,
+                      1.25
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        0.0
+                      ],
+                      [
+                        0.64,
+                        -1.055
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "head",
+                    "asset": "madeira-joint-head",
+                    "parent": "torso",
+                    "pivot": [
+                      0.4920844327176781,
+                      0.2468227424749164
+                    ],
+                    "origin": [
+                      0.24010554089709762,
+                      0.018729096989966554
+                    ],
+                    "z": 8,
+                    "limits": [
+                      -1.85,
+                      1.85
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        1.759
+                      ],
+                      [
+                        0.64,
+                        -0.46
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_shoulder",
+                    "asset": "madeira-joint-rear_shoulder",
+                    "parent": "torso",
+                    "pivot": [
+                      0.31398416886543534,
+                      0.2976588628762542
+                    ],
+                    "origin": [
+                      0.19261213720316622,
+                      0.231438127090301
+                    ],
+                    "z": 3,
+                    "limits": [
+                      -2.8,
+                      2.8
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        2.364
+                      ],
+                      [
+                        0.64,
+                        -0.0
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_arm",
+                    "asset": "madeira-joint-rear_arm",
+                    "parent": "rear_shoulder",
+                    "pivot": [
+                      0.2638522427440633,
+                      0.3511705685618729
+                    ],
+                    "origin": [
+                      0.158311345646438,
+                      0.31906354515050167
+                    ],
+                    "z": 2,
+                    "limits": [
+                      -3.2,
+                      3.2
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        1.542
+                      ],
+                      [
+                        0.64,
+                        1.542
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_forearm",
+                    "asset": "madeira-joint-rear_forearm",
+                    "parent": "rear_arm",
+                    "pivot": [
+                      0.21503957783641162,
+                      0.4367892976588629
+                    ],
+                    "origin": [
+                      0.11213720316622691,
+                      0.40267558528428093
+                    ],
+                    "z": 2,
+                    "limits": [
+                      -3.6,
+                      3.6
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -1.112
+                      ],
+                      [
+                        0.64,
+                        3.487
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_hand",
+                    "asset": "madeira-joint-rear_hand",
+                    "parent": "rear_forearm",
+                    "pivot": [
+                      0.16094986807387862,
+                      0.5103678929765886
+                    ],
+                    "origin": [
+                      0.09894459102902374,
+                      0.4842809364548495
+                    ],
+                    "z": 2,
+                    "limits": [
+                      -3.4,
+                      3.4
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -2.327
+                      ],
+                      [
+                        0.64,
+                        3.34
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_shoulder",
+                    "asset": "madeira-joint-near_shoulder",
+                    "parent": "torso",
+                    "pivot": [
+                      0.7229551451187335,
+                      0.28695652173913044
+                    ],
+                    "origin": [
+                      0.6596306068601583,
+                      0.2254180602006689
+                    ],
+                    "z": 9,
+                    "limits": [
+                      -2.15,
+                      2.15
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -2.112
+                      ],
+                      [
+                        0.64,
+                        1.472
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_arm",
+                    "asset": "madeira-joint-near_arm",
+                    "parent": "near_shoulder",
+                    "pivot": [
+                      0.820580474934037,
+                      0.3137123745819398
+                    ],
+                    "origin": [
+                      0.7348284960422163,
+                      0.24816053511705685
+                    ],
+                    "z": 10,
+                    "limits": [
+                      -4.15,
+                      4.15
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -4.076
+                      ],
+                      [
+                        0.64,
+                        1.528
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_forearm",
+                    "asset": "madeira-joint-near_forearm",
+                    "parent": "near_arm",
+                    "pivot": [
+                      0.8746701846965699,
+                      0.38929765886287626
+                    ],
+                    "origin": [
+                      0.6517150395778364,
+                      0.34448160535117056
+                    ],
+                    "z": 11,
+                    "limits": [
+                      -5.6,
+                      5.6
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -4.53
+                      ],
+                      [
+                        0.64,
+                        -0.352
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_hand",
+                    "asset": "madeira-joint-near_hand",
+                    "parent": "near_forearm",
+                    "pivot": [
+                      0.7071240105540897,
+                      0.462876254180602
+                    ],
+                    "origin": [
+                      0.5448548812664907,
+                      0.44214046822742475
+                    ],
+                    "z": 12,
+                    "limits": [
+                      -4.0,
+                      4.0
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -1.927
+                      ],
+                      [
+                        0.64,
+                        -1.927
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_thigh",
+                    "asset": "madeira-joint-rear_thigh",
+                    "parent": "torso",
+                    "pivot": [
+                      0.6385224274406333,
+                      0.5505016722408027
+                    ],
+                    "origin": [
+                      0.4656992084432718,
+                      0.5297658862876254
+                    ],
+                    "z": 1,
+                    "limits": [
+                      -3.2,
+                      3.2
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -1.362
+                      ],
+                      [
+                        0.64,
+                        3.175
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_shin",
+                    "asset": "madeira-joint-rear_shin",
+                    "parent": "rear_thigh",
+                    "pivot": [
+                      0.6134564643799473,
+                      0.7083612040133779
+                    ],
+                    "origin": [
+                      0.4313984168865435,
+                      0.6755852842809364
+                    ],
+                    "z": 1,
+                    "limits": [
+                      -5,
+                      5
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -4.222
+                      ],
+                      [
+                        0.64,
+                        4.524
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "rear_foot",
+                    "asset": "madeira-joint-rear_foot",
+                    "parent": "rear_shin",
+                    "pivot": [
+                      0.49076517150395776,
+                      0.8046822742474916
+                    ],
+                    "origin": [
+                      0.3021108179419525,
+                      0.7578595317725753
+                    ],
+                    "z": 1,
+                    "limits": [
+                      -4,
+                      4
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        -4.0
+                      ],
+                      [
+                        0.64,
+                        2.143
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_thigh",
+                    "asset": "madeira-joint-near_thigh",
+                    "parent": "torso",
+                    "pivot": [
+                      0.43007915567282323,
+                      0.5424749163879599
+                    ],
+                    "origin": [
+                      0.23746701846965698,
+                      0.4882943143812709
+                    ],
+                    "z": 5,
+                    "limits": [
+                      -3.25,
+                      3.25
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        3.091
+                      ],
+                      [
+                        0.64,
+                        -2.504
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_shin",
+                    "asset": "madeira-joint-near_shin",
+                    "parent": "near_thigh",
+                    "pivot": [
+                      0.38258575197889183,
+                      0.6408026755852843
+                    ],
+                    "origin": [
+                      0.1437994722955145,
+                      0.6066889632107023
+                    ],
+                    "z": 5,
+                    "limits": [
+                      -4.5,
+                      4.5
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        4.28
+                      ],
+                      [
+                        0.64,
+                        -1.119
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ]
+                  },
+                  {
+                    "name": "near_foot",
+                    "asset": "madeira-joint-near_foot",
+                    "parent": "near_shin",
+                    "pivot": [
+                      0.22031662269129287,
+                      0.7979933110367893
+                    ],
+                    "origin": [
+                      0.025065963060686015,
+                      0.7645484949832776
+                    ],
+                    "z": 5,
+                    "limits": [
+                      -4,
+                      4
+                    ],
+                    "keys": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        0.3,
+                        2.738
+                      ],
+                      [
+                        0.64,
+                        0.995
+                      ],
+                      [
+                        1,
+                        0
+                      ]
+                    ],
+                    "markers": {
+                      "portrait_toe": [
+                        0.13,
+                        0.958
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "effect": "halftone_reveal",
+              "start": 0.38,
+              "duration": 1.8,
+              "ease": "linear",
+              "params": {
+                "spacing": 18,
+                "direction": "up"
+              }
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "effect": "multi_layer_parallax",
+          "start": 0.71,
+          "duration": 2.78,
+          "ease": "smoother",
+          "params": {
+            "offset": [
+              -10,
+              5
+            ],
+            "perspective": 0.55,
+            "zoom": 0.08
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "d13-a",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    }
+  ]
+}

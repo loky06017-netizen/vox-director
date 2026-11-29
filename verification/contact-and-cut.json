@@ -1,0 +1,10 @@
+{
+  "contact_frame_zero_based": 322,
+  "contact_seconds": 10.733333333333334,
+  "contact_error_px": 2.2737367544323206e-13,
+  "planted_sole_drift_design_px": 0.0,
+  "sole_to_visible_ground_px": 0.5087071322209754,
+  "cut_seconds": 12.139999999974389,
+  "cut_anchor_error_px": 0.0,
+  "cut_velocity_delta_px_per_sec": 12.075511123026383
+}

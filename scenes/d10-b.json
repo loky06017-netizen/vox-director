@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "engine_mode": "refined",
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 684,
+  "assets": {
+    "d10-b": "assets/d10-b.png",
+    "r-news-red": "assets/r-news-red.png",
+    "r-news": "assets/r-news.png",
+    "rover": "assets/rover.png",
+    "stock-0": "assets/stock-0.png",
+    "stock-2": "assets/stock-2.png"
+  },
+  "vectors": {},
+  "shots": [
+    {
+      "duration": 4.2,
+      "color": "#ead5ad",
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "r-news",
+          "position": [
+            201,
+            472
+          ],
+          "width": 280,
+          "angle": -8,
+          "shadow": 0.15
+        },
+        {
+          "asset": "rover",
+          "position": [
+            358,
+            475
+          ],
+          "width": 210,
+          "depth": 0.16,
+          "shadow": 0.21,
+          "effects": [
+            {
+              "effect": "halftone_reveal",
+              "start": 0.1,
+              "duration": 1.53,
+              "ease": "linear",
+              "params": {
+                "step": 13,
+                "direction": "up"
+              }
+            }
+          ]
+        }
+      ],
+      "transition": {
+        "effect": "seamless_transition",
+        "start": 1.55,
+        "duration": 2.38,
+        "ease": "smoother",
+        "params": {
+          "shape": "torn",
+          "direction": "down",
+          "seed": 104,
+          "feather": 2.4,
+          "intensity": 0.079,
+          "cover": {
+            "asset": "r-news",
+            "thickness": 0.22,
+            "span": 1.15
+          }
+        },
+        "to": {
+          "color": "#cfb698",
+          "layers": [
+            {
+              "asset": "stock-2",
+              "position": [
+                270,
+                480
+              ],
+              "width": 540,
+              "screen_space": true
+            },
+            {
+              "asset": "r-news-red",
+              "position": [
+                270,
+                467
+              ],
+              "width": 367,
+              "angle": 2,
+              "shadow": 0.19
+            }
+          ]
+        }
+      },
+      "overlays": [
+        {
+          "asset": "d10-b",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    }
+  ]
+}

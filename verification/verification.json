@@ -1,0 +1,554 @@
+{
+  "baseline_sha": "1c5771bdb2ebfa38e17ca53b8b044901850f6a8b",
+  "legacy_frames_exact": 1008,
+  "historical_frames_exact": 40,
+  "valid_scene_schema": 31,
+  "baseline_video": {
+    "collage-motion-before-after.mp4": {
+      "decode_exit": 0,
+      "frames": 1080,
+      "duration": 36.0,
+      "bytes": 9143962,
+      "sha256": "0edead6b093459a06818f3a4d2518a7aeb7fea0f017b831d4cefdee3f27f3263",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "collage-motion-full-showreel-v2.mp4": {
+      "decode_exit": 0,
+      "frames": 3024,
+      "duration": 100.8,
+      "bytes": 27831083,
+      "sha256": "5a7e2fa6d684ad049957c5e74d0beed68f29764daa28d5362aba55e2f91d875f",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "madeira-cinematic-test.mp4": {
+      "decode_exit": 0,
+      "frames": 540,
+      "duration": 18.0,
+      "bytes": 13673242,
+      "sha256": "cef4082f3551f773f50d97fd20925fc27c5a8cb6c0a8808e70f83d38187243d5",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    }
+  },
+  "videos": {
+    "full-showreel-artistic-refinement.mp4": {
+      "decode_exit": 0,
+      "frames": 3024,
+      "duration": 100.8,
+      "bytes": 24149301,
+      "sha256": "2bc8e8ade3283ea0622fa6e15dc3defd4f97987b63e4175d04df819656b635a9",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "before-after-artistic-refinement.mp4": {
+      "decode_exit": 0,
+      "frames": 3276,
+      "duration": 109.2,
+      "bytes": 30690803,
+      "sha256": "a8d19875803eb6fedd218aa68a77d0e9c1a3b07077ff415ce357ae7fffb2ddd8",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "madeira-artistic-test.mp4": {
+      "decode_exit": 0,
+      "frames": 540,
+      "duration": 18.0,
+      "bytes": 10696304,
+      "sha256": "9fcde8949c8048d905db400ca16581e3cdd00f38db380afce49bbcc61cdbc50c",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "paper-entrances-and-exits.mp4": {
+      "decode_exit": 0,
+      "frames": 504,
+      "duration": 16.8,
+      "bytes": 3665941,
+      "sha256": "59bf8c78c5549c079032f9db334f68772bc92e86e115fff0991bb01006cd6d98",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    }
+  },
+  "separate_tests": {
+    "d01-a.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 683313,
+      "sha256": "98d20005bf977eca8bd411f9e76a358a071e6cb733e2dd30d304eefaab0cf791",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d01-b.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 763093,
+      "sha256": "deff0dc71d819aecbf04a44f875bcb4bb3f781bc3d5d0c3af145107da350d51f",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d02-a.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 540923,
+      "sha256": "c08393320fde5e87481af00d04703e73974d20923c06170809851fe9738d3b51",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d02-b.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 518764,
+      "sha256": "735d5b1bac07b7fd0fd5d04365e4dc2a514e434dfa40643162726aa31aabb6b8",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d03-a.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 1109281,
+      "sha256": "3ade5d8c990da1003dc54ea9064bf1654f82f81b9c782ead763d0e9a28947171",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d03-b.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 698021,
+      "sha256": "cfe8a1dc31830f893c3531018610a8b18b70571891de92b92b2e47612811954c",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d04-a.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 684595,
+      "sha256": "fd82733e7ac5256eb3e5920fc9851bdef6abcd981fef4cb09dc9c7a77b8d3301",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d04-b.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 672191,
+      "sha256": "283acdd6ee9858ebd07bd357a7ae5b38dfd70fb1a2b0c486e413645446f96e9f",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d05-a.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 726658,
+      "sha256": "72f11e5fcfa64f99a816d3a4edd48fde01a182cb09b710a57e4513f7b1ac1f85",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d05-b.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 726409,
+      "sha256": "0e120ecee634115789e8f5030df3452bceb0aa46d9158fd774e1a007e72baf94",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d06-a.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 2183052,
+      "sha256": "4fedf60246950db1eba048fa4e7f495ec0fa6c475ea88fd36e8e8ec96f1c46c6",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d06-b.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 2065847,
+      "sha256": "32c3025c68046c4bcbdc67cc13256912dbe4d62d549e92cfa160d674889a70e3",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d07-a.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 1778894,
+      "sha256": "ac888e12b66e3ffcfd5b2093af3355e0d26ccccc41f9517cd872490341e70602",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d07-b.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 1560652,
+      "sha256": "31c6b194633b2ff82a4a74bd5c2be3f012176ed02c2494cc0f34afc7631d7d47",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d08-a.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 1172530,
+      "sha256": "3302a08fcf1f87535eab2d60af43055f085804c7b80ea5ee13f45f919e784516",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d08-b.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 1237770,
+      "sha256": "ef682ef0f739ac07c3467d0ba98eb10e3bfc11716fa19ee7c477e22b3b8b35ea",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d09-a.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 1996388,
+      "sha256": "122f3ce4ad239a800070df3c9f56bcbe847d4d560f7f50da178d7121d691b0ef",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d09-b.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 1202457,
+      "sha256": "2fdbf931afe1da58bba72237b2f00135dbf1009ca65b5cb5a087cbb1794469d2",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d10-a.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 1253824,
+      "sha256": "0cb4d251efaa955613df8a997d49121ab189b86cd143b10cf21eee93c188760d",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d10-b.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 1563239,
+      "sha256": "1a1a087002b0f48264420e83f5825a621b5c8207679dadd182e65223dd8c1701",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d11-a.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 782904,
+      "sha256": "93d31d190231329a59460caddc7dfd7f36914547b876b7226a23c7d0d4d706a3",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d11-b.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 783130,
+      "sha256": "39afc4f554f8ea159b672e2f97783eb040cfd1d95ecfc6e34260c6cb9d58a71c",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d12-a.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 1200962,
+      "sha256": "5ccbc5f7c59d832c2d53de9ccc73b1c738dbf4fe1866c04295e4d07b386e68c6",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d12-b.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 1217902,
+      "sha256": "9a7d25c811db41c54f9723e89a00c5d10b792ade93fad2e5c01c484533fafefa",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d13-a.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 1781866,
+      "sha256": "5efa9e9e2703787d07f1233864122792109a813c3c9314d3508088dc263e5a94",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "d13-b.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 1806287,
+      "sha256": "f562da5a0b1474372591913b1fce3451a5ffefa2100f1a5f073a3c38d92a624e",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "madeira-artistic-test.mp4": {
+      "decode_exit": 0,
+      "frames": 540,
+      "duration": 18.0,
+      "bytes": 10696304,
+      "sha256": "9fcde8949c8048d905db400ca16581e3cdd00f38db380afce49bbcc61cdbc50c",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "piece-study-1.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 995783,
+      "sha256": "c6f04a1157ad295318049a8defec325bddd50cd80a20cbfd054176a1da34c96c",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "piece-study-2.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 1185949,
+      "sha256": "33a9f2d3c08a12782293f0132344b890072f6b7b4cf66dfbd077d82819d3ea9d",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "piece-study-3.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 866524,
+      "sha256": "8d1e03c3156b911ed42b0dd1c88288b80f2c3da58169c4a68ed0c1e901f8ec49",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    },
+    "piece-study-4.mp4": {
+      "decode_exit": 0,
+      "frames": 126,
+      "duration": 4.2,
+      "bytes": 620067,
+      "sha256": "fb031aaca63c1290d823c6470e5d6e5116db0b9746ad1e1f75199c27e7ae2465",
+      "codec": "H.264",
+      "size": [
+        1080,
+        1920
+      ],
+      "fps": 30,
+      "audio": false
+    }
+  },
+  "contact_and_cut": {
+    "contact_frame_zero_based": 322,
+    "contact_seconds": 10.733333333333334,
+    "contact_error_px": 2.2737367544323206e-13,
+    "planted_sole_drift_design_px": 0.0,
+    "sole_to_visible_ground_px": 0.5087071322209754,
+    "cut_seconds": 12.139999999974389,
+    "cut_anchor_error_px": 0.0,
+    "cut_velocity_delta_px_per_sec": 12.075511123026383
+  }
+}

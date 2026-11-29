@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "engine_mode": "refined",
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 684,
+  "assets": {
+    "d03-b": "assets/d03-b.png",
+    "field": "assets/field.png",
+    "stock-3": "assets/stock-3.png"
+  },
+  "vectors": {},
+  "shots": [
+    {
+      "duration": 4.2,
+      "color": "#ead5ad",
+      "layers": [
+        {
+          "asset": "stock-3",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "field",
+          "position": [
+            270,
+            462
+          ],
+          "width": 398,
+          "effects": [
+            {
+              "effect": "brush_reveal",
+              "start": 0.33,
+              "duration": 3.51,
+              "ease": "linear",
+              "params": {
+                "strokes": [
+                  {
+                    "path": [
+                      [
+                        -0.09,
+                        0.63
+                      ],
+                      [
+                        0.15,
+                        0.49
+                      ],
+                      [
+                        0.31,
+                        0.33
+                      ],
+                      [
+                        0.53,
+                        0.29
+                      ],
+                      [
+                        0.81,
+                        0.15
+                      ],
+                      [
+                        1.08,
+                        0.23
+                      ]
+                    ],
+                    "width": 219,
+                    "pressure": [
+                      0.43,
+                      1.03,
+                      1.21,
+                      0.42
+                    ],
+                    "flow": 0.8,
+                    "dry": 0.45,
+                    "start": 0,
+                    "duration": 0.65,
+                    "layer": 0
+                  },
+                  {
+                    "beziers": [
+                      [
+                        [
+                          0.74,
+                          -0.14
+                        ],
+                        [
+                          0.6,
+                          0.15
+                        ],
+                        [
+                          0.67,
+                          0.42
+                        ],
+                        [
+                          0.54,
+                          0.62
+                        ]
+                      ],
+                      [
+                        [
+                          0.54,
+                          0.62
+                        ],
+                        [
+                          0.52,
+                          0.72
+                        ],
+                        [
+                          0.49,
+                          0.83
+                        ],
+                        [
+                          0.45,
+                          0.97
+                        ]
+                      ]
+                    ],
+                    "width": 151,
+                    "pressure": [
+                      0.48,
+                      0.9,
+                      1.22,
+                      0.3
+                    ],
+                    "flow": 0.72,
+                    "dry": 0.75,
+                    "start": 0.21,
+                    "duration": 0.7,
+                    "layer": 1
+                  },
+                  {
+                    "path": [
+                      [
+                        1.08,
+                        0.69
+                      ],
+                      [
+                        0.92,
+                        0.67
+                      ],
+                      [
+                        0.78,
+                        0.68
+                      ],
+                      [
+                        0.64,
+                        0.84
+                      ],
+                      [
+                        0.27,
+                        0.89
+                      ]
+                    ],
+                    "width": 184,
+                    "pressure": [
+                      0.26,
+                      1.18,
+                      0.95,
+                      0.46
+                    ],
+                    "flow": 0.92,
+                    "dry": 0.28,
+                    "start": 0.41,
+                    "duration": 0.55,
+                    "layer": 2
+                  }
+                ],
+                "finish": "strict"
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "d03-b",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    }
+  ]
+}

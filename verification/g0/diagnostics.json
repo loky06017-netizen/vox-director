@@ -1,0 +1,145 @@
+{
+  "D10": {
+    "step_9_step_31_same": true,
+    "down_right_same": true,
+    "seed_same": true
+  },
+  "D08": {
+    "fractional_pan_same": true,
+    "movement_px": 0.38
+  },
+  "D02": {
+    "photo_hatch_opaque_outside_at_threshold_24": 40727
+  },
+  "shot_7": {
+    "alpha_bbox_1_5": [
+      17,
+      24,
+      717,
+      846
+    ],
+    "alpha_bbox_3_2": [
+      7,
+      21,
+      454,
+      549
+    ],
+    "same_image": false
+  },
+  "shot_11": {
+    "alpha_bbox_1_5": [
+      4,
+      4,
+      705,
+      335
+    ],
+    "alpha_bbox_3_2": [
+      4,
+      4,
+      705,
+      837
+    ],
+    "same_image": false
+  },
+  "shot_15": {
+    "alpha_bbox_1_5": [
+      263,
+      84,
+      1292,
+      1489
+    ],
+    "alpha_bbox_3_2": [
+      418,
+      375,
+      1231,
+      1282
+    ],
+    "same_image": false
+  },
+  "shot_16": {
+    "alpha_bbox_1_5": [
+      94,
+      29,
+      732,
+      1495
+    ],
+    "alpha_bbox_3_2": [
+      6,
+      29,
+      734,
+      1475
+    ],
+    "same_image": false
+  },
+  "shot_17": {
+    "alpha_bbox_1_5": [
+      46,
+      47,
+      594,
+      593
+    ],
+    "alpha_bbox_3_2": [
+      42,
+      45,
+      599,
+      596
+    ],
+    "same_image": false
+  },
+  "shot_18": {
+    "alpha_bbox_1_5": [
+      3,
+      4,
+      764,
+      797
+    ],
+    "alpha_bbox_3_2": [
+      3,
+      4,
+      764,
+      797
+    ],
+    "same_image": true
+  },
+  "shot_19": {
+    "alpha_bbox_1_5": [
+      165,
+      34,
+      393,
+      78
+    ],
+    "alpha_bbox_3_2": [
+      165,
+      33,
+      584,
+      78
+    ],
+    "same_image": false
+  },
+  "D06": {
+    "710x840/4": {
+      "negative_samples": 85,
+      "min_signed_area": -10619.14
+    },
+    "710x840/7": {
+      "negative_samples": 133,
+      "min_signed_area": -876.1
+    },
+    "710x840/9": {
+      "negative_samples": 66,
+      "min_signed_area": -839.28
+    },
+    "500x260/4": {
+      "negative_samples": 68,
+      "min_signed_area": -1276.94
+    },
+    "500x260/7": {
+      "negative_samples": 75,
+      "min_signed_area": -281.74
+    },
+    "500x260/9": {
+      "negative_samples": 21,
+      "min_signed_area": -56.11
+    }
+  }
+}

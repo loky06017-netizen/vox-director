@@ -1,0 +1,14 @@
+{
+  "d02-b.mp4": {
+    "equal_encoded_sha256": "735d5b1bac07b7fd0fd5d04365e4dc2a514e434dfa40643162726aa31aabb6b8",
+    "equal_decoded_rgba_frames": 126
+  },
+  "d03-b.mp4": {
+    "equal_encoded_sha256": "cfe8a1dc31830f893c3531018610a8b18b70571891de92b92b2e47612811954c",
+    "equal_decoded_rgba_frames": 126
+  },
+  "d09-b.mp4": {
+    "equal_encoded_sha256": "2fdbf931afe1da58bba72237b2f00135dbf1009ca65b5cb5a087cbb1794469d2",
+    "equal_decoded_rgba_frames": 126
+  }
+}

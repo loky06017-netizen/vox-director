@@ -1,0 +1,25 @@
+{
+  "codec": "h264",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_seconds": 3.8,
+  "frames": 114,
+  "audio_streams": [],
+  "size_bytes": 471453,
+  "sha256": "5c859bbab236808bb93e3fd54742e6e0d4ff1962d5f0d85849f89c547796a9e8",
+  "shots": [
+    {
+      "shot": 1,
+      "first_frame": 0,
+      "frames": 114,
+      "motion_frame": 24,
+      "distinct_frames": 86,
+      "effects": [
+        "multi_layer_parallax",
+        "paper_unfold",
+        "halftone_reveal"
+      ]
+    }
+  ]
+}

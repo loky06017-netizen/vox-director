@@ -1,0 +1,80 @@
+{
+  "paper_unfold": {
+    "frames_at_30_fps": 129,
+    "exact_rasters": 129,
+    "floating_point_differences": [],
+    "distinct_geometry_and_color": 129
+  },
+  "paper_fold": {
+    "frames_at_30_fps": 129,
+    "exact_rasters": 122,
+    "floating_point_differences": [
+      [
+        36,
+        0.0,
+        0
+      ],
+      [
+        51,
+        0.0022723765432098764,
+        0
+      ],
+      [
+        77,
+        0.013877314814814815,
+        0
+      ],
+      [
+        92,
+        0.03519675925925926,
+        168
+      ],
+      [
+        107,
+        0.0498070987654321,
+        399
+      ],
+      [
+        123,
+        0.012959104938271605,
+        0
+      ],
+      [
+        125,
+        0.07967206790123457,
+        583
+      ]
+    ],
+    "distinct_geometry_and_color": 129
+  },
+  "paper_roll": {
+    "frames_at_30_fps": 129,
+    "exact_rasters": 129,
+    "floating_point_differences": [],
+    "distinct_geometry_and_color": 129
+  },
+  "paper_curl": {
+    "frames_at_30_fps": 129,
+    "exact_rasters": 129,
+    "floating_point_differences": [],
+    "distinct_geometry_and_color": 122
+  },
+  "page_turn": {
+    "frames_at_30_fps": 129,
+    "exact_rasters": 129,
+    "floating_point_differences": [],
+    "distinct_geometry_and_color": 129
+  },
+  "paper_tear": {
+    "frames_at_30_fps": 129,
+    "exact_rasters": 129,
+    "floating_point_differences": [],
+    "distinct_geometry_and_color": 122
+  },
+  "paper_crumple": {
+    "frames_at_30_fps": 129,
+    "exact_rasters": 129,
+    "floating_point_differences": [],
+    "distinct_geometry_and_color": 129
+  }
+}

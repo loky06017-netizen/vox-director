@@ -1,0 +1,18 @@
+{
+  "before-after-artistic-refinement.mp4": {
+    "decode_exit": 0,
+    "decoder": "ffmpeg -v error -xerror"
+  },
+  "full-showreel-artistic-refinement.mp4": {
+    "decode_exit": 0,
+    "decoder": "ffmpeg -v error -xerror"
+  },
+  "madeira-artistic-test.mp4": {
+    "decode_exit": 0,
+    "decoder": "ffmpeg -v error -xerror"
+  },
+  "paper-entrances-and-exits.mp4": {
+    "decode_exit": 0,
+    "decoder": "ffmpeg -v error -xerror"
+  }
+}

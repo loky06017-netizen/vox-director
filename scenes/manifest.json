@@ -1,0 +1,312 @@
+{
+  "baseline_sha": "1c5771bdb2ebfa38e17ca53b8b044901850f6a8b",
+  "cases": {
+    "D01": {
+      "title": "Шарнирная анимация",
+      "effect": "puppet_animation",
+      "catalog_slot": 16,
+      "before": "d01-a.json",
+      "after": "d01-b.json",
+      "before_start_frame": 0,
+      "after_start_frame": 126
+    },
+    "D02": {
+      "title": "Ручная прорисовка",
+      "effect": "hand_draw_animation",
+      "catalog_slot": 9,
+      "before": "d02-a.json",
+      "after": "d02-b.json",
+      "before_start_frame": 252,
+      "after_start_frame": 378
+    },
+    "D03": {
+      "title": "Проявление кистью",
+      "effect": "brush_reveal",
+      "catalog_slot": 11,
+      "before": "d03-a.json",
+      "after": "d03-b.json",
+      "before_start_frame": 504,
+      "after_start_frame": 630
+    },
+    "D04": {
+      "title": "Перекладка по позам",
+      "effect": "stop_motion",
+      "catalog_slot": 18,
+      "before": "d04-a.json",
+      "after": "d04-b.json",
+      "before_start_frame": 756,
+      "after_start_frame": 882
+    },
+    "D05": {
+      "title": "Морфинг объектов",
+      "effect": "object_morph",
+      "catalog_slot": 17,
+      "before": "d05-a.json",
+      "after": "d05-b.json",
+      "before_start_frame": 1008,
+      "after_start_frame": 1134
+    },
+    "D06": {
+      "title": "Заломы и кромки",
+      "effect": "paper_crumple",
+      "catalog_slot": 7,
+      "before": "d06-a.json",
+      "after": "d06-b.json",
+      "before_start_frame": 1260,
+      "after_start_frame": 1386
+    },
+    "D07": {
+      "title": "Независимые фрагменты",
+      "effect": "paper_fragment_assembly",
+      "catalog_slot": 15,
+      "before": "d07-a.json",
+      "after": "d07-b.json",
+      "before_start_frame": 1512,
+      "after_start_frame": 1638
+    },
+    "D08": {
+      "title": "Кадраж и параллакс",
+      "effect": "multi_layer_parallax",
+      "catalog_slot": 21,
+      "before": "d08-a.json",
+      "after": "d08-b.json",
+      "before_start_frame": 1764,
+      "after_start_frame": 1890
+    },
+    "D09": {
+      "title": "Ассоциативная склейка",
+      "effect": "match_cut",
+      "catalog_slot": 23,
+      "before": "d09-a.json",
+      "after": "d09-b.json",
+      "before_start_frame": 2016,
+      "after_start_frame": 2142
+    },
+    "D10": {
+      "title": "Направление и шаг",
+      "effect": "seamless_transition",
+      "catalog_slot": null,
+      "before": "d10-a.json",
+      "after": "d10-b.json",
+      "before_start_frame": 2268,
+      "after_start_frame": 2394
+    },
+    "D11": {
+      "title": "Печатная типографика",
+      "effect": "kinetic_typography",
+      "catalog_slot": null,
+      "before": "d11-a.json",
+      "after": "d11-b.json",
+      "before_start_frame": 2520,
+      "after_start_frame": 2646
+    },
+    "D12": {
+      "title": "Контакт стопы и мяча",
+      "effect": "motion_path",
+      "catalog_slot": null,
+      "before": "d12-a.json",
+      "after": "d12-b.json",
+      "before_start_frame": 2772,
+      "after_start_frame": 2898
+    },
+    "D13": {
+      "title": "Сочетание каналов",
+      "effect": "puppet_animation",
+      "catalog_slot": null,
+      "before": "d13-a.json",
+      "after": "d13-b.json",
+      "before_start_frame": 3024,
+      "after_start_frame": 3150
+    }
+  },
+  "protected_slots": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    10,
+    13,
+    24
+  ],
+  "catalog_slots": 24,
+  "frames_per_slot": 126,
+  "fps": 30,
+  "catalog": [
+    {
+      "slot": 1,
+      "effect": "paper_unfold",
+      "start_frame": 0,
+      "end_frame_exclusive": 126,
+      "source_clip": "legacy-01.mp4"
+    },
+    {
+      "slot": 2,
+      "effect": "paper_fold",
+      "start_frame": 126,
+      "end_frame_exclusive": 252,
+      "source_clip": "legacy-02.mp4"
+    },
+    {
+      "slot": 3,
+      "effect": "paper_roll",
+      "start_frame": 252,
+      "end_frame_exclusive": 378,
+      "source_clip": "legacy-03.mp4"
+    },
+    {
+      "slot": 4,
+      "effect": "paper_curl",
+      "start_frame": 378,
+      "end_frame_exclusive": 504,
+      "source_clip": "legacy-04.mp4"
+    },
+    {
+      "slot": 5,
+      "effect": "page_turn",
+      "start_frame": 504,
+      "end_frame_exclusive": 630,
+      "source_clip": "legacy-05.mp4"
+    },
+    {
+      "slot": 6,
+      "effect": "paper_tear",
+      "start_frame": 630,
+      "end_frame_exclusive": 756,
+      "source_clip": "legacy-06.mp4"
+    },
+    {
+      "slot": 7,
+      "effect": "paper_crumple",
+      "start_frame": 756,
+      "end_frame_exclusive": 882,
+      "source_clip": "d06-b.mp4"
+    },
+    {
+      "slot": 8,
+      "effect": "stroke_reveal",
+      "start_frame": 882,
+      "end_frame_exclusive": 1008,
+      "source_clip": "legacy-08.mp4"
+    },
+    {
+      "slot": 9,
+      "effect": "hand_draw_animation",
+      "start_frame": 1008,
+      "end_frame_exclusive": 1134,
+      "source_clip": "d02-b.mp4"
+    },
+    {
+      "slot": 10,
+      "effect": "sketch_to_photo",
+      "start_frame": 1134,
+      "end_frame_exclusive": 1260,
+      "source_clip": "legacy-10.mp4"
+    },
+    {
+      "slot": 11,
+      "effect": "brush_reveal",
+      "start_frame": 1260,
+      "end_frame_exclusive": 1386,
+      "source_clip": "d03-b.mp4"
+    },
+    {
+      "slot": 12,
+      "effect": "ink_spread",
+      "start_frame": 1386,
+      "end_frame_exclusive": 1512,
+      "source_clip": "legacy-12.mp4"
+    },
+    {
+      "slot": 13,
+      "effect": "halftone_reveal",
+      "start_frame": 1512,
+      "end_frame_exclusive": 1638,
+      "source_clip": "legacy-13.mp4"
+    },
+    {
+      "slot": 14,
+      "effect": "dynamic_mask",
+      "start_frame": 1638,
+      "end_frame_exclusive": 1764,
+      "source_clip": "legacy-14.mp4"
+    },
+    {
+      "slot": 15,
+      "effect": "paper_fragment_assembly",
+      "start_frame": 1764,
+      "end_frame_exclusive": 1890,
+      "source_clip": "d07-b.mp4"
+    },
+    {
+      "slot": 16,
+      "effect": "puppet_animation",
+      "start_frame": 1890,
+      "end_frame_exclusive": 2016,
+      "source_clip": "d01-b.mp4"
+    },
+    {
+      "slot": 17,
+      "effect": "object_morph",
+      "start_frame": 2016,
+      "end_frame_exclusive": 2142,
+      "source_clip": "d05-b.mp4"
+    },
+    {
+      "slot": 18,
+      "effect": "stop_motion",
+      "start_frame": 2142,
+      "end_frame_exclusive": 2268,
+      "source_clip": "d04-b.mp4"
+    },
+    {
+      "slot": 19,
+      "effect": "kinetic_typography",
+      "start_frame": 2268,
+      "end_frame_exclusive": 2394,
+      "source_clip": "legacy-19.mp4"
+    },
+    {
+      "slot": 20,
+      "effect": "motion_path",
+      "start_frame": 2394,
+      "end_frame_exclusive": 2520,
+      "source_clip": "legacy-20.mp4"
+    },
+    {
+      "slot": 21,
+      "effect": "multi_layer_parallax",
+      "start_frame": 2520,
+      "end_frame_exclusive": 2646,
+      "source_clip": "d08-b.mp4"
+    },
+    {
+      "slot": 22,
+      "effect": "rack_focus",
+      "start_frame": 2646,
+      "end_frame_exclusive": 2772,
+      "source_clip": "legacy-22.mp4"
+    },
+    {
+      "slot": 23,
+      "effect": "match_cut",
+      "start_frame": 2772,
+      "end_frame_exclusive": 2898,
+      "source_clip": "d09-b.mp4"
+    },
+    {
+      "slot": 24,
+      "effect": "seamless_transition",
+      "start_frame": 2898,
+      "end_frame_exclusive": 3024,
+      "source_clip": "legacy-24.mp4"
+    }
+  ],
+  "extras": [
+    "piece-study-1.json",
+    "piece-study-2.json",
+    "piece-study-3.json",
+    "piece-study-4.json"
+  ],
+  "integration": "madeira-artistic-test.json"
+}

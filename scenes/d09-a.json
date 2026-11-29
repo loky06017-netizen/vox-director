@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "engine_mode": "legacy",
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 684,
+  "assets": {
+    "d09-a": "assets/d09-a.png",
+    "madeira-ball": "assets/madeira-ball.png",
+    "madeira-coast": "assets/madeira-coast.png",
+    "r-morph-round": "assets/r-morph-round.png",
+    "r-news": "assets/r-news.png",
+    "r-tag": "assets/r-tag.png",
+    "stock-0": "assets/stock-0.png",
+    "stock-3": "assets/stock-3.png"
+  },
+  "vectors": {},
+  "shots": [
+    {
+      "duration": 4.2,
+      "color": "#ead5ad",
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "r-news",
+          "position": [
+            251,
+            340
+          ],
+          "width": 245,
+          "angle": 8,
+          "shadow": 0.15
+        },
+        {
+          "asset": "madeira-ball",
+          "position": [
+            132,
+            540
+          ],
+          "width": 100,
+          "id": "flying",
+          "depth": 0.15,
+          "shadow": 0.32,
+          "effects": [
+            {
+              "effect": "motion_path",
+              "start": 0,
+              "duration": 4.12,
+              "ease": "linear",
+              "params": {
+                "beziers": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      71.05,
+                      -74
+                    ],
+                    [
+                      166.60000000000002,
+                      -137
+                    ],
+                    [
+                      245,
+                      -98
+                    ]
+                  ]
+                ],
+                "rotation_cycles": -0.48
+              }
+            }
+          ]
+        },
+        {
+          "asset": "r-tag",
+          "position": [
+            198,
+            571
+          ],
+          "width": 122,
+          "angle": -9,
+          "depth": 0.3,
+          "shadow": 0.22
+        }
+      ],
+      "transition": {
+        "effect": "match_cut",
+        "start": 0.24,
+        "duration": 3.88,
+        "ease": "linear",
+        "to": {
+          "color": "#dfb478",
+          "layers": [
+            {
+              "asset": "stock-3",
+              "position": [
+                270,
+                480
+              ],
+              "width": 540,
+              "screen_space": true
+            },
+            {
+              "asset": "r-morph-round",
+              "position": [
+                315,
+                435
+              ],
+              "width": 150,
+              "id": "dial",
+              "angle": -23,
+              "depth": 0.25,
+              "shadow": 0.22,
+              "effects": [
+                {
+                  "effect": "motion_path",
+                  "start": 0,
+                  "duration": 4.1,
+                  "ease": "linear",
+                  "params": {
+                    "path": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        93,
+                        -18
+                      ]
+                    ],
+                    "rotation_cycles": -0.16
+                  }
+                }
+              ]
+            },
+            {
+              "asset": "madeira-coast",
+              "position": [
+                249,
+                603
+              ],
+              "width": 315,
+              "angle": 5,
+              "shadow": 0.23
+            }
+          ]
+        },
+        "params": {
+          "cut_at": 0.49,
+          "from_subject": {
+            "position": [
+              200,
+              467
+            ],
+            "width": 100,
+            "angle": 0
+          },
+          "to_subject": {
+            "position": [
+              315,
+              435
+            ],
+            "width": 150,
+            "angle": -23
+          },
+          "hold": 0.03
+        }
+      },
+      "overlays": [
+        {
+          "asset": "d09-a",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    }
+  ]
+}

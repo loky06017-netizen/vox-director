@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "engine_mode": "refined",
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 684,
+  "assets": {
+    "piece-study-3": "assets/piece-study-3.png",
+    "r-action-space": "assets/r-action-space.png",
+    "r-news-red": "assets/r-news-red.png",
+    "stock-0": "assets/stock-0.png"
+  },
+  "vectors": {},
+  "shots": [
+    {
+      "duration": 4.2,
+      "color": "#ead5ad",
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "r-action-space",
+          "position": [
+            270,
+            448
+          ],
+          "width": 421,
+          "effects": [
+            {
+              "effect": "paper_fragment_assembly",
+              "start": 0.2,
+              "duration": 3.75,
+              "ease": "linear",
+              "params": {
+                "pieces": [
+                  {
+                    "id": "card",
+                    "asset": "r-news-red",
+                    "position": [
+                      0.61,
+                      0.55
+                    ],
+                    "width": 0.57,
+                    "z": 1,
+                    "entrance": {
+                      "kind": "drop",
+                      "start": 0.04,
+                      "duration": 0.41,
+                      "offset": [
+                        0.06,
+                        0
+                      ]
+                    },
+                    "exit": {
+                      "kind": "slide",
+                      "start": 0.56,
+                      "duration": 0.4,
+                      "offset": [
+                        0.65,
+                        -0.25
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "piece-study-3",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    }
+  ]
+}

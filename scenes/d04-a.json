@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "engine_mode": "legacy",
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 684,
+  "assets": {
+    "d04-a": "assets/d04-a.png",
+    "r-rig-test-id": "assets/r-rig-test-id.png",
+    "r-test-far_foot": "assets/r-test-far_foot.png",
+    "r-test-far_shin": "assets/r-test-far_shin.png",
+    "r-test-far_upper": "assets/r-test-far_upper.png",
+    "r-test-hips": "assets/r-test-hips.png",
+    "r-test-near_foot": "assets/r-test-near_foot.png",
+    "r-test-near_shin": "assets/r-test-near_shin.png",
+    "r-test-near_upper": "assets/r-test-near_upper.png",
+    "r-test-rig": "assets/r-test-rig.png",
+    "stock-0": "assets/stock-0.png"
+  },
+  "vectors": {},
+  "shots": [
+    {
+      "duration": 4.2,
+      "color": "#ead5ad",
+      "layers": [
+        {
+          "asset": "stock-0",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "r-rig-test-id",
+          "position": [
+            272,
+            258
+          ],
+          "width": 400,
+          "screen_space": true
+        },
+        {
+          "asset": "r-test-rig",
+          "position": [
+            278,
+            470
+          ],
+          "width": 315,
+          "id": "legs",
+          "depth": 0.24,
+          "shadow": 0.17,
+          "effects": [
+            {
+              "effect": "puppet_animation",
+              "start": 0.3,
+              "duration": 3.5,
+              "ease": "linear",
+              "params": {
+                "rig": [
+                  {
+                    "name": "hips",
+                    "asset": "r-test-hips",
+                    "pivot": [
+                      0.48392857142857143,
+                      0.20757575757575758
+                    ],
+                    "origin": [
+                      0.2357142857142857,
+                      0.09090909090909091
+                    ],
+                    "z": 3,
+                    "limits": [
+                      -7,
+                      7
+                    ],
+                    "angle": 1.4,
+                    "phase": 0.24
+                  },
+                  {
+                    "name": "far_upper",
+                    "asset": "r-test-far_upper",
+                    "pivot": [
+                      0.5571428571428572,
+                      0.2590909090909091
+                    ],
+                    "origin": [
+                      0.48214285714285715,
+                      0.21363636363636362
+                    ],
+                    "z": 0,
+                    "limits": [
+                      -38,
+                      30
+                    ],
+                    "parent": "hips",
+                    "min_overlap": 16,
+                    "angle": 4.2,
+                    "phase": 0.32999999999999996
+                  },
+                  {
+                    "name": "far_shin",
+                    "asset": "r-test-far_shin",
+                    "pivot": [
+                      0.5857142857142857,
+                      0.4954545454545455
+                    ],
+                    "origin": [
+                      0.5089285714285714,
+                      0.44545454545454544
+                    ],
+                    "z": 0,
+                    "limits": [
+                      -34,
+                      33
+                    ],
+                    "parent": "far_upper",
+                    "min_overlap": 16,
+                    "angle": 5.1,
+                    "phase": 0.42
+                  },
+                  {
+                    "name": "far_foot",
+                    "asset": "r-test-far_foot",
+                    "pivot": [
+                      0.5785714285714286,
+                      0.7454545454545455
+                    ],
+                    "origin": [
+                      0.49464285714285716,
+                      0.703030303030303
+                    ],
+                    "z": 1,
+                    "limits": [
+                      -20,
+                      20
+                    ],
+                    "parent": "far_shin",
+                    "min_overlap": 16,
+                    "markers": {
+                      "sole": [
+                        0.625,
+                        0.8303030303030303
+                      ]
+                    },
+                    "angle": 2.4,
+                    "phase": 0.51
+                  },
+                  {
+                    "name": "near_upper",
+                    "asset": "r-test-near_upper",
+                    "pivot": [
+                      0.37142857142857144,
+                      0.26666666666666666
+                    ],
+                    "origin": [
+                      0.2571428571428571,
+                      0.21666666666666667
+                    ],
+                    "z": 4,
+                    "limits": [
+                      -55,
+                      48
+                    ],
+                    "parent": "hips",
+                    "min_overlap": 16,
+                    "angle": 5.8,
+                    "phase": 0.6
+                  },
+                  {
+                    "name": "near_shin",
+                    "asset": "r-test-near_shin",
+                    "pivot": [
+                      0.36607142857142855,
+                      0.4863636363636364
+                    ],
+                    "origin": [
+                      0.2767857142857143,
+                      0.4393939393939394
+                    ],
+                    "z": 4,
+                    "limits": [
+                      -42,
+                      40
+                    ],
+                    "parent": "near_upper",
+                    "min_overlap": 16,
+                    "angle": 4.1,
+                    "phase": 0.69
+                  },
+                  {
+                    "name": "near_foot",
+                    "asset": "r-test-near_foot",
+                    "pivot": [
+                      0.35535714285714287,
+                      0.7454545454545455
+                    ],
+                    "origin": [
+                      0.26607142857142857,
+                      0.703030303030303
+                    ],
+                    "z": 5,
+                    "limits": [
+                      -27,
+                      27
+                    ],
+                    "parent": "near_shin",
+                    "min_overlap": 16,
+                    "markers": {
+                      "toe": [
+                        0.5625,
+                        0.8136363636363636
+                      ]
+                    },
+                    "angle": 3.1,
+                    "phase": 0.78
+                  }
+                ]
+              }
+            },
+            {
+              "effect": "stop_motion",
+              "start": 0.23,
+              "duration": 3.6,
+              "ease": "linear",
+              "params": {
+                "fps": 10,
+                "jitter": 1.5,
+                "rotation": 0.7
+              },
+              "priority": -10,
+              "channel": "clock",
+              "fill": "none"
+            }
+          ],
+          "tracks": {
+            "position": [
+              {
+                "time": 0,
+                "value": [
+                  -35,
+                  0
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 0.2,
+                "value": [
+                  -35,
+                  0
+                ],
+                "ease": "smoother"
+              },
+              {
+                "time": 3.8,
+                "value": [
+                  33,
+                  0
+                ],
+                "ease": "smoother"
+              }
+            ]
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "d04-a",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    }
+  ]
+}

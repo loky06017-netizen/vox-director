@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "engine_mode": "refined",
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 684,
+  "assets": {
+    "astronaut": "assets/astronaut.png",
+    "d08-b": "assets/d08-b.png",
+    "earth": "assets/earth.png",
+    "moon-card": "assets/moon-card.png",
+    "night-panel": "assets/night-panel.png",
+    "stock-2": "assets/stock-2.png",
+    "strip": "assets/strip.png",
+    "terrain": "assets/terrain.png"
+  },
+  "vectors": {},
+  "shots": [
+    {
+      "name": "multi_layer_parallax",
+      "duration": 4.2,
+      "layers": [
+        {
+          "asset": "stock-2",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "night-panel",
+          "position": [
+            270,
+            458
+          ],
+          "width": 466,
+          "depth": -0.65,
+          "z": 1,
+          "shadow": 0.12
+        },
+        {
+          "asset": "earth",
+          "position": [
+            391,
+            325
+          ],
+          "width": 136,
+          "depth": -0.34,
+          "z": 2
+        },
+        {
+          "asset": "terrain",
+          "position": [
+            270,
+            557
+          ],
+          "width": 460,
+          "depth": -0.05,
+          "z": 3,
+          "shadow": 0.13
+        },
+        {
+          "asset": "moon-card",
+          "position": [
+            401,
+            511
+          ],
+          "width": 158,
+          "depth": 0.24,
+          "z": 4,
+          "angle": -10,
+          "shadow": 0.24
+        },
+        {
+          "asset": "astronaut",
+          "position": [
+            207,
+            470
+          ],
+          "width": 179,
+          "depth": 0.48,
+          "z": 5,
+          "angle": 7,
+          "shadow": 0.31
+        },
+        {
+          "asset": "strip",
+          "position": [
+            197,
+            600
+          ],
+          "width": 303,
+          "depth": 0.74,
+          "z": 6,
+          "angle": 3,
+          "shadow": 0.21
+        }
+      ],
+      "camera": [
+        {
+          "effect": "multi_layer_parallax",
+          "start": 0.25,
+          "duration": 3.62,
+          "ease": "smoother",
+          "params": {
+            "offset": [
+              47,
+              -11
+            ],
+            "arc": 12,
+            "zoom": 0.13,
+            "perspective": 0.6,
+            "target": [
+              308,
+              430
+            ],
+            "subpixel": true
+          }
+        },
+        {
+          "effect": "rack_focus",
+          "start": 0.59,
+          "duration": 3.1,
+          "ease": "linear",
+          "params": {
+            "depths": [
+              0.48,
+              -0.5
+            ],
+            "aperture": 9,
+            "max_blur": 12,
+            "return": true
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "d08-b",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    }
+  ]
+}

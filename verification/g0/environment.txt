@@ -1,0 +1,10 @@
+Linux-6.18.57-x86_64-with-glibc2.41 3.12.14
+Pillow 13.0.0
+numpy 2.3.5
+fonttools 4.61.1
+jsonschema 4.26.0
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+cpu.max 200000 100000
+memory.max 8589934592
+1c5771bdb2ebfa38e17ca53b8b044901850f6a8b
+working tree clean

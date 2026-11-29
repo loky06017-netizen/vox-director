@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "engine_mode": "legacy",
+  "size": [
+    1080,
+    1920
+  ],
+  "design_width": 540,
+  "fps": 30,
+  "seed": 684,
+  "assets": {
+    "d03-a": "assets/d03-a.png",
+    "field": "assets/field.png",
+    "stock-3": "assets/stock-3.png"
+  },
+  "vectors": {},
+  "shots": [
+    {
+      "duration": 4.2,
+      "color": "#ead5ad",
+      "layers": [
+        {
+          "asset": "stock-3",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        },
+        {
+          "asset": "field",
+          "position": [
+            270,
+            462
+          ],
+          "width": 398,
+          "effects": [
+            {
+              "effect": "brush_reveal",
+              "start": 0.33,
+              "duration": 3.51,
+              "ease": "linear",
+              "params": {
+                "strokes": 7
+              }
+            }
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "asset": "d03-a",
+          "position": [
+            270,
+            480
+          ],
+          "width": 540,
+          "screen_space": true
+        }
+      ]
+    }
+  ]
+}
